@@ -139,7 +139,7 @@ const FleetDrivers = () => {
               >
                 <Search size={17} />
               </button>
-              <button className="flex h-12 items-center gap-2 rounded bg-red-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-red-600">
+              <button className="flex h-12 items-center gap-2 rounded bg-blue-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
                 <Filter size={15} /> Filters
               </button>
               <button

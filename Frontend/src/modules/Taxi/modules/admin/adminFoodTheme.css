@@ -8,8 +8,8 @@
   --color-indigo-600: #2563eb;
   --color-indigo-700: #1d4ed8;
   --color-indigo-800: #1e40af;
-  --color-indigo-900: #1e3a8a;
-  --color-indigo-950: #172554;
+  --color-indigo-900: #1d4ed8;
+  --color-indigo-950: #2563eb;
   --color-violet-50: #eff6ff;
   --color-violet-500: #3b82f6;
   --color-violet-600: #2563eb;
@@ -29,3 +29,73 @@
   border-radius: 1rem;
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
 }
+
+/* ---- Normalisation of the many one-off styles used across the Taxi admin pages ---- */
+.redigo-admin-root { --color-primary-orange: #2563eb; --color-accent-orange: #2563eb; --color-primary: #2563eb; --primary: #2563eb; --primary-foreground: #ffffff; }
+
+.redigo-admin-root main [class~="rounded-[20px]" i],
+.redigo-admin-root main [class~="rounded-[22px]" i],
+.redigo-admin-root main [class~="rounded-[24px]" i],
+.redigo-admin-root main [class~="rounded-[26px]" i],
+.redigo-admin-root main [class~="rounded-[28px]" i],
+.redigo-admin-root main [class~="rounded-[30px]" i],
+.redigo-admin-root main [class~="rounded-[32px]" i],
+.redigo-admin-root main [class~="rounded-[36px]" i],
+.redigo-admin-root main [class~="rounded-[40px]" i],
+.redigo-admin-root main [class~="rounded-3xl" i] { border-radius: 1rem; }
+.redigo-admin-root main .font-black, .redigo-admin-root main .font-extrabold { font-weight: 700; }
+.redigo-admin-root main [class~="text-[8px]"],
+.redigo-admin-root main [class~="text-[9px]"],
+.redigo-admin-root main [class~="text-[10px]"] { font-size: 11px; }
+.redigo-admin-root main [class*="tracking-["] { letter-spacing: 0.05em; }
+.redigo-admin-root main [class~="bg-[#2e3c78]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#2e3c78]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#24305f]" i] { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="hover:bg-[#24305f]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#405189]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#405189]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#2d3a6e]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#2d3a6e]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#344475]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#344475]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#3b488c]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#3b488c]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#2d3870]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#2d3870]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#1d2756]" i] { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="hover:bg-[#1d2756]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#4338ca]" i] { background-color: #2563eb; }
+.redigo-admin-root main [class~="hover:bg-[#4338ca]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="bg-[#3730a3]" i] { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="hover:bg-[#3730a3]" i]:hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="text-[#2d3a6e]" i] { color: #1d4ed8; }
+.redigo-admin-root main [class~="border-[#2d3a6e]" i] { border-color: #2563eb; }
+.redigo-admin-root main [class~="bg-[#00bfa5]" i] { background-color: #10b981; }
+.redigo-admin-root main [class~="hover:bg-[#00bfa5]" i]:hover { background-color: #059669; }
+.redigo-admin-root main [class~="bg-[#14b8a6]" i] { background-color: #10b981; }
+.redigo-admin-root main [class~="hover:bg-[#14b8a6]" i]:hover { background-color: #059669; }
+.redigo-admin-root main [class~="bg-[#00ac95]" i] { background-color: #10b981; }
+.redigo-admin-root main [class~="hover:bg-[#00ac95]" i]:hover { background-color: #059669; }
+.redigo-admin-root main [class~="text-[#00bfa5]" i] { color: #059669; }
+.redigo-admin-root main [class~="bg-[#f6f7fb]" i] { background-color: #f5f5f5; }
+.redigo-admin-root main [class~="bg-[#f8f9fd]" i] { background-color: #f5f5f5; }
+.redigo-admin-root main [class~="bg-[#f3f4f9]" i] { background-color: #f5f5f5; }
+.redigo-admin-root main [class~="bg-[#fbfcff]" i] { background-color: #f5f5f5; }
+.redigo-admin-root main [class~="bg-[#f8f9fa]" i] { background-color: #f5f5f5; }
+.redigo-admin-root main .min-h-screen { min-height: calc(100vh - 8rem); }
+.redigo-admin-root main .min-h-screen.bg-gray-50, .redigo-admin-root main .min-h-screen[class*="bg-[#f"] { background-color: transparent; }
+.redigo-admin-root main :is(input, select, textarea):focus { border-color: #2563eb; --tw-ring-color: #2563eb; }
+
+/* Page titles: one size and weight everywhere, in sentence case like the Food admin. */
+.redigo-admin-root main h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: #171717; }
+
+/* Dark solid buttons become the Food blue; the sidebar's dark "current" pill is untouched. */
+.redigo-admin-root main button:is(.bg-slate-900, .bg-gray-900, .bg-neutral-900, .bg-black, .bg-slate-800, [class~="bg-[#0f172a]"]):not([role="switch"]),
+.redigo-admin-root main a:is(.bg-slate-900, .bg-gray-900, .bg-neutral-900, .bg-black) { background-color: #2563eb; color: #fff; }
+.redigo-admin-root main button:is(.bg-slate-900, .bg-gray-900, .bg-neutral-900, .bg-black, .bg-slate-800):hover { background-color: #1d4ed8; }
+
+.redigo-admin-root main :is(h2, h3, h4).uppercase { text-transform: none; letter-spacing: 0; }
+.redigo-admin-root main .italic { font-style: normal; }
+.redigo-admin-root main :is([class~="bg-[#ff6b4a]"], [class~="bg-[#f46b45]"], [class~="bg-[#ef6c4d]"], [class~="bg-[#d95b3d]"]) { background-color: #2563eb; }
+.redigo-admin-root main :is([class~="hover:bg-[#f55a37]"]):hover { background-color: #1d4ed8; }
+.redigo-admin-root main [class~="text-[#f46b45]"] { color: #2563eb; }

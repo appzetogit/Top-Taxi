@@ -376,7 +376,7 @@ const GoodsTypes = ({ mode }) => {
             </div>
             <button
               onClick={() => navigate('/taxi/admin/pricing/goods-types/create')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#ff6b4a] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-orange/20 transition hover:bg-[#f55a37]"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-orange/20 transition hover:bg-blue-700"
             >
               <Plus size={18} />
               Add Goods Type

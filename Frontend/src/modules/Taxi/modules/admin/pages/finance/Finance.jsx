@@ -138,7 +138,7 @@ const Finance = () => {
                   {[
                     { label: 'UPI Instant', value: 82, color: 'bg-primary' },
                     { label: 'Bank Transfer', value: 15, color: 'bg-blue-500' },
-                    { label: 'Cash Remittance', value: 3, color: 'bg-primary-orange/50' },
+                    { label: 'Cash Remittance', value: 3, color: 'bg-blue-600' },
                   ].map((chan, i) => (
                     <div key={i} className="space-y-2">
                        <div className="flex justify-between text-[11px] font-bold">

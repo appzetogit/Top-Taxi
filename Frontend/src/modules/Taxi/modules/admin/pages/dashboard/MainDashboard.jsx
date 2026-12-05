@@ -1,549 +1,446 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Bell,
+  Activity,
+  BadgeIndianRupee,
+  Briefcase,
   Car,
+  CheckCircle2,
   CircleAlert,
   Clock,
   CreditCard,
-  History,
   IndianRupee,
-  Search,
+  Navigation,
+  Percent,
+  ShieldAlert,
   ShieldCheck,
+  Star,
+  TrendingUp,
   UserCheck,
   UserPlus,
   Users,
   Wallet,
+  XCircle,
 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
 import { BACKEND_LABEL } from '../../../../shared/api/runtimeConfig';
 
-const currency = (value) => Number(value || 0).toFixed(2);
-const DASHBOARD_REFRESH_INTERVAL_MS = 20000;
+const REFRESH_MS = 20000;
+const money = (value) => `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 0 })}`;
+const num = (value) => Number(value || 0).toLocaleString('en-IN');
 
-const TopStatCard = ({ label, value, trend, icon: Icon, accentClass, iconClass, isLoading, onClick, clickable = false }) => (
+const TONES = {
+  emerald: 'from-white to-emerald-50 border-emerald-200 text-emerald-600',
+  blue: 'from-white to-blue-50 border-blue-200 text-blue-600',
+  amber: 'from-white to-amber-50 border-amber-200 text-amber-600',
+  violet: 'from-white to-violet-50 border-violet-200 text-violet-600',
+  rose: 'from-white to-rose-50 border-rose-200 text-rose-600',
+  cyan: 'from-white to-cyan-50 border-cyan-200 text-cyan-600',
+  orange: 'from-white to-orange-50 border-orange-200 text-orange-600',
+  slate: 'from-white to-slate-50 border-slate-200 text-slate-600',
+};
+
+const StatCard = ({ label, value, hint, icon: Icon, tone = 'blue', onClick, loading }) => (
   <button
     type="button"
     onClick={onClick}
-    disabled={!clickable}
-    className={`w-full overflow-hidden rounded-[24px] border border-gray-100 bg-white p-5 text-left shadow-sm ${
-      clickable ? 'cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-md' : 'cursor-default'
-    }`}
+    disabled={!onClick}
+    className={`rounded-2xl border bg-gradient-to-br p-4 text-left shadow-sm transition-all ${TONES[tone]} ${onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-md' : 'cursor-default'}`}
   >
-    {isLoading ? (
-      <div className="animate-pulse space-y-4">
-        <div className="h-4 w-1/2 rounded bg-gray-100" />
-        <div className="h-8 w-3/4 rounded bg-gray-100" />
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">{label}</p>
+        {loading ? (
+          <div className="mt-2 h-7 w-20 animate-pulse rounded bg-neutral-200" />
+        ) : (
+          <p className="mt-1.5 truncate text-2xl font-bold leading-none text-neutral-900">{value}</p>
+        )}
+        <p className="mt-2 truncate text-xs text-neutral-500">{hint}</p>
       </div>
-    ) : (
-      <>
-        <div className="mb-3 flex items-start justify-between">
-          <div>
-            <p className="mb-1.5 text-[10px] font-semibold uppercase leading-none tracking-wider text-gray-400">{label}</p>
-            <h4 className="text-2xl font-semibold leading-none tracking-tight text-gray-950">{value}</h4>
-          </div>
-          {trend !== undefined ? (
-            <div className={`flex items-center gap-1 text-[10px] font-semibold ${trend > 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-              {trend > 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-              {Math.abs(trend)}%
-            </div>
-          ) : null}
-        </div>
-        <div className="flex justify-end">
-          <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accentClass} ${iconClass}`}>
-            <Icon size={18} strokeWidth={2.5} />
-          </div>
-        </div>
-      </>
-    )}
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white bg-white shadow-sm">
+        <Icon size={18} />
+      </span>
+    </div>
   </button>
 );
 
-const MiniStat = ({ label, value, icon: Icon, accentClass, iconClass, isLoading }) => (
-  <div className="flex min-h-[64px] cursor-default items-center justify-between rounded-[20px] border border-gray-100 bg-gray-50/50 p-4 transition-all hover:bg-white">
-    {isLoading ? (
-      <div className="h-4 w-full animate-pulse rounded bg-gray-100" />
-    ) : (
-      <>
-        <div>
-          <p className="mb-1 text-[9px] font-semibold uppercase leading-none tracking-wider text-gray-400">{label}</p>
-          <p className="text-[15px] font-semibold leading-none tracking-tight text-gray-950">Rs {value}</p>
+const Panel = ({ title, subtitle, right, children, className = '' }) => (
+  <section className={`rounded-2xl border border-neutral-200 bg-white shadow-sm ${className}`}>
+    <div className="flex items-start justify-between gap-3 border-b border-neutral-100 px-5 py-4">
+      <div>
+        <h3 className="text-base font-bold text-neutral-900">{title}</h3>
+        {subtitle ? <p className="mt-0.5 text-xs text-neutral-500">{subtitle}</p> : null}
+      </div>
+      {right}
+    </div>
+    <div className="p-5">{children}</div>
+  </section>
+);
+
+const Pill = ({ children }) => (
+  <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600">{children}</span>
+);
+
+const Empty = ({ text }) => <p className="py-10 text-center text-sm text-neutral-400">{text}</p>;
+
+/** Bars with a value label on top; `series` is [{label, value}]. */
+const BarChart = ({ series, color = '#2563eb', format = num, height = 180 }) => {
+  const max = Math.max(...series.map((item) => item.value), 0);
+  if (!series.length || max === 0) return <Empty text="No data yet" />;
+  return (
+    <div className="flex items-end gap-3" style={{ height }}>
+      {series.map((item) => (
+        <div key={item.label} className="group flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <span className="text-[11px] font-semibold text-neutral-600 opacity-0 transition-opacity group-hover:opacity-100">{format(item.value)}</span>
+          <div className="flex w-full flex-1 items-end rounded-lg bg-neutral-50">
+            <div className="w-full rounded-lg transition-all duration-500" style={{ height: `${Math.max((item.value / max) * 100, item.value > 0 ? 4 : 0)}%`, background: color }} title={`${item.label}: ${format(item.value)}`} />
+          </div>
+          <span className="text-[11px] font-medium text-neutral-500">{item.label}</span>
         </div>
-        <div className={`flex h-8 w-8 items-center justify-center rounded-lg border ${accentClass} ${iconClass}`}>
-          <Icon size={14} strokeWidth={2.5} />
+      ))}
+    </div>
+  );
+};
+
+/** Two stacked series per day (completed / cancelled). */
+const StackedBars = ({ days }) => {
+  const max = Math.max(...days.map((day) => day.completed + day.cancelled), 0);
+  if (!days.length || max === 0) return <Empty text="No trips in the last 7 days" />;
+  return (
+    <div className="flex h-[180px] items-end gap-3">
+      {days.map((day) => (
+        <div key={day.key || day.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <div className="flex w-full flex-1 flex-col-reverse overflow-hidden rounded-lg bg-neutral-50" title={`${day.label}: ${day.completed} completed, ${day.cancelled} cancelled`}>
+            <div style={{ height: `${(day.completed / max) * 100}%`, background: '#2563eb' }} />
+            <div style={{ height: `${(day.cancelled / max) * 100}%`, background: '#f43f5e' }} />
+          </div>
+          <span className="text-[11px] font-medium text-neutral-500">{day.label}</span>
         </div>
-      </>
-    )}
+      ))}
+    </div>
+  );
+};
+
+const LineChart = ({ points, color = '#10b981', format = money }) => {
+  const [hover, setHover] = useState(null);
+  const max = Math.max(...points.map((p) => Number(p.amount || 0)), 0);
+  if (!points.length || max === 0) return <Empty text="No earnings yet" />;
+  const coords = points.map((p, i) => ({
+    ...p,
+    x: points.length === 1 ? 200 : (i / (points.length - 1)) * 400,
+    y: 90 - (Number(p.amount || 0) / max) * 70,
+  }));
+  const line = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+  return (
+    <div className="relative">
+      {hover ? (
+        <div className="absolute left-0 top-0 z-10 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs shadow">
+          <span className="font-semibold text-neutral-500">{hover.label}</span> <span className="font-bold text-neutral-900">{format(hover.amount)}</span>
+        </div>
+      ) : null}
+      <svg viewBox="0 0 400 100" className="h-[170px] w-full">
+        <defs>
+          <linearGradient id="taxiDashLine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.25" />
+            <stop offset="100%" stopColor={color} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={`${line} L ${coords[coords.length - 1].x} 100 L ${coords[0].x} 100 Z`} fill="url(#taxiDashLine)" />
+        <path d={line} fill="none" stroke={color} strokeWidth="2.5" />
+        {coords.map((c) => (
+          <circle key={c.label} cx={c.x} cy={c.y} r="4" fill={color} className="cursor-pointer" onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} />
+        ))}
+      </svg>
+      <div className="flex justify-between px-1">
+        {points.map((p) => <span key={p.label} className="text-[11px] font-medium text-neutral-500">{p.label}</span>)}
+      </div>
+    </div>
+  );
+};
+
+const Donut = ({ items, centerLabel = 'Total' }) => {
+  const total = items.reduce((sum, item) => sum + Number(item.value || 0), 0);
+  let acc = 0;
+  return (
+    <div className="flex flex-col items-center gap-5 sm:flex-row">
+      <div className="relative h-40 w-40 shrink-0">
+        <svg viewBox="0 0 36 36" className="h-full w-full -rotate-90">
+          <circle cx="18" cy="18" r="15.915" fill="none" stroke="#f1f5f9" strokeWidth="4" />
+          {total > 0 && items.map((item) => {
+            const pct = (Number(item.value || 0) / total) * 100;
+            const offset = (acc / total) * 100;
+            acc += Number(item.value || 0);
+            return <circle key={item.label} cx="18" cy="18" r="15.915" fill="none" stroke={item.color} strokeWidth="4" strokeDasharray={`${pct} ${100 - pct}`} strokeDashoffset={-offset} />;
+          })}
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-xs text-neutral-500">{centerLabel}</span>
+          <span className="text-xl font-bold text-neutral-900">{num(total)}</span>
+        </div>
+      </div>
+      <ul className="w-full space-y-2.5">
+        {items.map((item) => (
+          <li key={item.label} className="flex items-center justify-between gap-3 text-sm">
+            <span className="flex items-center gap-2 text-neutral-600"><i className="h-2.5 w-2.5 rounded-sm" style={{ background: item.color }} />{item.label}</span>
+            <span className="font-semibold text-neutral-900">{item.display ?? num(item.value)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+const STATUS_STYLE = {
+  completed: 'bg-emerald-50 text-emerald-700',
+  cancelled: 'bg-rose-50 text-rose-700',
+  ongoing: 'bg-blue-50 text-blue-700',
+  accepted: 'bg-violet-50 text-violet-700',
+  searching: 'bg-amber-50 text-amber-700',
+};
+
+const Table = ({ head, children }) => (
+  <div className="overflow-x-auto">
+    <table className="w-full text-left text-sm">
+      <thead className="border-b border-neutral-100">
+        <tr>{head.map((h) => <th key={h} className="whitespace-nowrap px-3 py-2.5">{h}</th>)}</tr>
+      </thead>
+      <tbody className="divide-y divide-neutral-100">{children}</tbody>
+    </table>
   </div>
 );
 
-const SimpleDonut = ({ data, colors }) => {
-  const total = data.reduce((sum, value) => sum + Number(value || 0), 0);
-  let cumulative = 0;
-
-  return (
-    <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
-      <svg viewBox="0 0 36 36" className="h-full w-full -rotate-90 transform">
-        {data.map((rawValue, index) => {
-          const value = Number(rawValue || 0);
-          const percent = total > 0 ? (value / total) * 100 : 0;
-          const offset = total > 0 ? (cumulative / total) * 100 : 0;
-          cumulative += value;
-
-          return (
-            <circle
-              key={colors[index] || index}
-              cx="18"
-              cy="18"
-              r="15.915"
-              fill="transparent"
-              stroke={colors[index]}
-              strokeWidth="4"
-              strokeDasharray={`${percent} ${100 - percent}`}
-              strokeDashoffset={-offset}
-              className="transition-all duration-1000 ease-out"
-            />
-          );
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400">Total</p>
-        <p className="text-xl font-bold leading-none tracking-tight text-gray-950">{total}</p>
-      </div>
-    </div>
-  );
-};
-
-const SimpleBarChart = ({ data, color = '#10B981' }) => {
-  const values = data.map((item) => Number(item?.total || 0));
-  const maxValue = Math.max(...values, 0);
-
-  return (
-    <div className="flex h-48 w-full items-end justify-between gap-3 px-4">
-      {data.map((item) => {
-        const heightPercent = maxValue > 0 ? (Number(item?.total || 0) / maxValue) * 100 : 0;
-
-        return (
-          <div key={item.label} className="group flex flex-1 flex-col items-center gap-2">
-            <div className="relative flex h-full w-full items-end overflow-hidden rounded-lg bg-gray-50">
-              <div
-                style={{ height: `${heightPercent}%`, backgroundColor: color }}
-                className="w-full rounded-t-sm transition-all duration-500 group-hover:opacity-90"
-                title={`${item.label}: ${item.total}`}
-              />
-            </div>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-gray-400">{item.label}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
-const EarningsLineChart = ({ points }) => {
-  const [hoveredPoint, setHoveredPoint] = useState(null);
-  const safePoints = Array.isArray(points) && points.length ? points : [];
-  const maxValue = Math.max(...safePoints.map((item) => Number(item?.amount || 0)), 0);
-
-  const chartPoints = safePoints.map((item, index) => {
-    const x = safePoints.length === 1 ? 200 : (index / (safePoints.length - 1)) * 400;
-    const y = maxValue > 0 ? 90 - (Number(item?.amount || 0) / maxValue) * 60 : 90;
-    return { ...item, x, y };
-  });
-
-  const linePath = chartPoints
-    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-    .join(' ');
-
-  const areaPath = chartPoints.length
-    ? `${linePath} L ${chartPoints[chartPoints.length - 1].x} 100 L ${chartPoints[0].x} 100 Z`
-    : '';
-
-  return (
-    <div className="relative mt-auto h-48 w-full">
-      {hoveredPoint ? (
-        <div className="absolute left-0 top-0 z-10 rounded-xl border border-emerald-100 bg-white/95 px-3 py-2 text-[11px] font-bold text-slate-700 shadow-lg">
-          <p className="uppercase tracking-wider text-slate-400">{hoveredPoint.label}</p>
-          <p>Rs {currency(hoveredPoint.amount)}</p>
-        </div>
-      ) : null}
-
-      <svg viewBox="0 0 400 100" className="h-full w-full">
-        <defs>
-          <linearGradient id="dashboardLineFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#27AE60" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#27AE60" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={areaPath} fill="url(#dashboardLineFill)" />
-        <path d={linePath} fill="transparent" stroke="#27AE60" strokeWidth="3" />
-        {chartPoints.map((point) => (
-          <circle
-            key={point.label}
-            cx={point.x}
-            cy={point.y}
-            r="4.5"
-            fill="#27AE60"
-            className="cursor-pointer"
-            onMouseEnter={() => setHoveredPoint(point)}
-            onMouseLeave={() => setHoveredPoint(null)}
-          />
-        ))}
-      </svg>
-      <div className="mt-4 flex items-center justify-between px-2">
-        {safePoints.map((point) => (
-          <span key={point.label} className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">
-            {point.label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+const when = (value) => {
+  if (!value) return '-';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 };
 
 const MainDashboard = () => {
   const navigate = useNavigate();
-  const [dashboard, setDashboard] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [dashboardError, setDashboardError] = useState('');
-  const [lastUpdatedAt, setLastUpdatedAt] = useState(null);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [updatedAt, setUpdatedAt] = useState(null);
 
   useEffect(() => {
-    let isMounted = true;
-
-    const fetchDashboardData = async ({ silent = false } = {}) => {
+    let alive = true;
+    const load = async () => {
       try {
-        if (silent) {
-          setIsRefreshing(true);
-        } else {
-          setIsLoading(true);
-        }
         const response = await adminService.getDashboardData();
-        const data = response?.data || response;
-        if (!isMounted) {
-          return;
-        }
-
-        setDashboard(data || {});
-        setDashboardError('');
-        setLastUpdatedAt(new Date());
+        if (!alive) return;
+        setData(response?.data || response || {});
+        setError('');
+        setUpdatedAt(new Date());
       } catch (err) {
         console.error('Dashboard Fetch Error:', err);
-        if (!isMounted) {
-          return;
-        }
-
-        setDashboardError(`Dashboard data is unavailable right now. Start the backend on ${BACKEND_LABEL} to load live metrics.`);
+        if (alive) setError(`Dashboard data is unavailable right now. Start the backend on ${BACKEND_LABEL} to load live metrics.`);
       } finally {
-        if (!isMounted) {
-          return;
-        }
-
-        setIsLoading(false);
-        setIsRefreshing(false);
+        if (alive) setLoading(false);
       }
     };
-
-    fetchDashboardData();
-
-    const intervalId = window.setInterval(() => {
-      fetchDashboardData({ silent: true });
-    }, DASHBOARD_REFRESH_INTERVAL_MS);
-
-    const handleWindowFocus = () => {
-      fetchDashboardData({ silent: true });
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        fetchDashboardData({ silent: true });
-      }
-    };
-
-    window.addEventListener('focus', handleWindowFocus);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      isMounted = false;
-      window.clearInterval(intervalId);
-      window.removeEventListener('focus', handleWindowFocus);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+    load();
+    const timer = window.setInterval(load, REFRESH_MS);
+    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { alive = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
 
-  const todayTrips = dashboard?.todayTrips || {};
-  const overallTrips = dashboard?.overallTrips || {};
-  const todayEarnings = dashboard?.todayEarnings || {};
-  const overallEarnings = dashboard?.overallEarnings || {};
-  const cancelChart = dashboard?.cancelChart || {};
-  const notifiedSos = dashboard?.notifiedSos || {};
+  const d = data || {};
+  const drivers = d.totalDrivers || {};
+  const today = d.todayTrips || {};
+  const overall = d.overallTrips || {};
+  const todayE = d.todayEarnings || {};
+  const allE = d.overallEarnings || {};
+  const cancel = d.cancelChart || {};
+  const sos = d.notifiedSos || {};
+  const fleet = d.liveFleet || {};
+  const growth = d.growth || {};
+  const days = d.last7Days || [];
+  const go = (path) => () => navigate(path);
 
-  const todayTripSeries = useMemo(
-    () => [todayTrips.completed || 0, todayTrips.cancelled || 0, todayTrips.scheduled || 0],
-    [todayTrips.cancelled, todayTrips.completed, todayTrips.scheduled],
-  );
-  const overallTripSeries = useMemo(
-    () => [overallTrips.completed || 0, overallTrips.cancelled || 0, overallTrips.scheduled || 0],
-    [overallTrips.cancelled, overallTrips.completed, overallTrips.scheduled],
-  );
-  const earningsChartPoints = useMemo(() => overallEarnings.chart || [], [overallEarnings.chart]);
-  const cancelChartPoints = useMemo(() => cancelChart.chart || [], [cancelChart.chart]);
+  const revenueSeries = useMemo(() => days.map((day) => ({ label: day.label, value: day.revenue })), [days]);
+  const hourly = useMemo(() => {
+    const list = d.todayHourly || [];
+    return Array.from({ length: 12 }, (_, i) => ({ label: String(i * 2).padStart(2, '0'), value: (list[i * 2]?.trips || 0) + (list[i * 2 + 1]?.trips || 0) }));
+  }, [d.todayHourly]);
+  const serviceMix = d.serviceMix || [];
+  const paymentMix = d.paymentMix || [];
+  const SERVICE_COLORS = ['#2563eb', '#f59e0b', '#10b981', '#8b5cf6'];
 
   return (
-    <div className="min-h-screen -m-8 space-y-8 bg-[#f8fbff] p-8 font-sans text-gray-950 animate-in fade-in duration-700">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold uppercase leading-none tracking-tight text-gray-900">Dashboard</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          {lastUpdatedAt ? (
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-              Updated {lastUpdatedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-            </p>
-          ) : null}
-          {isRefreshing ? (
-            <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Live Refresh
-            </div>
-          ) : null}
+    <div className="space-y-6 text-neutral-900">
+      <div className="rounded-2xl border border-neutral-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-end justify-between gap-3 px-6 py-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-500">Admin overview</p>
+            <h1 className="mt-1 text-2xl font-bold text-neutral-900">Taxi Operations Command</h1>
+          </div>
+          <div className="flex items-center gap-3 text-xs text-neutral-500">
+            <span className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">
+              <i className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Live
+            </span>
+            {updatedAt ? <span>Updated {updatedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span> : null}
+          </div>
         </div>
       </div>
 
-      {dashboardError ? (
-        <div className="flex items-start gap-3 rounded-[24px] border border-amber-200 bg-amber-50 p-5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-            <CircleAlert size={18} />
-          </div>
+      {error ? (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <CircleAlert size={18} className="mt-0.5 text-amber-700" />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Backend Offline</p>
-            <p className="mt-1 text-sm font-semibold text-amber-900">{dashboardError}</p>
+            <p className="text-sm font-bold text-amber-900">Backend offline</p>
+            <p className="text-sm text-amber-800">{error}</p>
           </div>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <TopStatCard
-          label="Drivers Registered"
-          value={dashboard?.totalDrivers?.total || 0}
-          icon={UserPlus}
-          accentClass="border-emerald-100 bg-emerald-50"
-          iconClass="text-emerald-500"
-          isLoading={isLoading}
-          clickable
-          onClick={() => navigate('/taxi/admin/drivers')}
-        />
-        <TopStatCard
-          label="Approved Drivers"
-          value={dashboard?.totalDrivers?.approved || 0}
-          icon={ShieldCheck}
-          accentClass="border-blue-100 bg-blue-50"
-          iconClass="text-blue-500"
-          isLoading={isLoading}
-          clickable
-          onClick={() => navigate('/taxi/admin/drivers')}
-        />
-        <TopStatCard
-          label="Waiting Approval"
-          value={dashboard?.totalDrivers?.declined || 0}
-          icon={Clock}
-          accentClass="border-amber-100 bg-amber-50"
-          iconClass="text-amber-500"
-          isLoading={isLoading}
-          clickable
-          onClick={() => navigate('/taxi/admin/drivers/pending')}
-        />
-        <TopStatCard
-          label="Users Registered"
-          value={dashboard?.totalUsers || 0}
-          icon={Users}
-          accentClass="border-indigo-100 bg-indigo-50"
-          iconClass="text-indigo-500"
-          isLoading={isLoading}
-          clickable
-          onClick={() => navigate('/taxi/admin/users')}
-        />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard loading={loading} tone="emerald" icon={IndianRupee} label="Gross revenue" value={money(allE.total)} hint="Completed trips, overall" onClick={go('/taxi/admin/earnings')} />
+        <StatCard loading={loading} tone="blue" icon={BadgeIndianRupee} label="Today's revenue" value={money(todayE.total)} hint={`${num(today.completed)} trips completed today`} />
+        <StatCard loading={loading} tone="violet" icon={Percent} label="Admin commission" value={money(allE.admin_commission)} hint={`Today ${money(todayE.admin_commission)}`} />
+        <StatCard loading={loading} tone="amber" icon={Wallet} label="Driver earnings" value={money(allE.driver_earnings)} hint={`Today ${money(todayE.driver_earnings)}`} />
+
+        <StatCard loading={loading} tone="blue" icon={Car} label="Total trips" value={num(overall.total)} hint={`${num(today.total)} requested today`} onClick={go('/taxi/admin/trips')} />
+        <StatCard loading={loading} tone="emerald" icon={CheckCircle2} label="Completed trips" value={num(overall.completed)} hint={`Success rate ${d.performance_index || 0}%`} onClick={go('/taxi/admin/trips')} />
+        <StatCard loading={loading} tone="rose" icon={XCircle} label="Cancelled trips" value={num(overall.cancelled)} hint={`Cancellation rate ${d.cancellationRate || 0}%`} onClick={go('/taxi/admin/trips')} />
+        <StatCard loading={loading} tone="cyan" icon={TrendingUp} label="Average fare" value={money(d.averageFare)} hint="Per completed trip" />
+
+        <StatCard loading={loading} tone="emerald" icon={Activity} label="Drivers online" value={num(fleet.online)} hint={`${num(fleet.onRide)} on a ride right now`} onClick={go('/taxi/admin/drivers')} />
+        <StatCard loading={loading} tone="orange" icon={Navigation} label="Live requests" value={num((fleet.searching || 0) + (fleet.ongoing || 0))} hint={`${num(fleet.searching)} searching · ${num(fleet.ongoing)} ongoing`} onClick={go('/taxi/admin/ongoing')} />
+        <StatCard loading={loading} tone="blue" icon={UserPlus} label="Drivers registered" value={num(drivers.total)} hint={`${num(growth.newDrivers7d)} joined in 7 days`} onClick={go('/taxi/admin/drivers')} />
+        <StatCard loading={loading} tone="amber" icon={Clock} label="Waiting approval" value={num(drivers.declined)} hint="Drivers to verify" onClick={go('/taxi/admin/drivers/pending')} />
+
+        <StatCard loading={loading} tone="cyan" icon={ShieldCheck} label="Approved drivers" value={num(drivers.approved)} hint="Verified and active" onClick={go('/taxi/admin/drivers')} />
+        <StatCard loading={loading} tone="violet" icon={Users} label="Users registered" value={num(d.totalUsers)} hint={`${num(growth.newUsers7d)} joined in 7 days`} onClick={go('/taxi/admin/users')} />
+        <StatCard loading={loading} tone="slate" icon={Briefcase} label="Fleet owners" value={num(d.totalOwners)} hint="Registered owners" />
+        <StatCard loading={loading} tone="rose" icon={ShieldAlert} label="SOS and support" value={num(sos.total)} hint={`Assigned ${num(sos.assigned)} · Closed ${num(sos.closed)}`} onClick={go('/taxi/admin/safety')} />
       </div>
 
-      <button
-        type="button"
-        onClick={() => navigate('/taxi/admin/safety')}
-        className="w-full overflow-hidden rounded-[28px] border border-gray-100 bg-white p-8 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-      >
-        <h3 className="mb-4 text-left text-[14px] font-semibold uppercase tracking-wider text-gray-400">Notified SOS</h3>
-        <div className="flex flex-col items-center py-6">
-          <div className="relative mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-blue-50/50">
-            <div className="absolute inset-0 rounded-full border-2 border-dashed border-blue-200 animate-[spin_10s_linear_infinite]" />
-            <div className="relative z-10 rounded-2xl border border-blue-50 bg-white p-4 shadow-xl">
-              <div className="relative">
-                <History size={32} className="text-blue-500" />
-                <Search size={16} className="absolute -bottom-1 -right-1 rounded-full border border-gray-100 bg-white p-0.5 font-semibold text-gray-950" />
-              </div>
-            </div>
-          </div>
-          <p className="text-[34px] font-black leading-none tracking-tight text-gray-950">
-            {isLoading ? '--' : notifiedSos.total || 0}
-          </p>
-          <p className="mt-2 text-[16px] font-semibold uppercase tracking-tight text-gray-950">
-            {Number(notifiedSos.total || 0) > 0 ? 'Pending safety/support alerts' : 'No active alerts'}
-          </p>
-          <p className="mt-2 text-[12px] font-semibold text-gray-500">
-            Assigned: {notifiedSos.assigned || 0} | Closed: {notifiedSos.closed || 0}
-          </p>
-        </div>
-      </button>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <Panel className="xl:col-span-2" title="Revenue, last 7 days" subtitle="Fare collected from completed trips each day" right={<Pill>{money(days.reduce((s, x) => s + x.revenue, 0))}</Pill>}>
+          <BarChart series={revenueSeries} format={money} color="#2563eb" />
+        </Panel>
+        <Panel title="Trips today" subtitle="By status" right={<Pill>{num(today.total)} trips</Pill>}>
+          <Donut items={[
+            { label: 'Completed', value: today.completed, color: '#2563eb' },
+            { label: 'Cancelled', value: today.cancelled, color: '#f43f5e' },
+            { label: 'Scheduled / live', value: today.scheduled, color: '#f59e0b' },
+          ]} />
+        </Panel>
+      </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col rounded-[32px] border border-gray-100 bg-white p-8 shadow-sm">
-          <h3 className="mb-10 text-[14px] font-semibold uppercase tracking-wider text-gray-400">Today Trips</h3>
-          <div className="flex flex-1 flex-col items-center gap-10 md:flex-row">
-            <div className="flex-1">
-              <SimpleDonut data={todayTripSeries} colors={['#3B4687', '#EB5757', '#2D9CDB']} />
-            </div>
-            <div className="min-w-[180px] space-y-4">
-              {[
-                { label: 'Completed Rides', color: '#3B4687', value: todayTrips.completed || 0 },
-                { label: 'Cancelled Rides', color: '#EB5757', value: todayTrips.cancelled || 0 },
-                { label: 'Scheduled Rides', color: '#2D9CDB', value: todayTrips.scheduled || 0 },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-3 w-3 rounded-sm" style={{ backgroundColor: item.color }} />
-                    <span className="text-[12px] font-semibold uppercase leading-none tracking-tight text-gray-600">{item.label}</span>
-                  </div>
-                  <span className="text-[14px] font-black text-gray-950">{item.value}</span>
-                </div>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <Panel className="xl:col-span-2" title="Trips, last 7 days" subtitle="Completed against cancelled" right={<div className="flex gap-3 text-xs text-neutral-500"><span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-blue-600" />Completed</span><span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-rose-500" />Cancelled</span></div>}>
+          <StackedBars days={days} />
+        </Panel>
+        <Panel title="Overall trips" subtitle="All time" right={<Pill>{num(overall.total)} trips</Pill>}>
+          <Donut items={[
+            { label: 'Completed', value: overall.completed, color: '#10b981' },
+            { label: 'Cancelled', value: overall.cancelled, color: '#f43f5e' },
+            { label: 'Scheduled / live', value: overall.scheduled, color: '#f59e0b' },
+          ]} />
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <Panel title="Monthly earnings" subtitle="Last 4 months">
+          <LineChart points={allE.chart || []} />
+        </Panel>
+        <Panel title="Service mix" subtitle="Trips by service type">
+          {serviceMix.length ? (
+            <Donut items={serviceMix.map((item, i) => ({ label: item.label.charAt(0).toUpperCase() + item.label.slice(1), value: item.total, color: SERVICE_COLORS[i % 4] }))} />
+          ) : <Empty text="No trips yet" />}
+        </Panel>
+        <Panel title="Payment methods" subtitle="Revenue by how riders paid">
+          {paymentMix.length ? (
+            <Donut centerLabel="Revenue" items={paymentMix.map((item, i) => ({ label: item.label.charAt(0).toUpperCase() + item.label.slice(1), value: item.amount, display: money(item.amount), color: SERVICE_COLORS[i % 4] }))} />
+          ) : <Empty text="No payments yet" />}
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <Panel title="Today's earnings split" subtitle="Where today's money came from">
+          <ul className="space-y-3 text-sm">
+            {[
+              ['Total', todayE.total, IndianRupee],
+              ['By cash', todayE.by_cash, Wallet],
+              ['By card / online', todayE.by_card, CreditCard],
+              ['Admin commission', todayE.admin_commission, ShieldCheck],
+              ['Drivers earnings', todayE.driver_earnings, UserCheck],
+            ].map(([label, value, Icon]) => (
+              <li key={label} className="flex items-center justify-between rounded-xl border border-neutral-100 bg-neutral-50 px-3 py-2.5">
+                <span className="flex items-center gap-2.5 text-neutral-600"><Icon size={15} className="text-neutral-500" />{label}</span>
+                <span className="font-semibold text-neutral-900">{money(value)}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel title="Cancellations" subtitle="Last 4 months" right={<Pill>{num(cancel.total)} total</Pill>}>
+          <BarChart series={(cancel.chart || []).map((item) => ({ label: item.label, value: item.total }))} color="#f43f5e" height={140} />
+          <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+            <div className="rounded-xl bg-neutral-50 p-3"><p className="text-neutral-500">By users</p><p className="mt-0.5 text-lg font-bold">{num(cancel.byUser)}</p></div>
+            <div className="rounded-xl bg-neutral-50 p-3"><p className="text-neutral-500">No driver found</p><p className="mt-0.5 text-lg font-bold">{num(cancel.noDriver)}</p></div>
+          </div>
+        </Panel>
+        <Panel title="Today by hour" subtitle="Trip requests, two-hour blocks">
+          <BarChart series={hourly} color="#8b5cf6" height={150} />
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <Panel className="xl:col-span-2" title="Recent trips" subtitle="Latest requests across all services" right={<button type="button" onClick={go('/taxi/admin/trips')} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50">View all</button>}>
+          {(d.recentRides || []).length ? (
+            <Table head={['Customer', 'Route', 'Driver', 'Fare', 'Status', 'Time']}>
+              {d.recentRides.map((ride) => (
+                <tr key={ride.id}>
+                  <td className="whitespace-nowrap px-3 py-3 font-medium text-neutral-900">{ride.user}</td>
+                  <td className="max-w-[260px] truncate px-3 py-3 text-neutral-600" title={`${ride.pickup} → ${ride.drop}`}>{ride.pickup || '-'}{ride.drop ? ` → ${ride.drop}` : ''}</td>
+                  <td className="whitespace-nowrap px-3 py-3 text-neutral-600">{ride.driver || '-'}</td>
+                  <td className="whitespace-nowrap px-3 py-3 font-semibold">{money(ride.fare)}</td>
+                  <td className="px-3 py-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${STATUS_STYLE[ride.status] || 'bg-neutral-100 text-neutral-600'}`}>{ride.status}</span></td>
+                  <td className="whitespace-nowrap px-3 py-3 text-neutral-500">{when(ride.createdAt)}</td>
+                </tr>
               ))}
-            </div>
-          </div>
-        </div>
+            </Table>
+          ) : <Empty text="No trips yet" />}
+        </Panel>
 
-        <div className="grid h-full grid-cols-2 gap-4">
-          <MiniStat label="Today Earnings" value={currency(todayEarnings.total)} icon={IndianRupee} accentClass="border-blue-200/50 bg-blue-200/20" iconClass="text-blue-600" isLoading={isLoading} />
-          <MiniStat label="By Cash" value={currency(todayEarnings.by_cash)} icon={Wallet} accentClass="border-emerald-200/50 bg-emerald-200/20" iconClass="text-emerald-600" isLoading={isLoading} />
-          <MiniStat label="By Wallet" value={currency(todayEarnings.by_wallet)} icon={Wallet} accentClass="border-amber-200/50 bg-amber-200/20" iconClass="text-amber-600" isLoading={isLoading} />
-          <MiniStat label="By Card/Online" value={currency(todayEarnings.by_card)} icon={CreditCard} accentClass="border-rose-200/50 bg-rose-200/20" iconClass="text-rose-600" isLoading={isLoading} />
-          <MiniStat label="Admin Commission" value={currency(todayEarnings.admin_commission)} icon={ShieldCheck} accentClass="border-indigo-200/50 bg-indigo-200/20" iconClass="text-indigo-600" isLoading={isLoading} />
-          <MiniStat label="Drivers Earnings" value={currency(todayEarnings.driver_earnings)} icon={UserCheck} accentClass="border-gray-200/70 bg-gray-200/30" iconClass="text-gray-700" isLoading={isLoading} />
-        </div>
-      </div>
-
-      <div className="w-full rounded-[32px] border border-gray-100 bg-white p-8 shadow-sm">
-        <h3 className="mb-10 text-[14px] font-semibold uppercase tracking-wider text-gray-400">Overall Trips</h3>
-        <div className="flex flex-col items-center gap-10 md:flex-row">
-          <div className="flex w-full justify-center md:w-auto md:flex-1">
-            <SimpleDonut data={overallTripSeries} colors={['#2D9CDB', '#EB5757', '#27AE60']} />
-          </div>
-          <div className="min-w-[180px] space-y-4 md:pr-10">
-            {[
-              { label: 'Completed Rides', color: '#2D9CDB', value: overallTrips.completed || 0 },
-              { label: 'Cancelled Rides', color: '#EB5757', value: overallTrips.cancelled || 0 },
-              { label: 'Scheduled Rides', color: '#27AE60', value: overallTrips.scheduled || 0 },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-3 w-3 rounded-sm" style={{ backgroundColor: item.color }} />
-                  <span className="text-[12px] font-semibold uppercase leading-none tracking-tight text-gray-600">{item.label}</span>
-                </div>
-                <span className="text-[14px] font-black text-gray-950">{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col rounded-[32px] border border-gray-100 bg-white p-8 shadow-sm">
-          <h3 className="mb-10 text-[14px] font-semibold uppercase tracking-wider text-gray-400">Overall Earnings</h3>
-          <EarningsLineChart points={earningsChartPoints} />
-        </div>
-
-        <div className="grid h-full grid-cols-2 gap-4">
-          <MiniStat label="Overall Earnings" value={currency(overallEarnings.total)} icon={IndianRupee} accentClass="border-rose-200/50 bg-rose-200/20" iconClass="text-rose-600" isLoading={isLoading} />
-          <MiniStat label="By Cash" value={currency(overallEarnings.by_cash)} icon={Wallet} accentClass="border-amber-200/50 bg-amber-200/20" iconClass="text-amber-600" isLoading={isLoading} />
-          <MiniStat label="By Wallet" value={currency(overallEarnings.by_wallet)} icon={Wallet} accentClass="border-emerald-200/50 bg-emerald-200/20" iconClass="text-emerald-600" isLoading={isLoading} />
-          <MiniStat label="By Card/Online" value={currency(overallEarnings.by_card)} icon={CreditCard} accentClass="border-blue-200/50 bg-blue-200/20" iconClass="text-blue-600" isLoading={isLoading} />
-          <MiniStat label="Admin Commission" value={currency(overallEarnings.admin_commission)} icon={ShieldCheck} accentClass="border-indigo-200/50 bg-indigo-200/20" iconClass="text-indigo-600" isLoading={isLoading} />
-          <MiniStat label="Drivers Earnings" value={currency(overallEarnings.driver_earnings)} icon={UserCheck} accentClass="border-gray-200/70 bg-gray-200/30" iconClass="text-gray-700" isLoading={isLoading} />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="flex flex-col rounded-[32px] border border-gray-100 bg-white p-8 shadow-sm">
-          <h3 className="mb-10 text-[14px] font-semibold uppercase tracking-wider text-gray-400">Cancellation Chart</h3>
-          <div className="h-48 w-full mt-auto">
-            <SimpleBarChart data={cancelChartPoints} color="#10B981" />
-          </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            {[
-              { label: 'Cancelled Due to No Drivers', color: '#3F51B5' },
-              { label: 'Cancelled By Users', color: '#FFB300' },
-              { label: 'Cancelled By Drivers', color: '#009688' },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center gap-2">
-                <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-[9px] font-semibold uppercase tracking-tight text-gray-400">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid h-full grid-cols-2 gap-4">
-          <button
-            type="button"
-            onClick={() => navigate('/taxi/admin/trips')}
-            className="flex w-full items-center justify-between rounded-[28px] border border-gray-50 bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <div>
-              <p className="mb-1 text-[9px] font-semibold uppercase leading-none tracking-wider text-gray-400">Total Request Cancelled</p>
-              <p className="text-2xl font-semibold leading-none tracking-tight text-gray-950">{cancelChart.total || 0}</p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
-              <Bell size={18} />
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/taxi/admin/trips')}
-            className="flex w-full items-center justify-between rounded-[28px] border border-gray-50 bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <div>
-              <p className="mb-1 text-[9px] font-semibold uppercase leading-none tracking-widest text-gray-400">Cancelled By Users</p>
-              <p className="text-2xl font-semibold leading-none tracking-tight text-gray-950">{cancelChart.byUser || 0}</p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-amber-500">
-              <CircleAlert size={18} />
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/taxi/admin/drivers')}
-            className="flex w-full items-center justify-between rounded-[28px] border border-gray-50 bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <div>
-              <p className="mb-1 text-[9px] font-semibold uppercase leading-none tracking-widest text-gray-400">Cancelled By Drivers</p>
-              <p className="text-2xl font-semibold leading-none tracking-tight text-gray-950">{cancelChart.byDriver || 0}</p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-500">
-              <Car size={18} />
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/taxi/admin/ongoing')}
-            className="flex w-full items-center justify-between rounded-[28px] border border-gray-50 bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <div>
-              <p className="mb-1 text-[9px] font-semibold uppercase leading-none tracking-wider text-gray-400">Cancelled By No Driver</p>
-              <p className="text-2xl font-semibold leading-none tracking-tight text-gray-950">{cancelChart.noDriver || 0}</p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-50 text-cyan-500">
-              <UserPlus size={18} />
-            </div>
-          </button>
+        <div className="space-y-6">
+          <Panel title="Top drivers" subtitle="By completed trips">
+            {(d.topDrivers || []).length ? (
+              <ul className="space-y-3">
+                {d.topDrivers.map((driver, index) => (
+                  <li key={driver.id} className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-sm font-bold text-neutral-600">{index + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-neutral-900">{driver.name}</p>
+                      <p className="truncate text-xs text-neutral-500">{driver.vehicleNumber || driver.phone || '-'}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-semibold">{num(driver.trips)} trips</p>
+                      <p className="flex items-center justify-end gap-1 text-xs text-neutral-500">{driver.rating ? <><Star size={11} className="fill-amber-400 text-amber-400" />{driver.rating.toFixed(1)} · </> : null}{money(driver.earnings)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : <Empty text="No completed trips yet" />}
+          </Panel>
+          <Panel title="New users" subtitle="Latest sign-ups">
+            {(d.recentUsers || []).length ? (
+              <ul className="space-y-3">
+                {d.recentUsers.map((user) => (
+                  <li key={user.id} className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-600">{(user.name || 'U').charAt(0).toUpperCase()}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-neutral-900">{user.name}</p>
+                      <p className="text-xs text-neutral-500">{user.phone || '-'}</p>
+                    </div>
+                    <span className="text-xs text-neutral-500">{when(user.createdAt)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <Empty text="No users yet" />}
+          </Panel>
         </div>
       </div>
     </div>

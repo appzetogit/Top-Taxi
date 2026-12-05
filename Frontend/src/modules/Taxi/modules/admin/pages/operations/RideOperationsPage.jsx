@@ -679,7 +679,7 @@ const RideOperationsPage = ({
                 <button
                   type="button"
                   onClick={() => setShowFilters((value) => !value)}
-                  className="flex items-center gap-2 rounded-lg bg-[#f46b45] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm"
+                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-sm"
                 >
                   <Filter size={16} /> Filters
                   {activeFilterCount > 0 && (

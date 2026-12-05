@@ -540,7 +540,7 @@ const VehicleType = ({ mode: propMode }) => {
             </div>
             <button
               onClick={() => navigate('/taxi/admin/pricing/vehicle-type/create')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#ff6b4a] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-orange/20 transition hover:bg-[#f55a37]"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-orange/20 transition hover:bg-blue-700"
             >
               <Plus size={18} />
               Add Vehicle
@@ -922,7 +922,7 @@ const VehicleType = ({ mode: propMode }) => {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-black text-slate-900">{formData.name || 'Taxi'}</p>
-                    <span className="rounded bg-primary-orange/50 px-1.5 py-0.5 text-[7px] font-black text-white">FASTEST</span>
+                    <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[7px] font-black text-white">FASTEST</span>
                   </div>
                   <p className="truncate text-[11px] font-bold text-slate-500">{formData.short_description || formData.description || 'Closest driver 940 m away'}</p>
                 </div>

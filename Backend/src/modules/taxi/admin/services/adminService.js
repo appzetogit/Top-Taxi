@@ -7776,7 +7776,7 @@ export const getDashboardData = async () => {
     Owner.countDocuments(),
     Driver.countDocuments({ approve: true }),
     Ride.find()
-      .select('status liveStatus fare paymentMethod commissionAmount driverEarnings driverId createdAt updatedAt completedAt')
+      .select('status liveStatus fare paymentMethod commissionAmount driverEarnings driverId userId serviceType pickupAddress dropAddress createdAt updatedAt completedAt')
       .sort({ createdAt: -1 })
       .lean(),
     SupportTicket.aggregate([
@@ -7929,6 +7929,78 @@ export const getDashboardData = async () => {
     };
   });
 
+  // ---- Extra live figures for the dashboard (all read from the same rides list) ----
+  const dayKey = (date) => {
+    const d = new Date(date);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const last7Days = [];
+  for (let index = 6; index >= 0; index -= 1) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - index);
+    last7Days.push({
+      key: dayKey(date),
+      label: date.toLocaleString('en-IN', { weekday: 'short' }),
+      trips: 0,
+      completed: 0,
+      cancelled: 0,
+      revenue: 0,
+    });
+  }
+  const last7Map = new Map(last7Days.map((day) => [day.key, day]));
+  const hourly = Array.from({ length: 24 }, (_, hour) => ({ label: String(hour).padStart(2, '0'), trips: 0 }));
+  const serviceMixMap = {};
+  const paymentMixMap = {};
+  const driverTotals = new Map();
+  rides.forEach((ride) => {
+    const created = ride?.createdAt ? new Date(ride.createdAt) : null;
+    if (created && !Number.isNaN(created.getTime())) {
+      const day = last7Map.get(dayKey(created));
+      if (day) day.trips += 1;
+      if (created >= startOfToday && created <= endOfToday) hourly[created.getHours()].trips += 1;
+    }
+    const serviceType = String(ride?.serviceType || 'ride').toLowerCase();
+    serviceMixMap[serviceType] = (serviceMixMap[serviceType] || 0) + 1;
+    if (isCompletedRide(ride)) {
+      const eventDate = getRideEventDate(ride);
+      const day = eventDate ? last7Map.get(dayKey(eventDate)) : null;
+      if (day) {
+        day.completed += 1;
+        day.revenue += Number(ride?.fare || 0);
+      }
+      const method = String(ride?.paymentMethod || 'cash').toLowerCase();
+      paymentMixMap[method] = (paymentMixMap[method] || 0) + Number(ride?.fare || 0);
+      if (ride?.driverId) {
+        const key = String(ride.driverId);
+        const entry = driverTotals.get(key) || { driverId: key, trips: 0, earnings: 0 };
+        entry.trips += 1;
+        entry.earnings += Number(ride?.driverEarnings ?? Number(ride?.fare || 0) - Number(ride?.commissionAmount || 0));
+        driverTotals.set(key, entry);
+      }
+    } else if (isCancelledRide(ride)) {
+      const eventDate = getRideEventDate(ride);
+      const day = eventDate ? last7Map.get(dayKey(eventDate)) : null;
+      if (day) day.cancelled += 1;
+    }
+  });
+
+  const topDriverRows = [...driverTotals.values()].sort((a, b) => b.trips - a.trips || b.earnings - a.earnings).slice(0, 5);
+  const recentRideRows = rides.slice(0, 8);
+  const driverIds = [...new Set([...topDriverRows.map((row) => row.driverId), ...recentRideRows.map((ride) => String(ride?.driverId || '')).filter(Boolean)])];
+  const userIds = [...new Set(recentRideRows.map((ride) => String(ride?.userId || '')).filter(Boolean))];
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const [driverDocs, userDocs, onlineDrivers, onRideDrivers, newUsers7d, newDrivers7d, recentUsers] = await Promise.all([
+    driverIds.length ? Driver.find({ _id: { $in: driverIds } }).select('name phone vehicleNumber rating').lean() : [],
+    userIds.length ? User.find({ _id: { $in: userIds } }).select('name phone').lean() : [],
+    Driver.countDocuments({ isOnline: true }),
+    Driver.countDocuments({ isOnRide: true }),
+    User.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),
+    Driver.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),
+    User.find().select('name phone createdAt').sort({ createdAt: -1 }).limit(5).lean(),
+    ]).catch(() => [[], [], 0, 0, 0, 0, []]); // the extra panels must never break the core dashboard
+  const driverById = new Map(driverDocs.map((doc) => [String(doc._id), doc]));
+  const userById = new Map(userDocs.map((doc) => [String(doc._id), doc]));
+  const completedCount = completedRides.length;
+
   const supportTicketCounts = supportTicketStats.reduce(
     (acc, item) => {
       const key = String(item?._id || '').toLowerCase();
@@ -7946,6 +8018,40 @@ export const getDashboardData = async () => {
         declined: totalDrivers - approvedDrivers
       },
       totalOwners,
+      liveFleet: {
+        online: onlineDrivers,
+        onRide: onRideDrivers,
+        searching: rides.filter((ride) => String(ride?.status || '').toLowerCase() === RIDE_STATUS.SEARCHING).length,
+        ongoing: rides.filter((ride) => String(ride?.status || '').toLowerCase() === RIDE_STATUS.ONGOING).length,
+      },
+      growth: { newUsers7d, newDrivers7d },
+      averageFare: completedCount ? Number((totalOverallFare / completedCount).toFixed(2)) : 0,
+      cancellationRate: rides.length ? Number(((cancelledRides.length / rides.length) * 100).toFixed(1)) : 0,
+      last7Days: last7Days.map((day) => ({ ...day, revenue: Number(day.revenue.toFixed(2)) })),
+      todayHourly: hourly,
+      serviceMix: Object.entries(serviceMixMap).map(([label, total]) => ({ label, total })),
+      paymentMix: Object.entries(paymentMixMap).map(([label, amount]) => ({ label, amount: Number(amount.toFixed(2)) })),
+      topDrivers: topDriverRows.map((row) => ({
+        id: row.driverId,
+        name: driverById.get(row.driverId)?.name || 'Driver',
+        phone: driverById.get(row.driverId)?.phone || '',
+        vehicleNumber: driverById.get(row.driverId)?.vehicleNumber || '',
+        rating: Number(driverById.get(row.driverId)?.rating || 0),
+        trips: row.trips,
+        earnings: Number(row.earnings.toFixed(2)),
+      })),
+      recentRides: recentRideRows.map((ride) => ({
+        id: String(ride._id),
+        status: String(ride?.status || ''),
+        serviceType: String(ride?.serviceType || 'ride'),
+        fare: Number(ride?.fare || 0),
+        pickup: String(ride?.pickupAddress || ''),
+        drop: String(ride?.dropAddress || ''),
+        user: userById.get(String(ride?.userId || ''))?.name || 'Customer',
+        driver: driverById.get(String(ride?.driverId || ''))?.name || '',
+        createdAt: ride?.createdAt || null,
+      })),
+      recentUsers: recentUsers.map((user) => ({ id: String(user._id), name: user?.name || 'User', phone: user?.phone || '', createdAt: user?.createdAt || null })),
       total_earnings: Number(totalOverallFare.toFixed(2)),
       payment_success_rate: 99.4,
       notifiedSos: {

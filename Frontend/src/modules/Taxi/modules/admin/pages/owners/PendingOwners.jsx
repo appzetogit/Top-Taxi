@@ -297,7 +297,7 @@ const PendingOwners = () => {
               <option value={200}>200</option>
             </select>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 text-sm text-white bg-primary-orange/50 rounded-lg hover:bg-accent-orange transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-accent-orange transition-colors">
             <Filter size={16} /> Filters
           </button>
         </div>
