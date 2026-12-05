@@ -34,6 +34,7 @@ import {
   Package,
   PlusCircle,
   Search,
+  X,
   Settings,
   Settings2,
   Share2,
@@ -620,6 +621,7 @@ const AdminLayout = () => {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [notificationTab, setNotificationTab] = useState('ride_requests');
   const [searchTerm, setSearchTerm] = useState('');
+  const [sidebarQuery, setSidebarQuery] = useState('');
   const [rideRequestFeed, setRideRequestFeed] = useState({
     results: [],
     paginator: { current_page: 1, last_page: 1, total: 0 },
@@ -815,13 +817,6 @@ const AdminLayout = () => {
       {
         title: 'Home',
         items: [
-          {
-            icon: UserCog,
-            label: 'Admin Management',
-            subItems: [
-              { label: 'Admins', path: '/admin/master/admins', permission: 'subadmins.manage' },
-            ],
-          },
           { icon: Home, label: 'Dashboard', path: '/taxi/admin/dashboard', permission: 'dashboard.view' },
           { icon: IndianRupee, label: 'Admin Earnings', path: '/taxi/admin/earnings', permission: 'earnings.view' },
           { icon: MessageCircle, label: 'Chat', path: '/taxi/admin/chat', permission: 'chat.view' },
@@ -1091,6 +1086,14 @@ const AdminLayout = () => {
       .slice(0, 14);
   }, [searchEntries, searchTerm]);
 
+  const sidebarSearchResults = useMemo(() => {
+    const query = sidebarQuery.trim().toLowerCase();
+    if (!query) return [];
+    return searchEntries
+      .filter((entry) => entry.keywords.includes(query) || entry.path.toLowerCase().includes(query))
+      .slice(0, 12);
+  }, [searchEntries, sidebarQuery]);
+
   const pagedBookings = useMemo(() => {
     const total = visibleBookingsFeed.length;
     const lastPage = Math.max(1, Math.ceil(total / NOTIFICATION_PAGE_SIZE));
@@ -1158,6 +1161,7 @@ const AdminLayout = () => {
   useEffect(() => {
     setIsSearchOpen(false);
     setSearchTerm('');
+    setSidebarQuery('');
     setIsNotificationsOpen(false);
   }, [location.pathname]);
 
@@ -1545,6 +1549,50 @@ const AdminLayout = () => {
               </div>
             )}
           </div>
+
+          {!isCollapsed && (
+            <div className="relative z-20 px-4 pb-3">
+              <div className="flex items-center gap-2 rounded-xl border border-[var(--sb-hover)] bg-[var(--sb-hover)] px-3 py-2">
+                <Search size={15} className="shrink-0 text-[var(--sb-ink-faint)]" />
+                <input
+                  type="text"
+                  value={sidebarQuery}
+                  onChange={(event) => setSidebarQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') setSidebarQuery('');
+                    if (event.key === 'Enter' && sidebarSearchResults[0]) navigate(sidebarSearchResults[0].path);
+                  }}
+                  placeholder="Search menu..."
+                  aria-label="Search the sidebar"
+                  className="w-full bg-transparent text-[13px] font-semibold text-[var(--sb-ink-soft)] outline-none placeholder:text-[var(--sb-ink-faint)]"
+                />
+                {sidebarQuery && (
+                  <button type="button" onClick={() => setSidebarQuery('')} aria-label="Clear search" className="shrink-0 text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)]">
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+              {sidebarQuery.trim() && (
+                <div className="absolute left-4 right-4 top-full mt-1 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                  {sidebarSearchResults.length === 0 ? (
+                    <p className="px-3 py-3 text-xs font-semibold text-slate-500">Nothing in the menu matches</p>
+                  ) : (
+                    sidebarSearchResults.map((entry) => (
+                      <button
+                        key={entry.path}
+                        type="button"
+                        onClick={() => navigate(entry.path)}
+                        className="flex w-full flex-col rounded-lg px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+                      >
+                        <span className="truncate text-[13px] font-bold text-slate-900 dark:text-slate-100">{entry.label}</span>
+                        {entry.trail.length > 0 && <span className="truncate text-[11px] font-semibold text-slate-500">{entry.trail.join(' › ')}</span>}
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <nav className="no-scrollbar mt-0 flex-1 space-y-8 overflow-y-auto px-4 pb-12 scroll-smooth">
             {sidebarSections.map((section) => (
