@@ -306,13 +306,6 @@ const AdminBidRideSettings = lazy(() => import('./modules/admin/pages/settings/B
 const AdminWalletSettings = lazy(() => import('./modules/admin/pages/settings/WalletSettings'));
 const AdminTipSettings = lazy(() => import('./modules/admin/pages/settings/TipSettings'));
 const AdminAppModules = lazy(() => import('./modules/admin/pages/settings/AppModules'));
-const AdminOnboardingScreens = lazy(() => import('./modules/admin/pages/settings/OnboardingScreens'));
-const AdminPaymentGateways = lazy(() => import('./modules/admin/pages/settings/PaymentGateways'));
-const AdminSMSGateways = lazy(() => import('./modules/admin/pages/settings/SMSGateways'));
-const AdminFirebaseSettings = lazy(() => import('./modules/admin/pages/settings/FirebaseSettings'));
-const AdminMapSettings = lazy(() => import('./modules/admin/pages/settings/MapSettings'));
-const AdminMailSettings = lazy(() => import('./modules/admin/pages/settings/MailSettings'));
-const AdminNotificationChannels = lazy(() => import('./modules/admin/pages/settings/NotificationChannels'));
 const AdminDispatcherAddons = lazy(() => import('./modules/admin/pages/settings/DispatcherAddons'));
 const AdminLogoSettings = lazy(() => import('./modules/admin/pages/settings/LogoSettings'));
 const AdminCountryManagement = lazy(() => import('./modules/admin/pages/masters/CountryManagement'));
@@ -1643,10 +1636,6 @@ function TaxiApp() {
                 path="settings/app/country"
                 element={<AdminCountryManagement />}
               />
-              <Route
-                path="settings/app/onboard"
-                element={<AdminOnboardingScreens />}
-              />
 
               <Route
                 path="settings/business/*"
@@ -1657,30 +1646,6 @@ function TaxiApp() {
                 element={<AdminGeneralSettings />}
               />
 
-              <Route
-                path="settings/third-party/payment"
-                element={<AdminPaymentGateways />}
-              />
-              <Route
-                path="settings/third-party/sms"
-                element={<AdminSMSGateways />}
-              />
-              <Route
-                path="settings/third-party/firebase"
-                element={<AdminFirebaseSettings />}
-              />
-              <Route
-                path="settings/third-party/map-apis"
-                element={<AdminMapSettings />}
-              />
-              <Route
-                path="settings/third-party/mail"
-                element={<AdminMailSettings />}
-              />
-              <Route
-                path="settings/third-party/notification-channel"
-                element={<AdminNotificationChannels />}
-              />
               <Route
                 path="settings/addons/dispatcher"
                 element={<AdminDispatcherAddons />}

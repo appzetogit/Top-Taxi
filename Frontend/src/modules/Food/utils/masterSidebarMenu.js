@@ -101,7 +101,6 @@ export const masterSidebarMenu = [
           { label: "Quick · Banners", path: "/admin/quick-commerce/banners" },
           { label: "Quick · Promotional Banners", path: "/admin/quick-commerce/promotional-banner" },
           { label: "Taxi · Banners", path: "/taxi/admin/promotions/banner-image" },
-          { label: "Taxi · Onboarding Screens", path: "/taxi/admin/settings/app/onboard" },
         ],
       },
       {
@@ -117,6 +116,12 @@ export const masterSidebarMenu = [
           { label: "Quick · Push Notifications", path: "/admin/quick-commerce/broadcast-notification" },
           { label: "Taxi · Push Notifications", path: "/taxi/admin/promotions/send-notification" },
           { label: "Taxi · Wallet Settings", path: "/taxi/admin/settings/app/wallet" },
+          { label: "Taxi · General Settings", path: "/taxi/admin/settings/business/general" },
+          { label: "Taxi · Customization", path: "/taxi/admin/settings/business/customization" },
+          { label: "Taxi · Logos", path: "/taxi/admin/settings/business/logos" },
+          { label: "Taxi · Ride Settings", path: "/taxi/admin/settings/business/transport-ride" },
+          { label: "Taxi · Bid Ride Settings", path: "/taxi/admin/settings/business/bid-ride" },
+          { label: "Taxi · Tip Settings", path: "/taxi/admin/settings/app/tip" },
         ],
       },
       {
@@ -130,6 +135,10 @@ export const masterSidebarMenu = [
           { label: "Help & Support Content", path: "/admin/food/pages-social-media/help-support" },
           { label: "Taxi · User Pages", path: "/taxi/admin/settings/cms/user" },
           { label: "Taxi · Driver Pages", path: "/taxi/admin/settings/cms/driver" },
+          { label: "Taxi · Website Home", path: "/taxi/admin/settings/cms/home" },
+          { label: "Taxi · Website About Us", path: "/taxi/admin/settings/cms/about" },
+          { label: "Taxi · Website Contact", path: "/taxi/admin/settings/cms/contact" },
+          { label: "Taxi · Privacy, Terms & Refund", path: "/taxi/admin/settings/cms/legal" },
         ],
       },
       {

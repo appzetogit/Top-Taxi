@@ -1014,19 +1014,6 @@ const AdminLayout = () => {
             subItems: [
               { label: 'Wallet Settings', path: '/taxi/admin/settings/app/wallet', permission: 'settings.view' },
               { label: 'Tip Settings', path: '/taxi/admin/settings/app/tip', permission: 'settings.view' },
-              { label: 'Mobile App Landing/Onboard Screens Settings', path: '/taxi/admin/settings/app/onboard', permission: 'settings.view' },
-            ],
-          },
-          {
-            icon: Settings2,
-            label: 'Third-party Settings',
-            permission: 'settings.view',
-            subItems: [
-              // Payments, SMS and email are set once for every service in Master Settings.
-              { label: 'Payments, SMS & Email (Master)', path: '/admin/master/settings', permission: 'settings.view' },
-              { label: 'Firebase Settings', path: '/taxi/admin/settings/third-party/firebase', permission: 'settings.view' },
-              { label: 'Map and Map APIs Settings', path: '/taxi/admin/settings/third-party/map-apis', permission: 'settings.view' },
-              // { label: 'Notification Channel', path: '/taxi/admin/settings/third-party/notification-channel' },
             ],
           },
           // {
@@ -1034,17 +1021,6 @@ const AdminLayout = () => {
           //   label: 'Addons',
           //   subItems: [{ label: 'Dispatcher Addons', path: '/taxi/admin/settings/addons/dispatcher' }],
           // },
-          {
-            icon: Monitor,
-            label: 'CMS-Landing Website',
-            permission: 'settings.view',
-            subItems: [
-              { label: 'Home', path: '/taxi/admin/settings/cms/home', permission: 'settings.view' },
-              { label: 'About Us', path: '/taxi/admin/settings/cms/about', permission: 'settings.view' },
-              { label: 'Contact', path: '/taxi/admin/settings/cms/contact', permission: 'settings.view' },
-              { label: 'Privacy, Terms & Refund Policy', path: '/taxi/admin/settings/cms/legal', permission: 'settings.view' },
-            ],
-          },
         ],
       },
     ],
