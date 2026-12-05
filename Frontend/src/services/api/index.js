@@ -346,6 +346,22 @@ export const commissionOverviewAPI = {
 };
 
 // Master > Home Screen Banners: every picture on the app's home screens (core/cms).
+/** Master > Website Landing Page: the public website's content (core/website/). */
+export const websiteLandingAPI = {
+  get: () => apiClient.get("/platform/website/admin/landing", { contextModule: "admin" }),
+  save: (content) => apiClient.put("/platform/website/admin/landing", { content }, { contextModule: "admin" }),
+  reset: () => apiClient.post("/platform/website/admin/reset", {}, { contextModule: "admin" }),
+  /** One image; answers { url }. */
+  upload: (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return apiClient.post("/platform/website/admin/upload", formData, {
+      contextModule: "admin",
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+};
+
 // The path avoids the word "banner", which ad blockers abort requests on.
 export const homeContentAPI = {
   list: () => apiClient.get("/platform/home-content", { contextModule: "admin" }),

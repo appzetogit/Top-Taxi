@@ -44,6 +44,7 @@ import supportInboxRoutes from '../core/support/supportInbox.routes.js';
 import couponListRoutes from '../core/promotions/couponList.routes.js';
 import platformPnlRoutes from '../core/finance/platformPnl.routes.js';
 import homeContentRoutes from '../core/cms/homeContent.routes.js';
+import { publicWebsiteRouter, adminWebsiteRouter } from '../core/website/websiteLanding.routes.js';
 import commissionOverviewRoutes from '../core/finance/commissionOverview.routes.js';
 import myOrdersRoutes from '../core/orders/myOrders.routes.js';
 import { getPublicAppLegal } from '../core/settings/appLegal.js';
@@ -127,6 +128,9 @@ router.use('/v1/platform/coupons', couponListRoutes);
 router.use('/v1/platform/pnl', platformPnlRoutes);
 // Every home-screen banner in one list (Master > Home Screen Banners).
 router.use('/v1/platform/home-content', homeContentRoutes);
+// The public website's content: a public read, and the Master editor's own admin routes.
+router.use('/v1/platform/website/admin', adminWebsiteRouter);
+router.use('/v1/platform/website', publicWebsiteRouter);
 // What the platform takes from every partner (Master > Commission Overview).
 router.use('/v1/platform/commission', commissionOverviewRoutes);
 // The customer's orders from every service, in one list (the app's My Orders).

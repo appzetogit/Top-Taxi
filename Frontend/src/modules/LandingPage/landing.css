@@ -1,0 +1,39 @@
+/* The public website. Colours come from the four logo colours (--c-food/taxi/quick/shop), set on .landing-root. */
+
+.landing-root {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.landing-gradient-text {
+  background: linear-gradient(100deg, var(--c-food), var(--c-taxi) 35%, var(--c-quick) 65%, var(--c-shop));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: landing-gradient 7s ease-in-out infinite alternate;
+}
+
+@keyframes landing-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.landing-marquee {
+  animation: landing-marquee 38s linear infinite;
+}
+.landing-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes landing-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.landing-root .no-scrollbar::-webkit-scrollbar { display: none; }
+.landing-root .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-gradient-text, .landing-marquee { animation: none; }
+}

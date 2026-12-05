@@ -129,16 +129,12 @@ export const masterSidebarMenu = [
         label: "Pages & Social Media",
         icon: "FileText",
         subItems: [
+          { label: "Website Landing Page", path: "/admin/master/website-landing" },
           { label: "Website Legal Pages", path: "/admin/master/settings/legal" },
           { label: "App Terms (all apps)", path: "/admin/master/settings/appTerms" },
           { label: "About Us", path: "/admin/food/pages-social-media/about" },
           { label: "Help & Support Content", path: "/admin/food/pages-social-media/help-support" },
-          { label: "Taxi · User Pages", path: "/taxi/admin/settings/cms/user" },
-          { label: "Taxi · Driver Pages", path: "/taxi/admin/settings/cms/driver" },
-          { label: "Taxi · Website Home", path: "/taxi/admin/settings/cms/home" },
-          { label: "Taxi · Website About Us", path: "/taxi/admin/settings/cms/about" },
-          { label: "Taxi · Website Contact", path: "/taxi/admin/settings/cms/contact" },
-          { label: "Taxi · Privacy, Terms & Refund", path: "/taxi/admin/settings/cms/legal" },
+          { label: "Taxi · About, Terms & Policy Pages", path: "/taxi/admin/settings/cms/about" },
         ],
       },
       {

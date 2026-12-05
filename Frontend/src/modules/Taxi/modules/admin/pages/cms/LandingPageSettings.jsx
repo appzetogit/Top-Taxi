@@ -179,7 +179,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
   const queryParams = new URLSearchParams(location.search);
   const paramTab = queryParams.get('tab');
 
-  const [activeTab, setActiveTab] = useState(paramTab || defaultTab);
+  const [activeTab, setActiveTab] = useState('pages');
   const [activePage, setActivePage] = useState(defaultPage);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -411,12 +411,12 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
           <ChevronRight size={12} />
           <span>CMS</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700">Landing Page CMS</span>
+          <span className="text-gray-700">Website Pages</span>
         </div>
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900">Landing Page Management</h1>
-            <p className="text-gray-400 font-bold text-[11px] mt-1 uppercase tracking-widest leading-none">Make the landing page and footer policies completely dynamic</p>
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900">Website Pages</h1>
+            <p className="text-gray-400 font-bold text-[11px] mt-1 uppercase tracking-widest leading-none">About Us, Careers, Newsroom, Terms, Privacy and refund policies</p>
           </div>
           <button onClick={() => navigate('/taxi/admin/dashboard')} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm">
             <ArrowLeft size={16} /> Back to Dashboard
@@ -429,11 +429,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
         {/* Navigation Tabs */}
         <div className="w-full lg:w-64 shrink-0 space-y-2">
           {[
-            { id: 'general', label: 'Branding & Hero', icon: <ImageIcon size={18} /> },
-            { id: 'social', label: 'Social & Store Links', icon: <LinkIcon size={18} /> },
-            { id: 'contact', label: 'Contact & Location', icon: <MapPin size={18} /> },
-            { id: 'faqs', label: 'Frequently FAQs', icon: <Plus size={18} /> },
-            { id: 'pages', label: 'Footer Policies & About', icon: <FileText size={18} /> },
+            { id: 'pages', label: 'About, Terms & Policies', icon: <FileText size={18} /> },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -454,248 +450,13 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
               <Globe size={16} /> Live Sync
             </div>
             <p className="text-[11px] font-semibold text-amber-800 leading-relaxed">
-              Updates saved here will propagate instantly to the public landing page at <a href="/" target="_blank" className="underline font-bold text-amber-900">your website's home page (/)</a>.
+              These pages open from the app and website links (About, Careers, Newsroom, Terms, Privacy, Refund). The website's home page is edited in <a href="/admin/master/website-landing" className="underline font-bold text-amber-900">Master &gt; Website Landing Page</a>.
             </p>
           </div>
         </div>
 
         {/* Form/Content Section */}
         <div className="flex-1 space-y-6">
-
-          {activeTab === 'general' && (
-            <div className="space-y-6">
-              <SectionCard title="Hero Section Configurations" subtitle="Edit main headers, descriptors, and media links">
-                <div className="grid grid-cols-1 gap-6">
-                  <InputField
-                    label="Hero Main Title"
-                    name="hero_title"
-                    value={settings.hero_title}
-                    onChange={handleChange}
-                    placeholder="All-in-One Platform for Rides, Food & Logistics"
-                  />
-                  <div className="space-y-1">
-                    <label className="block text-xs font-semibold text-gray-500 mb-1.5">Hero Main Description</label>
-                    <textarea
-                      value={settings.hero_description || ''}
-                      onChange={(e) => handleChange('hero_description', e.target.value)}
-                      placeholder="Gogo is the multi-service super-app..."
-                      rows={3}
-                      className="w-full border border-gray-200 rounded-lg p-4 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors shadow-sm resize-y"
-                    />
-                  </div>
-                  <InputField
-                    label="Promotional/Hero Video Link (YouTube embed link)"
-                    name="video_url"
-                    value={settings.video_url}
-                    onChange={handleChange}
-                    placeholder="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                    info="Specify embed URL so it displays in an iframe player."
-                  />
-                </div>
-              </SectionCard>
-
-              <SectionCard title="Branding Media Uploads" subtitle="Select files to preview and publish. Maximum file size is 5MB.">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                  {/* Brand Logo */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-gray-500">Brand Logo Graphic</label>
-                    <div className="aspect-[3/1] border border-dashed border-gray-200 rounded-xl bg-gray-50/50 flex flex-col items-center justify-center p-4 relative overflow-hidden group">
-                      {settings.logo_url ? (
-                        <img src={settings.logo_url} alt="Logo Preview" className="h-full object-contain" />
-                      ) : (
-                        <div className="text-center text-gray-400 text-xs">
-                          <ImageIcon size={24} className="mx-auto mb-2 opacity-50" />
-                          <span>No logo uploaded</span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
-                          <Upload size={16} />
-                          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('logo_url', e.target.files[0])} />
-                        </label>
-                        {settings.logo_url && (
-                          <button onClick={() => handleChange('logo_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
-                            <X size={16} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Hero Image */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-gray-500">Hero Section Main Illustration</label>
-                    <div className="aspect-[3/1] border border-dashed border-gray-200 rounded-xl bg-gray-50/50 flex flex-col items-center justify-center p-4 relative overflow-hidden group">
-                      {settings.hero_image_url ? (
-                        <img src={settings.hero_image_url} alt="Hero Preview" className="h-full object-contain" />
-                      ) : (
-                        <div className="text-center text-gray-400 text-xs">
-                          <ImageIcon size={24} className="mx-auto mb-2 opacity-50" />
-                          <span>No hero image uploaded</span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
-                          <Upload size={16} />
-                          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('hero_image_url', e.target.files[0])} />
-                        </label>
-                        {settings.hero_image_url && (
-                          <button onClick={() => handleChange('hero_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
-                            <X size={16} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Why Us Image */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-gray-500">Why Us Accent Background Graphic</label>
-                    <div className="aspect-[3/1] border border-dashed border-gray-200 rounded-xl bg-gray-50/50 flex flex-col items-center justify-center p-4 relative overflow-hidden group">
-                      {settings.why_us_image_url ? (
-                        <img src={settings.why_us_image_url} alt="Why Us Preview" className="h-full object-contain" />
-                      ) : (
-                        <div className="text-center text-gray-400 text-xs">
-                          <ImageIcon size={24} className="mx-auto mb-2 opacity-50" />
-                          <span>No illustration uploaded</span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <label className="p-2 bg-white text-gray-900 rounded-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
-                          <Upload size={16} />
-                          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files[0] && handleImageSelect('why_us_image_url', e.target.files[0])} />
-                        </label>
-                        {settings.why_us_image_url && (
-                          <button onClick={() => handleChange('why_us_image_url', '')} className="p-2 bg-red-500 text-white rounded-lg shadow-sm hover:scale-105 transition-transform">
-                            <X size={16} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </SectionCard>
-            </div>
-          )}
-
-          {activeTab === 'social' && (
-            <div className="space-y-6">
-              <SectionCard title="Social Media Connections" subtitle="Add full URLs to your corporate channels">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <InputField label="Facebook URL" name="facebook" value={settings.social_links.facebook} onChange={(n, v) => handleNestedChange('social_links', n, v)} placeholder="https://facebook.com/yourbrand" />
-                  <InputField label="Twitter/X URL" name="twitter" value={settings.social_links.twitter} onChange={(n, v) => handleNestedChange('social_links', n, v)} placeholder="https://twitter.com/yourbrand" />
-                  <InputField label="Instagram URL" name="instagram" value={settings.social_links.instagram} onChange={(n, v) => handleNestedChange('social_links', n, v)} placeholder="https://instagram.com/yourbrand" />
-                  <InputField label="LinkedIn URL" name="linkedin" value={settings.social_links.linkedin} onChange={(n, v) => handleNestedChange('social_links', n, v)} placeholder="https://linkedin.com/company/yourbrand" />
-                  <InputField label="YouTube Channel URL" name="youtube" value={settings.social_links.youtube} onChange={(n, v) => handleNestedChange('social_links', n, v)} placeholder="https://youtube.com/yourbrand" />
-                </div>
-              </SectionCard>
-
-              <SectionCard title="Mobile Stores Link Badges" subtitle="App download redirects from hero and footer blocks">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <InputField label="Google Play Store Badge URL" name="play_store_url" value={settings.play_store_url} onChange={handleChange} placeholder="https://play.google.com/store/apps/details?id=..." />
-                  <InputField label="Apple App Store Badge URL" name="app_store_url" value={settings.app_store_url} onChange={handleChange} placeholder="https://apps.apple.com/app/id..." />
-                </div>
-              </SectionCard>
-            </div>
-          )}
-
-          {activeTab === 'contact' && (
-            <SectionCard title="Office Contacts & Coordinates" subtitle="Used in the footer address coordinates and contact lists">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="md:col-span-2">
-                  <InputField label="Office Physical Address" name="contact_address" value={settings.contact_address} onChange={handleChange} placeholder="123 Corporate St, Sector 5..." />
-                </div>
-                <InputField label="Support Contact Email" name="contact_email" value={settings.contact_email} onChange={handleChange} placeholder="k9bharatrides@gmail.com" />
-                <InputField label="Support Hotline Number" name="contact_phone" value={settings.contact_phone} onChange={handleChange} placeholder="+91 7358789910" />
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5">Map Latitude</label>
-                  <input
-                    type="number"
-                    step="0.000001"
-                    value={settings.contact_location.lat}
-                    onChange={(e) => handleNestedChange('contact_location', 'lat', Number(e.target.value))}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5">Map Longitude</label>
-                  <input
-                    type="number"
-                    step="0.000001"
-                    value={settings.contact_location.lng}
-                    onChange={(e) => handleNestedChange('contact_location', 'lng', Number(e.target.value))}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
-                  />
-                </div>
-              </div>
-            </SectionCard>
-          )}
-
-          {activeTab === 'faqs' && (
-            <div className="space-y-6">
-              <SectionCard title="Add Frequently Asked Question" subtitle="Create a Q&A record. Required values.">
-                <div className="space-y-4">
-                  <InputField
-                    label="Question"
-                    name="question"
-                    value={faqInput.question}
-                    onChange={(n, v) => setFaqInput(prev => ({ ...prev, question: v }))}
-                    placeholder="E.g., How long do refunds take?"
-                  />
-                  <div className="space-y-1">
-                    <label className="block text-xs font-semibold text-gray-500 mb-1.5">Answer</label>
-                    <textarea
-                      value={faqInput.answer}
-                      onChange={(e) => setFaqInput(prev => ({ ...prev, answer: e.target.value }))}
-                      placeholder="Type accordion details..."
-                      rows={3}
-                      className="w-full border border-gray-200 rounded-lg p-4 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm resize-y"
-                    />
-                  </div>
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      onClick={handleAddFaq}
-                      className="px-4 py-2 bg-black text-white rounded-lg text-xs font-bold hover:opacity-90 flex items-center gap-2"
-                    >
-                      <Plus size={14} /> Add FAQ to List
-                    </button>
-                  </div>
-                </div>
-              </SectionCard>
-
-              <SectionCard title="Active FAQs Accordion List" subtitle="Order matches display arrangement on landing page">
-                {settings.faqs.length === 0 ? (
-                  <p className="text-gray-400 text-xs italic text-center py-6">No FAQs configured yet.</p>
-                ) : (
-                  <div className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden shadow-sm">
-                    {settings.faqs.map((faq, idx) => (
-                      <div key={idx} className="p-4 bg-white hover:bg-gray-50/50 flex items-start justify-between gap-4 group">
-                        <div className="space-y-1">
-                          <p className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                            {faq.question}
-                          </p>
-                          <p className="text-xs text-gray-500 pl-3.5 leading-relaxed">{faq.answer}</p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveFaq(idx)}
-                          className="text-gray-300 group-hover:text-red-500 p-1 rounded-lg hover:bg-red-50 transition-colors"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </SectionCard>
-            </div>
-          )}
 
           {activeTab === 'pages' && (
             <SectionCard title="Legal & Policy Pages Content" subtitle="Select a document below to edit its HTML representation">
