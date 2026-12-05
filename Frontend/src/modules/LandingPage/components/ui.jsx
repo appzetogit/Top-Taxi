@@ -38,6 +38,8 @@ export const hexToRgba = (hex, alpha) => {
 export const linkProps = (url) => {
   const target = String(url || '#')
   if (/^https?:\/\//i.test(target)) return { href: target, target: '_blank', rel: 'noopener noreferrer' }
+  // On the other pages of the site a "#section" link goes to that section of the home page.
+  if (target.startsWith('#') && target.length > 1 && typeof window !== 'undefined' && window.location.pathname !== '/') return { href: `/${target}` }
   return { href: target }
 }
 

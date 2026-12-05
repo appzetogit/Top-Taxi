@@ -70,7 +70,7 @@ export const Navbar = () => {
   return (
     <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'border-b border-slate-200/70 bg-white/85 shadow-sm backdrop-blur-xl' : 'bg-transparent'}`}>
       <div className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all sm:px-8 ${scrolled ? 'py-2.5' : 'py-4'}`}>
-        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="flex items-center gap-2.5" aria-label={`${brand.name} home`}>
+        <a href="/" onClick={(e) => { if (window.location.pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) } }} className="flex items-center gap-2.5" aria-label={`${brand.name} home`}>
           {brand.logoUrl ? (
             <img src={brand.logoUrl} alt={brand.name} className={`-my-3 w-auto object-contain transition-all ${scrolled ? 'h-14' : 'h-[4.5rem]'}`} />
           ) : (

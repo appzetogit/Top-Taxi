@@ -22,6 +22,7 @@ export const WEBSITE_LANDING_DEFAULTS = {
     sections: {
         topBar: true,
         stats: true,
+        cta: true,
         howItWorks: true,
         features: true,
         apps: true,
@@ -52,8 +53,9 @@ export const WEBSITE_LANDING_DEFAULTS = {
     },
     hero: {
         eyebrow: 'Food  •  Groceries  •  Rides  •  Shopping',
-        title: 'Everything you need,',
-        highlight: 'one app away',
+        title: 'One app for your',
+        words: ['meals', 'groceries', 'rides', 'shopping'],
+        titleEnd: '.',
         subtitle:
             'Order food, get groceries in minutes, book a cab and shop online. One Gogo account, four services, all in your pocket.',
         primaryCtaLabel: 'Download the app',
@@ -62,6 +64,12 @@ export const WEBSITE_LANDING_DEFAULTS = {
         secondaryCtaUrl: '#services',
         trust: ['Secure payments', 'Live order tracking', '24x7 support'],
         imageUrl: '',
+        cards: [
+            { key: 'food', icon: 'Utensils', title: 'Order on the way', text: 'Arriving in 12 min' },
+            { key: 'taxi', icon: 'Car', title: 'Driver arriving', text: '3 min away' },
+            { key: 'quick', icon: 'Zap', title: 'Groceries packed', text: 'Rider picking up' },
+            { key: 'shop', icon: 'Package', title: 'Parcel shipped', text: 'Delivery by Friday' },
+        ],
     },
     services: {
         title: 'Four services. One Gogo.',
@@ -120,6 +128,11 @@ export const WEBSITE_LANDING_DEFAULTS = {
             { value: 24, suffix: 'x7', label: 'Customer support' },
             { value: 100, suffix: '%', label: 'Secure payments' },
         ],
+    },
+    cta: {
+        title: 'Ready when you are',
+        subtitle: 'Download Gogo and get your first order or ride started in under a minute.',
+        imageUrl: '',
     },
     howItWorks: {
         title: 'Get going in three steps',

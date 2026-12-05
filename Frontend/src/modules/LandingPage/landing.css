@@ -37,3 +37,25 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-gradient-text, .landing-marquee { animation: none; }
 }
+
+/* ---- long-form text on the inner pages (About, Terms, Privacy...) ---- */
+.site-prose { color: #334155; font-size: 1.0625rem; line-height: 1.85; }
+.site-prose > :first-child { margin-top: 0; }
+.site-prose h1, .site-prose h2, .site-prose h3 { color: #0f172a; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; scroll-margin-top: 96px; }
+.site-prose h1 { font-size: 2rem; margin: 2.2rem 0 1rem; }
+.site-prose h2 { font-size: 1.5rem; margin: 2.6rem 0 0.9rem; padding-top: 0.4rem; }
+.site-prose h3 { font-size: 1.2rem; margin: 1.8rem 0 0.6rem; }
+.site-prose p { margin: 0 0 1.15rem; }
+.site-prose ul, .site-prose ol { margin: 0 0 1.3rem; padding-left: 1.4rem; }
+.site-prose ul { list-style: disc; }
+.site-prose ol { list-style: decimal; }
+.site-prose li { margin: 0.4rem 0; padding-left: 0.2rem; }
+.site-prose li::marker { color: var(--c-food); font-weight: 700; }
+.site-prose a { color: var(--c-food); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.site-prose strong { color: #0f172a; font-weight: 700; }
+.site-prose blockquote { margin: 1.6rem 0; padding: 1rem 1.4rem; border-left: 4px solid var(--c-food); background: #f8fafc; border-radius: 0 1rem 1rem 0; color: #475569; }
+.site-prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+.site-prose th, .site-prose td { border: 1px solid #e2e8f0; padding: 0.7rem 0.9rem; text-align: left; }
+.site-prose th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+.site-prose hr { border: 0; border-top: 1px solid #e2e8f0; margin: 2.4rem 0; }
+.site-prose img { max-width: 100%; height: auto; border-radius: 1rem; }

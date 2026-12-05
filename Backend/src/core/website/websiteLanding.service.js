@@ -20,7 +20,7 @@ const ITEM_TEMPLATES = {
     'testimonials.items': { name: '', role: '', text: '', avatarUrl: '', rating: 5 },
 };
 const ARRAY_LIMITS = {
-    'nav.links': 8, 'hero.trust': 5, 'services.items': 8, 'stats.items': 6, 'howItWorks.steps': 6, 'features.items': 12,
+    'nav.links': 8, 'hero.trust': 5, 'hero.words': 8, 'hero.cards': 4, 'services.items': 8, 'stats.items': 6, 'howItWorks.steps': 6, 'features.items': 12,
     'apps.items': 24, 'showcase.items': 12, 'testimonials.items': 12, 'partners.items': 8, 'faq.items': 30, 'footer.columns': 6,
 };
 const LONG_TEXT = /^(description|text|a|about|subtitle)$/;

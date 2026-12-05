@@ -7,7 +7,7 @@ import { hexToRgba } from './ui'
  */
 
 const Frame = ({ children, className = '' }) => (
-  <div className={`relative mx-auto w-[260px] rounded-[2.6rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl shadow-slate-900/30 sm:w-[290px] ${className}`}>
+  <div className={`relative mx-auto w-[290px] rounded-[2.6rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl shadow-slate-900/30 ${className}`}>
     <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-slate-900" />
     <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2rem] bg-white">{children}</div>
   </div>
@@ -115,16 +115,23 @@ const ShopScreen = ({ color }) => (
   </>
 )
 
-const SCREENS = { food: FoodScreen, quick: QuickScreen, taxi: TaxiScreen, shop: ShopScreen }
+export const SCREENS = { food: FoodScreen, quick: QuickScreen, taxi: TaxiScreen, shop: ShopScreen }
 
-export default function PhoneMock({ service = 'food', color = '#1A73E8', className = '' }) {
+/** `scale` shrinks the whole phone (text included) instead of squeezing it, so it never reflows. */
+export default function PhoneMock({ service = 'food', color = '#1A73E8', className = '', scale = 1 }) {
   const Screen = SCREENS[service] || FoodScreen
-  return (
-    <Frame className={className}>
+  const phone = (
+    <Frame className="">
       <Screen color={color} />
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-around border-t border-slate-100 bg-white/95 py-2 text-slate-300 backdrop-blur">
         <Clock size={15} /><MapPin size={15} style={{ color }} /><Package size={15} /><Star size={15} />
       </div>
     </Frame>
+  )
+  if (scale === 1) return <div className={className}>{phone}</div>
+  return (
+    <div className={className} style={{ width: 290 * scale, height: 576 * scale }}>
+      <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: 290 }}>{phone}</div>
+    </div>
   )
 }

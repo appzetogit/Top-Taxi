@@ -7,7 +7,7 @@ import { ContentProvider } from './components/ui'
 import { Navbar, TopBar } from './components/Header'
 import Hero, { Ticker } from './components/Hero'
 import Services from './components/Services'
-import { Apps, Contact, Faq, Features, HowItWorks, Partners, Showcase, Stats, Testimonials } from './components/Sections'
+import { Apps, Contact, CtaBanner, Faq, Features, HowItWorks, Partners, Showcase, Stats, Testimonials } from './components/Sections'
 import Footer from './components/Footer'
 import './landing.css'
 
@@ -101,6 +101,7 @@ export default function LandingPage() {
           <Partners />
           <Faq />
           <Contact />
+          <CtaBanner />
         </main>
         <Footer />
 
