@@ -993,14 +993,6 @@ const AdminLayout = () => {
         ],
       },
       {
-        title: 'Masters',
-        items: [
-          { icon: Globe, label: 'Language', path: '/taxi/admin/masters/languages', permission: 'settings.view' },
-          // { icon: Star, label: 'Preferences', path: '/taxi/admin/masters/preferences' },
-          // { icon: ShieldCheck, label: 'Roles', path: '/taxi/admin/masters/roles' },
-        ],
-      },
-      {
         title: 'Settings',
         items: [
           {
@@ -1009,7 +1001,6 @@ const AdminLayout = () => {
             permission: 'settings.view',
             subItems: [
               { label: 'General Settings', path: '/taxi/admin/settings/business/general', permission: 'settings.view' },
-              { label: 'Landing Page CMS', path: '/taxi/admin/settings/cms/home', permission: 'settings.view' },
               { label: 'Customization Settings', path: '/taxi/admin/settings/business/customization', permission: 'settings.view' },
               { label: 'Logo Management', path: '/taxi/admin/settings/business/logos', permission: 'settings.view' },
               { label: 'Transport Ride Settings', path: '/taxi/admin/settings/business/transport-ride', permission: 'settings.view' },
@@ -1048,13 +1039,10 @@ const AdminLayout = () => {
             label: 'CMS-Landing Website',
             permission: 'settings.view',
             subItems: [
-              { label: 'Header-Footer', path: '/taxi/admin/settings/cms/header-footer', permission: 'settings.view' },
               { label: 'Home', path: '/taxi/admin/settings/cms/home', permission: 'settings.view' },
               { label: 'About Us', path: '/taxi/admin/settings/cms/about', permission: 'settings.view' },
-              { label: 'Driver', path: '/taxi/admin/settings/cms/driver', permission: 'settings.view' },
-              { label: 'User', path: '/taxi/admin/settings/cms/user', permission: 'settings.view' },
               { label: 'Contact', path: '/taxi/admin/settings/cms/contact', permission: 'settings.view' },
-              { label: 'Privacy Policy, T&C and DMV', path: '/taxi/admin/settings/cms/legal', permission: 'settings.view' },
+              { label: 'Privacy, Terms & Refund Policy', path: '/taxi/admin/settings/cms/legal', permission: 'settings.view' },
             ],
           },
         ],
