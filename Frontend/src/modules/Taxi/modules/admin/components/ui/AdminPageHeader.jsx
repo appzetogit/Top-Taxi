@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const AdminPageHeader = ({
@@ -12,12 +12,7 @@ const AdminPageHeader = ({
   const navigate = useNavigate();
 
   return (
-    <div className="mb-6">
-      <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
-        <span>{module}</span>
-        <ChevronRight size={12} />
-        <span className="text-gray-700">{page || title}</span>
-      </div>
+    <div className="mb-5">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-neutral-900 dark:text-gray-100">{title || page}</h1>
         <div className="flex items-center gap-2">
