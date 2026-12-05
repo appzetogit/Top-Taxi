@@ -1086,13 +1086,22 @@ const AdminLayout = () => {
       .slice(0, 14);
   }, [searchEntries, searchTerm]);
 
-  const sidebarSearchResults = useMemo(() => {
-    const query = sidebarQuery.trim().toLowerCase();
-    if (!query) return [];
-    return searchEntries
-      .filter((entry) => entry.keywords.includes(query) || entry.path.toLowerCase().includes(query))
-      .slice(0, 12);
-  }, [searchEntries, sidebarQuery]);
+  // The sidebar's own search box narrows the menu in place: only the items whose name matches
+  // (or that sit in a group whose name matches) are kept, and their groups open by themselves.
+  const sidebarSearchQuery = sidebarQuery.trim().toLowerCase();
+  const visibleSidebarSections = useMemo(() => {
+    if (!sidebarSearchQuery) return sidebarSections;
+    const filterItems = (items) =>
+      items.flatMap((item) => {
+        if (String(item.label || '').toLowerCase().includes(sidebarSearchQuery)) return [item];
+        if (!item.subItems) return [];
+        const kept = filterItems(item.subItems);
+        return kept.length ? [{ ...item, subItems: kept }] : [];
+      });
+    return sidebarSections
+      .map((section) => ({ ...section, items: filterItems(section.items) }))
+      .filter((section) => section.items.length > 0);
+  }, [sidebarSections, sidebarSearchQuery]);
 
   const pagedBookings = useMemo(() => {
     const total = visibleBookingsFeed.length;
@@ -1551,7 +1560,7 @@ const AdminLayout = () => {
           </div>
 
           {!isCollapsed && (
-            <div className="relative z-20 px-4 pb-3">
+            <div className="px-4 pb-3">
               <div className="flex items-center gap-2 rounded-xl border border-[var(--sb-hover)] bg-[var(--sb-hover)] px-3 py-2">
                 <Search size={15} className="shrink-0 text-[var(--sb-ink-faint)]" />
                 <input
@@ -1560,7 +1569,6 @@ const AdminLayout = () => {
                   onChange={(event) => setSidebarQuery(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === 'Escape') setSidebarQuery('');
-                    if (event.key === 'Enter' && sidebarSearchResults[0]) navigate(sidebarSearchResults[0].path);
                   }}
                   placeholder="Search menu..."
                   aria-label="Search the sidebar"
@@ -1572,30 +1580,14 @@ const AdminLayout = () => {
                   </button>
                 )}
               </div>
-              {sidebarQuery.trim() && (
-                <div className="absolute left-4 right-4 top-full mt-1 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
-                  {sidebarSearchResults.length === 0 ? (
-                    <p className="px-3 py-3 text-xs font-semibold text-slate-500">Nothing in the menu matches</p>
-                  ) : (
-                    sidebarSearchResults.map((entry) => (
-                      <button
-                        key={entry.path}
-                        type="button"
-                        onClick={() => navigate(entry.path)}
-                        className="flex w-full flex-col rounded-lg px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-                      >
-                        <span className="truncate text-[13px] font-bold text-slate-900 dark:text-slate-100">{entry.label}</span>
-                        {entry.trail.length > 0 && <span className="truncate text-[11px] font-semibold text-slate-500">{entry.trail.join(' › ')}</span>}
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
             </div>
           )}
 
           <nav className="no-scrollbar mt-0 flex-1 space-y-8 overflow-y-auto px-4 pb-12 scroll-smooth">
-            {sidebarSections.map((section) => (
+            {sidebarSearchQuery && visibleSidebarSections.length === 0 && (
+              <p className="px-4 py-6 text-center text-xs font-semibold text-[var(--sb-ink-faint)]">Nothing in the menu matches "{sidebarQuery.trim()}"</p>
+            )}
+            {visibleSidebarSections.map((section) => (
               <div key={section.title} className="space-y-1">
                 {!isCollapsed && (
                   <div className="px-4 mb-4 flex items-center gap-2">
@@ -1614,7 +1606,7 @@ const AdminLayout = () => {
                     <SidebarGroup
                       key={item.label}
                       {...item}
-                      forceOpen={mode === OWNER_MODE}
+                      forceOpen={mode === OWNER_MODE || Boolean(sidebarSearchQuery)}
                       isCollapsed={isCollapsed}
                       pathname={location.pathname}
                       groupKey={`${section.title}:${item.label}`}
