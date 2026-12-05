@@ -18,6 +18,7 @@ import { getAuthenticatedDriverRole, getLocalDriverToken } from './modules/drive
 import { installBrowserFcmRegistration } from './shared/push/browserFcmRegistration';
 import { installNativeFcmBridge } from './shared/push/nativeFcmBridge';
 import './App.css';
+import './modules/admin/adminFoodTheme.css';
 
 
 // Lazy loading pages for performance

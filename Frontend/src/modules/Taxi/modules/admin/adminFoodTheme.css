@@ -1,0 +1,31 @@
+/* Makes the Taxi admin read like the Food admin: same blue accent, same table headers,
+   same card radius and shadow. Scoped to the Taxi admin root so nothing else changes. */
+.redigo-admin-root {
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #dbeafe;
+  --color-indigo-200: #bfdbfe;
+  --color-indigo-500: #3b82f6;
+  --color-indigo-600: #2563eb;
+  --color-indigo-700: #1d4ed8;
+  --color-indigo-800: #1e40af;
+  --color-indigo-900: #1e3a8a;
+  --color-indigo-950: #172554;
+  --color-violet-50: #eff6ff;
+  --color-violet-500: #3b82f6;
+  --color-violet-600: #2563eb;
+  --color-violet-700: #1d4ed8;
+}
+
+.redigo-admin-root table thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.redigo-admin-root .rounded-xl.border,
+.redigo-admin-root .rounded-2xl.border {
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}

@@ -343,18 +343,18 @@ const SidebarItem = ({ icon, label, path, isCollapsed, sidebarTextColor, unreadC
     end
     className={({ isActive }) =>
       cn(
-        "group flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-300 relative",
+        "group flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-300 relative",
         // The current page inverts to a dark pill -- the strongest mark in the rail,
         // and the same one the Food panel uses. Hover is a flat warm tint and resting
         // is transparent, so the three states stay clearly ranked.
         isActive
-          ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] shadow-[0_2px_8px_rgba(26,26,26,0.18)] border border-[var(--sb-active-bg)]"
+          ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] font-semibold shadow-sm"
           : "text-[var(--sb-ink-soft)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
       )
     }
   >
-    {React.createElement(icon, { size: 18, className: 'shrink-0' })}
-    {!isCollapsed && <span className="min-w-0 flex-1 text-[14px] font-bold tracking-tight">{label}</span>}
+    {React.createElement(icon, { size: 16, className: 'shrink-0' })}
+    {!isCollapsed && <span className="min-w-0 flex-1 truncate text-sm font-medium">{label}</span>}
     {!isCollapsed && (
       <SidebarBadge count={unreadCount} />
     )}
@@ -392,7 +392,7 @@ const SidebarGroup = ({
         type="button"
         onClick={toggleGroup}
         className={cn(
-          "group w-full flex items-center justify-between px-4 py-2.5 rounded-xl transition-all duration-300",
+          "group w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all duration-300",
           // A raised chip, not the dark pill. This fires on merely *expanded* as well
           // as active, so inverting it would paint a big black block for any group the
           // operator opened, competing with the one item that is actually current.
@@ -405,10 +405,10 @@ const SidebarGroup = ({
       >
         <div className="flex min-w-0 items-center gap-3">
           {React.createElement(icon, {
-            size: 18,
+            size: 16,
             className: 'shrink-0',
           })}
-          {!isCollapsed && <span className="truncate text-[14px] font-bold tracking-tight">{label}</span>}
+          {!isCollapsed && <span className="truncate text-sm font-medium">{label}</span>}
         </div>
         {!isCollapsed && (
           <div className="ml-3 flex items-center gap-2">
@@ -441,7 +441,7 @@ const SidebarGroup = ({
                 end
                 className={({ isActive: childActive }) =>
                   cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-300",
+                    "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300",
                     childActive
                       ? "bg-[var(--sb-active-bg)] text-[var(--sb-active-ink)] font-semibold"
                       : "text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink)] hover:bg-[var(--sb-hover)]"
@@ -1074,6 +1074,17 @@ const AdminLayout = () => {
     [chatUnreadCount],
   );
   const pageTitle = resolvePageTitle(location.pathname, sidebarSections, appName);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const searchEntries = useMemo(() => flattenSearchEntries(flattenItems(sidebarSections)), [sidebarSections]);
   const filteredSearchEntries = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -1560,8 +1571,8 @@ const AdminLayout = () => {
           </div>
 
           {!isCollapsed && (
-            <div className="px-4 pb-3">
-              <div className="flex items-center gap-2 rounded-xl border border-[var(--sb-hover)] bg-[var(--sb-hover)] px-3 py-2">
+            <div className="px-3 pb-3">
+              <div className="flex items-center gap-2 rounded-lg border border-[var(--sb-border)] bg-[var(--sb-surface-raised)] px-3 py-2">
                 <Search size={15} className="shrink-0 text-[var(--sb-ink-faint)]" />
                 <input
                   type="text"
@@ -1572,7 +1583,7 @@ const AdminLayout = () => {
                   }}
                   placeholder="Search menu..."
                   aria-label="Search the sidebar"
-                  className="w-full bg-transparent text-[13px] font-semibold text-[var(--sb-ink-soft)] outline-none placeholder:text-[var(--sb-ink-faint)]"
+                  className="w-full bg-transparent text-sm text-[var(--sb-ink)] outline-none placeholder:text-[var(--sb-ink-faint)]"
                 />
                 {sidebarQuery && (
                   <button type="button" onClick={() => setSidebarQuery('')} aria-label="Clear search" className="shrink-0 text-[var(--sb-ink-faint)] hover:text-[var(--sb-ink-soft)]">
@@ -1583,20 +1594,15 @@ const AdminLayout = () => {
             </div>
           )}
 
-          <nav className="no-scrollbar mt-0 flex-1 space-y-8 overflow-y-auto px-4 pb-12 scroll-smooth">
+          <nav className="no-scrollbar mt-0 flex-1 space-y-2 overflow-y-auto px-3 py-3 pb-12 scroll-smooth">
             {sidebarSearchQuery && visibleSidebarSections.length === 0 && (
               <p className="px-4 py-6 text-center text-xs font-semibold text-[var(--sb-ink-faint)]">Nothing in the menu matches "{sidebarQuery.trim()}"</p>
             )}
-            {visibleSidebarSections.map((section) => (
-              <div key={section.title} className="space-y-1">
+            {visibleSidebarSections.map((section, sectionIndex) => (
+              <div key={section.title} className={cn("space-y-1", sectionIndex > 0 && "mt-4 border-t border-[var(--sb-border)] pt-4")}>
                 {!isCollapsed && (
-                  <div className="px-4 mb-4 flex items-center gap-2">
-                    {/* The accent bar and label were white-on-near-black. The dark:
-                        variant is dropped with them: this rail is light in both
-                        schemes now, so a slate-900 bar would have been an invisible
-                        bar fighting the default. */}
-                    <div className="h-3 w-1 rounded-full bg-[var(--sb-ink-faint)]" />
-                    <span className="text-[12px] font-black uppercase tracking-widest text-[var(--sb-ink-faint)]">
+                  <div className="mb-2 px-3 py-2">
+                    <span className="text-sm font-bold uppercase tracking-wider text-[var(--sb-ink-faint)]">
                       {section.title}
                     </span>
                   </div>
@@ -1632,27 +1638,33 @@ const AdminLayout = () => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-neutral-100 dark:bg-slate-950">
-        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="h-6 w-1 rounded-full bg-[#f8fafc] dark:bg-slate-900mber-600" />
-            <h2 className="text-[15px] font-bold tracking-tight text-neutral-800 dark:text-neutral-200">{pageTitle}</h2>
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-neutral-200 bg-white px-6 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2">
+            <div className="flex h-12 w-24 items-center justify-center rounded-lg bg-white">
+              <img src={cachedLogo || settings?.logos?.admin || settings?.logos?.landing} alt={taxiTitle} className="h-10 w-24 object-contain" />
+            </div>
+          </div>
+
+          <div className="mx-8 flex max-w-md flex-1 justify-center">
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="flex w-full cursor-pointer items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-4 py-2 text-neutral-600 transition-colors hover:bg-neutral-200"
+            >
+              <Search className="h-4 w-4 text-neutral-700" />
+              <span className="flex-1 text-left text-sm text-neutral-700">Search</span>
+              <span className="rounded border border-neutral-200 bg-white px-2 py-0.5 text-xs text-neutral-600">Ctrl+K</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="mr-1 flex items-center gap-1 border-r border-gray-100 pr-4 leading-none">
-              <button
-                type="button"
-                onClick={() => setIsSearchOpen((current) => !current)}
-                className="rounded-lg p-2 text-neutral-400 transition-all hover:bg-neutral-50 dark:bg-slate-900 hover:text-amber-600"
-              >
-                <Search size={18} />
-              </button>
-
+            <div className="flex items-center leading-none">
               <div ref={notificationsMenuRef} className="relative">
                 <button
                   type="button"
                   onClick={() => setIsNotificationsOpen((current) => !current)}
-                  className="relative rounded-lg p-2 text-neutral-400 transition-all hover:bg-neutral-50 dark:bg-slate-900 hover:text-amber-600"
+                  className="relative flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-700 transition-colors hover:bg-neutral-100"
+                  aria-label="Notifications"
                 >
                   <Bell size={18} />
                   {totalNotificationItems > 0 ? (
@@ -1951,21 +1963,19 @@ const AdminLayout = () => {
             <div ref={userMenuRef} className="relative">
               <button
                 type="button"
-                className="group flex cursor-pointer items-center gap-3 rounded-full border border-gray-100 bg-gray-50 px-3 py-1.5 transition-all hover:bg-gray-100"
+                className="group flex cursor-pointer items-center gap-2 rounded-md border-l border-neutral-200 px-2 py-1 pl-3 transition-colors hover:bg-neutral-100"
                 onClick={() => setIsUserMenuOpen((current) => !current)}
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-500 dark:text-slate-400 dark:text-slate-500 transition-all group-hover:bg-primary group-hover:text-white">
-                  <Users size={14} />
-                </div>
+                
                 <div className="text-left leading-tight">
-                  <span className="block text-[11px] font-black text-gray-950">
+                  <span className="block text-sm font-medium text-neutral-900">
                     {adminProfile?.name || 'Admin'}
                   </span>
-                  <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+                  <span className="block text-xs text-neutral-500">
                     {adminProfile?.admin_type === 'subadmin' ? adminProfile?.role || 'Subadmin' : 'Superadmin'}
                   </span>
                 </div>
-                <ChevronDown size={14} className="text-gray-300" />
+                <ChevronDown size={16} className="text-neutral-700" />
               </button>
 
               <div
@@ -2055,7 +2065,7 @@ const AdminLayout = () => {
           </div>
         )}
 
-        <main className="no-scrollbar flex-1 overflow-y-auto p-4 scroll-smooth lg:p-8">
+        <main className="no-scrollbar flex-1 overflow-y-auto p-4 scroll-smooth lg:p-6">
           <Outlet />
         </main>
       </div>
