@@ -100,11 +100,8 @@ export async function calculateCheckoutPricing(userId, dto = {}) {
     const items = Array.isArray(dto.items) ? dto.items : [];
     if (!items.length) throw new ValidationError('Checkout must contain at least one item');
 
-    // Every Shop order is delivered by a gogo rider (no courier). The
-    // storefront the customer checked out from is kept only to clear the
-    // right cart afterwards.
-    const cartMode = dto.fulfilmentMode === 'standard' ? 'shop' : 'quick';
-    const fulfilmentMode = 'quick';
+    const fulfilmentMode = dto.fulfilmentMode === 'standard' ? 'standard' : 'quick';
+    const cartMode = fulfilmentMode === 'standard' ? 'shop' : 'quick';
     const deliveryAddress = normalizeDeliveryAddress(dto.deliveryAddress || dto.address || {});
     const deliveryMode = fulfilmentMode === 'quick' ? 'quick' : 'basic';
     // Quote what can be ordered: Quick is bounded by delivery zones (the same
