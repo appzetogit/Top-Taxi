@@ -16,8 +16,6 @@ let liveFaviconObjectUrl = '';
 const DEFAULT_ADMIN_THEME_COLOR = '#405189';
 const DEFAULT_LANDING_THEME_COLOR = '#0AB39C';
 const DEFAULT_SIDEBAR_TEXT_COLOR = '#CBD5E1';
-const DEFAULT_DISPATCHER_SIDEBAR_COLOR = '#000000';
-const DEFAULT_DISPATCHER_TEXT_COLOR = '#000000';
 
 const normalizeHexColor = (value, fallback = '') => {
   const trimmed = String(value || '').trim();
@@ -291,14 +289,6 @@ const GeneralSettings = () => {
           settings.customization?.sidebar_text_color,
           DEFAULT_SIDEBAR_TEXT_COLOR
         ),
-        disp_sidebar_bg: normalizeHexColor(
-          settings.customization?.disp_sidebar_bg,
-          DEFAULT_DISPATCHER_SIDEBAR_COLOR
-        ),
-        disp_side_text: normalizeHexColor(
-          settings.customization?.disp_side_text,
-          DEFAULT_DISPATCHER_TEXT_COLOR
-        ),
       };
 
       await Promise.all([
@@ -403,12 +393,6 @@ const GeneralSettings = () => {
 
 
 
-        {/* Extra Metadata */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-4">
-          <InputField label="Footer Content 1" name="footer_1" value={settings.general.footer_1} onChange={(n, v) => handleChange('general', n, v)} placeholder={`2026 © ${configuredAppName}.`} />
-          <InputField label="Footer Content 2" name="footer_2" value={settings.general.footer_2} onChange={(n, v) => handleChange('general', n, v)} placeholder={`Design & Develop by ${configuredAppName}`} />
-        </div>
-
         {/* Landing Page Content Redirect */}
         <SectionCard title="Landing Page Content">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-4 rounded-xl border border-indigo-100 bg-indigo-50/50">
@@ -419,14 +403,6 @@ const GeneralSettings = () => {
             <a href="/taxi/admin/settings/cms/home" className="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-sm transition-colors">
               Open Landing Page CMS
             </a>
-          </div>
-        </SectionCard>
-
-        {/* Operational Styling */}
-        <SectionCard title="Dispatcher Panel Section">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-            <ColorField label="Side Bar Background Color" name="disp_sidebar_bg" value={settings.customization.disp_sidebar_bg} onChange={(n, v) => handleChange('customization', n, v)} placeholder={DEFAULT_DISPATCHER_SIDEBAR_COLOR} defaultValue={DEFAULT_DISPATCHER_SIDEBAR_COLOR} />
-            <ColorField label="Side Menu Text Color" name="disp_side_text" value={settings.customization.disp_side_text} onChange={(n, v) => handleChange('customization', n, v)} placeholder={DEFAULT_DISPATCHER_TEXT_COLOR} defaultValue={DEFAULT_DISPATCHER_TEXT_COLOR} />
           </div>
         </SectionCard>
 

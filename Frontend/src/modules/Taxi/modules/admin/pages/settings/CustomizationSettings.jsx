@@ -278,13 +278,7 @@ const CustomizationSettings = () => {
 
               </div>
               <ToggleField label="Show WAZE Map Navigation on Driver App" name="enable_waze_navigation" value={settings.enable_waze_navigation} onChange={handleChange} />
-              <ToggleField label="Show Wallet Feature On Mobile App User" name="show_wallet_feature_on_mobile_app" value={settings.show_wallet_feature_on_mobile_app} onChange={handleChange} />
-              <ToggleField label="Show Wallet Feature On Mobile App Driver" name="show_wallet_feature_for_driver" value={settings.show_wallet_feature_for_driver} onChange={handleChange} />
-              <ToggleField label="Show Wallet Feature On Mobile App Owner" name="show_wallet_feature_for_owner" value={settings.show_wallet_feature_for_owner} onChange={handleChange} />
               <ToggleField label="Show Instant Ride Feature on Mobile App" name="show_instant_ride_feature_on_mobile_app" value={settings.show_instant_ride_feature_on_mobile_app} onChange={handleChange} />
-              <ToggleField label="Show Wallet Money Transfer Feature On Mobile App For User" name="enable_wallet_transfer_user" value={settings.enable_wallet_transfer_user} onChange={handleChange} />
-              <ToggleField label="Show Wallet Money Transfer Feature On Mobile App For Driver" name="enable_wallet_transfer_driver" value={settings.enable_wallet_transfer_driver} onChange={handleChange} />
-              <ToggleField label="Show Wallet Money Transfer Feature On Mobile App For Owner" name="enable_wallet_transfer_owner" value={settings.enable_wallet_transfer_owner} onChange={handleChange} />
               <ToggleField label="Enable Outstation Round Trip Feature" name="enable_outstation_round_trip" value={settings.enable_outstation_round_trip} onChange={handleChange} />
               <ToggleField label="Show Incentive Feature" name="show_incentive_feature_for_driver" value={settings.show_incentive_feature_for_driver} onChange={handleChange} />
               <ToggleField label="Enable Driver Loyalty Feature" name="enable_driver_loyalty" value={settings.enable_driver_loyalty} onChange={handleChange} />
@@ -311,7 +305,6 @@ const CustomizationSettings = () => {
               <ToggleField label="Enable Shipment Load Feature" name="enable_shipment_load_feature" value={settings.enable_shipment_load_feature} onChange={handleChange} />
               <ToggleField label="Enable Shipment Unload Feature" name="enable_shipment_unload_feature" value={settings.enable_shipment_unload_feature} onChange={handleChange} />
               <ToggleField label="Enable Digital Signature" name="enable_digital_signature" value={settings.enable_digital_signature} onChange={handleChange} />
-              <ToggleField label="Set The ETA price (without Waiting Charge) on completion of ride" name="enable_eta_price_on_complete" value={settings.enable_eta_price_on_complete} onChange={handleChange} />
            </div>
 
            <SectionHeader title="Bus Service" />

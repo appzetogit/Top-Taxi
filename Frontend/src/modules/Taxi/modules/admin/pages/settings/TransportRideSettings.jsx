@@ -119,22 +119,6 @@ const TransportRideSettings = () => {
                  </div>
 
                  <InputField 
-                    label="Maximum Waiting Time For User to Accept/Reject Bidding Ride in Seconds" 
-                    name="maximum_time_for_accept_reject_bidding_ride" 
-                    value={settings.maximum_time_for_accept_reject_bidding_ride} 
-                    onChange={handleChange} 
-                    type="number" 
-                 />
-
-                 <InputField 
-                    label="Maximum Time For Accept/Reject drivers for Bidding Ride In Seconds" 
-                    name="maximum_time_for_find_drivers_for_bitting_ride" 
-                    value={settings.maximum_time_for_find_drivers_for_bitting_ride} 
-                    onChange={handleChange} 
-                    type="number" 
-                 />
-
-                 <InputField 
                     label="Maximum Time For Find Drivers For Regular Ride" 
                     name="maximum_time_for_find_drivers_for_regular_ride" 
                     value={settings.maximum_time_for_find_drivers_for_regular_ride} 
@@ -150,13 +134,6 @@ const TransportRideSettings = () => {
                     type="number" 
                  />
 
-                 <InputField 
-                    label="Bidding Ride Maximum Distance" 
-                    name="bidding_ride_maximum_distance" 
-                    value={settings.bidding_ride_maximum_distance} 
-                    onChange={handleChange} 
-                    type="number" 
-                 />
               </div>
 
               {/* Right Column */}
@@ -170,23 +147,6 @@ const TransportRideSettings = () => {
                  />
 
                  <InputField 
-                    label="User Can Schedule a Ride After X Minutes" 
-                    name="user_can_make_a_ride_after_x_miniutes" 
-                    value={settings.user_can_make_a_ride_after_x_miniutes} 
-                    onChange={handleChange} 
-                    type="number" 
-                 />
-
-                 <InputField 
-                    label="Minimum Time For Find drivers for Schedule Ride in Hours" 
-                    name="minimum_time_for_search_drivers_for_schedule_ride" 
-                    value={settings.minimum_time_for_search_drivers_for_schedule_ride} 
-                    onChange={handleChange} 
-                    type="number" 
-                    helpLink
-                 />
-
-                 <InputField 
                     label="Enter the minimum time (in minutes) for the driver to automatically start the trip..." 
                     name="minimum_time_for_starting_trip_drivers_for_schedule_ride" 
                     value={settings.minimum_time_for_starting_trip_drivers_for_schedule_ride} 
@@ -195,17 +155,6 @@ const TransportRideSettings = () => {
                     helpLink
                  />
 
-               <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-xl mt-12">
-                   <span className="text-[14px] font-bold text-slate-700">Can Round the Bill Values?</span>
-                   <button
-                     onClick={() => handleChange('can_round_the_bill_values', settings.can_round_the_bill_values === "1" ? "0" : "1")}
-                     className={`w-11 h-6 rounded-full relative transition-all duration-300 ${
-                       settings.can_round_the_bill_values === "1" ? 'bg-indigo-600' : 'bg-slate-300'
-                     }`}
-                   >
-                     <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all duration-300 ${settings.can_round_the_bill_values === "1" ? 'right-1' : 'left-1'}`} />
-                   </button>
-                 </div>
 
               </div>
            </div>

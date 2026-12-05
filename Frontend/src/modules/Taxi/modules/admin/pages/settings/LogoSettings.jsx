@@ -31,8 +31,7 @@ const MODULE_METADATA = {
     icon: Globe,
     colorClass: 'text-sky-500 bg-sky-50 dark:bg-sky-950/30',
     logos: [
-      { key: 'landing', label: 'Landing Page Logo', description: 'Main logo shown on the landing website header/footer.' },
-      { key: 'landing_user', label: 'User Portal Logo', description: 'Logo for the main customer web portal and landing page users.' }
+      { key: 'landing', label: 'Landing Page Logo', description: 'Main logo shown on the landing website header/footer.' }
     ]
   },
   admin: {
