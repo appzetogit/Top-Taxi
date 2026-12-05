@@ -35,7 +35,6 @@ export const ADMIN_PERMISSION_GROUPS = [
       { key: 'set_prices.view', label: 'Set Prices' },
       { key: 'goods_types.view', label: 'Goods Types' },
       { key: 'rental.view', label: 'Rental Modules' },
-      { key: 'bus_service.view', label: 'Bus Service' },
       { key: 'tour_packages.view', label: 'Tour Packages' },
       { key: 'pooling.view', label: 'Pooling' },
       { key: 'geofencing.view', label: 'Geofencing' },
