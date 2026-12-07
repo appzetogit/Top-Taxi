@@ -220,14 +220,12 @@ const DriverList = () => {
         </div>
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-xl font-semibold text-gray-900">Drivers</h1>
-          {mode !== 'active' ? (
-            <button
+                      <button
               onClick={() => navigate(`${driverPaths.drivers}/create`)}
               className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
             >
               <Plus size={15} /> Add Drivers
             </button>
-          ) : null}
         </div>
       </div>
 
