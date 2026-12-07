@@ -550,7 +550,7 @@ const RideOperationsPage = ({
         const response = await loadRows({ page, limit, tab, search, ...rest, ...(typeFilter && type ? { [typeFilter.key]: type } : {}) });
         if (requestId !== requestRef.current) return;
         const payload = response?.data || {};
-        setData({ results: payload.results || [], paginator: payload.paginator || {}, counts: payload.counts || {} });
+        setData({ results: payload.results || [], paginator: payload.paginator || {}, counts: payload.counts || {}, summary: payload.summary });
         setError('');
       } catch (err) {
         if (requestId !== requestRef.current) return;
@@ -590,7 +590,7 @@ const RideOperationsPage = ({
     }
   };
 
-  const headings = ['Request Id', 'Booked', 'User', 'Driver', ...extraColumns.map((c) => c.header), 'Pickup → Drop', 'Fare', 'Payment', 'Status', 'Action'];
+  const headings = ['Booking', 'Booked', 'User / Driver', ...extraColumns.map((c) => c.header), 'Pickup → Drop', 'Fare / Payment', 'Status', 'Action'];
   const colSpan = headings.length;
 
   return (
@@ -790,9 +790,12 @@ const RideOperationsPage = ({
                         {formatTime(row.date)}
                         {row.scheduledAt && <p className="text-xs font-bold text-amber-600">For {formatTime(row.scheduledAt)}</p>}
                       </td>
-                      <td className="px-5 py-4 text-sm"><Person person={row.user} fallback={row.userName} /></td>
                       <td className="px-5 py-4 text-sm">
-                        <Person person={row.driver} fallback="Unassigned" sub={row.driver?.vehicleNumber} />
+                        <Person person={row.user} fallback={row.userName} />
+                        <div className="mt-2 border-t border-slate-100 pt-2">
+                          <p className="text-xs font-bold text-slate-400">Driver</p>
+                          <Person person={row.driver} fallback="Unassigned" sub={row.driver?.vehicleNumber} />
+                        </div>
                       </td>
                       {extraColumns.map((column) => (
                         <td key={column.header} className="px-5 py-4 text-sm text-slate-600">{column.render(row)}</td>
@@ -801,8 +804,10 @@ const RideOperationsPage = ({
                         <p className="flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-emerald-500" /><span className="line-clamp-2">{row.pickupLabel}</span></p>
                         <p className="mt-1 flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-rose-500" /><span className="line-clamp-2">{row.dropLabel}</span></p>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-slate-800">{money(row.fare)}</td>
-                      <td className="px-5 py-4"><PaymentBadge method={row.paymentOption} status={row.paymentStatus} /></td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-slate-800">
+                        <p className="mb-1">{money(row.fare)}</p>
+                        <PaymentBadge method={row.paymentOption} status={row.paymentStatus} />
+                      </td>
                       <td className="px-5 py-4"><StatusBadge row={row} /></td>
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">

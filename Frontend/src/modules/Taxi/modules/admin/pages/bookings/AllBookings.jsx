@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, ClipboardList, Eye, Loader2, RefreshCw, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ClipboardList, Loader2, RefreshCw, Search } from 'lucide-react';
 import { adminService } from '../../services/adminService';
 import AdminPageHeader from '../../components/ui/AdminPageHeader.jsx';
 import BookingTypeBadge, { BOOKING_TYPES } from '../../components/ui/BookingTypeBadge.jsx';
@@ -132,26 +132,27 @@ const AllBookings = () => {
           <table className="w-full text-left">
             <thead className="bg-slate-50">
               <tr>
-                {['Booking', 'Customer', 'Pickup / Drop', 'When', 'Driver / Vehicle', 'Amount', 'Status', ''].map((heading) => (
+                {['Booking', 'Customer / Driver', 'Pickup / Drop', 'When', 'Amount / Status'].map((heading) => (
                   <th key={heading} className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500">{heading}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading && !data.results.length ? (
-                <tr><td colSpan={8} className="py-20"><Loader2 className="mx-auto animate-spin text-slate-300" size={30} /></td></tr>
+                <tr><td colSpan={5} className="py-20"><Loader2 className="mx-auto animate-spin text-slate-300" size={30} /></td></tr>
               ) : error || !data.results.length ? (
-                <tr><td colSpan={8} className={`py-20 text-center text-sm ${error ? 'text-rose-600' : 'text-slate-400'}`}>{error || 'No bookings match these filters.'}</td></tr>
+                <tr><td colSpan={5} className={`py-20 text-center text-sm ${error ? 'text-rose-600' : 'text-slate-400'}`}>{error || 'No bookings match these filters.'}</td></tr>
               ) : data.results.map((row) => (
                 <tr key={`${row.kind}:${row.id}`} onClick={() => setSelected(row)} className="cursor-pointer align-top hover:bg-slate-50">
                   <td className="px-4 py-4">
                     <BookingTypeBadge type={row.type} />
-                    <p className="mt-1.5 whitespace-nowrap text-sm font-bold text-slate-900">{row.code}</p>
+                    <button type="button" className="mt-1.5 block whitespace-nowrap text-sm font-bold text-blue-700">{row.code}</button>
                     <p className="whitespace-nowrap text-xs text-slate-400">Booked {formatWhen(row.createdAt)}</p>
                   </td>
                   <td className="px-4 py-4 text-sm">
                     <p className="font-bold text-slate-800">{row.customer.name || '--'}</p>
                     <p className="text-xs text-slate-500">{row.customer.phone}</p>
+                    {row.driver ? <p className="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">{row.driver}</p> : null}
                   </td>
                   <td className="min-w-[220px] max-w-[300px] px-4 py-4 text-xs text-slate-600">
                     <p className="line-clamp-2"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" />{row.from || '--'}</p>
@@ -159,16 +160,10 @@ const AllBookings = () => {
                     {row.info ? <p className="mt-1 font-semibold text-slate-400">{row.info}</p> : null}
                   </td>
                   <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-600">{formatWhen(row.when)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-600">{row.driver || <span className="text-slate-300">--</span>}</td>
                   <td className="whitespace-nowrap px-4 py-4">
                     <p className="text-sm font-bold text-slate-900">{money(row.amount)}</p>
-                    <p className="text-xs text-slate-500">{row.payment}</p>
-                  </td>
-                  <td className="px-4 py-4">
+                    <p className="mb-1.5 text-xs text-slate-500">{row.payment}</p>
                     <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_CHIP[row.status]}`}>{row.statusLabel}</span>
-                  </td>
-                  <td className="px-4 py-4">
-                    <button type="button" aria-label={`View ${row.code}`} onClick={() => setSelected(row)} className="text-slate-400 hover:text-blue-600"><Eye size={18} /></button>
                   </td>
                 </tr>
               ))}
