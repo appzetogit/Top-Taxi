@@ -857,7 +857,7 @@ const AdminLayout = () => {
             ],
           },
           // Bus Service is intentionally hidden from the admin sidebar (not removed).
-          // The routes/pages still exist and stay reachable by URL - uncomment to restore.
+          // Its routes and APIs are closed too.
           /*{
             icon: Bus,
             label: 'Bus Service',

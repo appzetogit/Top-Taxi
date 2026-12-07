@@ -188,7 +188,7 @@ export const SettingsProvider = ({ children }) => {
       setSettings({
         general: bootstrapData.general || {},
         customization: bootstrapData.customization || {},
-        transportRide: bootstrapData.transportRide || { enable_bus_service: '0' },
+        transportRide: { ...bootstrapData.transportRide, enable_bus_service: '0' }, // bus service is not offered
         bidRide: bootstrapData.bidRide || DEFAULT_SETTINGS_CONTEXT.settings.bidRide,
         paymentGateway: bootstrapData.paymentGateway || null,
       });

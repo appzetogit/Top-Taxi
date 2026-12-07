@@ -71,7 +71,7 @@ const normalizeRole = (role) => {
     return 'service_center_staff';
   }
   if (normalized === 'bus_driver' || normalized === 'bus-driver' || normalized === 'busdriver') {
-    return 'bus_driver';
+    throw new ApiError(403, 'Bus service is not available');
   }
   return 'driver';
 };

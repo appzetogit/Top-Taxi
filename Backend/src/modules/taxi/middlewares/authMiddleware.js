@@ -155,13 +155,8 @@ export const authenticate = (allowedRoles = [], options = {}) => async (req, _re
       throw new ApiError(403, 'Owner account is pending approval');
     }
 
-    if (
-      normalizedRole === 'bus_driver' &&
-      (entity.active === false ||
-        entity.approve === false ||
-        ['pending', 'blocked'].includes(String(entity.status || '').toLowerCase()))
-    ) {
-      throw new ApiError(403, 'Bus driver account is pending approval');
+    if (normalizedRole === 'bus_driver') {
+      throw new ApiError(403, 'Bus service is not available');
     }
 
     if (

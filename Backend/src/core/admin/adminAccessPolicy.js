@@ -52,7 +52,7 @@ export const ADMIN_PERMISSION_CATALOG = [
       { key: 'foods', label: 'Menu & products', hint: 'Items, add-ons, approvals, price adjustment', services: STORES },
       { key: 'categories', label: 'Categories', hint: 'Item categories', services: STORES },
       { key: 'delivery', label: 'Riders & drivers', hint: 'Join requests, documents, bonus, earnings', services: ALL },
-      { key: 'fleet', label: 'Vehicles & fleet', hint: 'Vehicle types, rental, owners, pooling, bus', services: ['taxi'] },
+      { key: 'fleet', label: 'Vehicles & fleet', hint: 'Vehicle types, rental, owners, pooling', services: ['taxi'] },
       { key: 'zones', label: 'Zones & service areas', hint: 'Zones, service locations, airports', services: ALL },
       { key: 'support', label: 'Support & safety', hint: 'Tickets, complaints, SOS reports, chat', services: ALL },
       { key: 'dining', label: 'Dining', hint: 'Dine-in listings and banners', services: ['food'] },

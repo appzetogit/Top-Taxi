@@ -11,7 +11,6 @@ import { addRealtimeNotification } from './modules/user/utils/realtimeNotificati
 import { clearLocalUserSession, getLocalUserToken } from './modules/user/services/authService';
 import { clearCurrentRide } from './modules/user/services/currentRideService';
 import RentalLocationTracker from './modules/user/components/RentalLocationTracker';
-import userBusService from './modules/user/services/busService';
 import { userService } from './modules/user/services/userService';
 import { syncUpcomingRideReminders } from './modules/user/utils/upcomingRideReminderService';
 import { getAuthenticatedDriverRole, getLocalDriverToken } from './modules/driver/services/registrationService';
@@ -101,13 +100,6 @@ const IntercityVehicle = lazy(() => import('./modules/user/pages/intercity/Inter
 const IntercityDetails = lazy(() => import('./modules/user/pages/intercity/IntercityDetails'));
 const IntercityConfirm = lazy(() => import('./modules/user/pages/intercity/IntercityConfirm'));
 
-const BusHome = lazy(() => import('./modules/user/pages/bus/BusHome'));
-const BusList = lazy(() => import('./modules/user/pages/bus/BusList'));
-const BusSeats = lazy(() => import('./modules/user/pages/bus/BusSeats'));
-const BusPreview = lazy(() => import('./modules/user/pages/bus/BusPreview'));
-const BusDetails = lazy(() => import('./modules/user/pages/bus/BusDetails'));
-const BusConfirm = lazy(() => import('./modules/user/pages/bus/BusConfirm'));
-
 // Phase 5 — Onboarding
 const Onboarding = lazy(() => import('./modules/user/pages/auth/Onboarding'));
 
@@ -131,8 +123,6 @@ const UserPoolingConfirm = lazy(() => import('./modules/user/pages/pooling/Pooli
 const ProfileSettings = lazy(() => import('./modules/user/pages/profile/ProfileSettings'));
 const PaymentSettings = lazy(() => import('./modules/user/pages/profile/PaymentSettings'));
 const AddressSettings = lazy(() => import('./modules/user/pages/profile/AddressSettings'));
-const BusBookings = lazy(() => import('./modules/user/pages/profile/BusBookings'));
-const BusBookingDetail = lazy(() => import('./modules/user/pages/profile/BusBookingDetail'));
 const UserSubscriptions = lazy(() => import('./modules/user/pages/profile/Subscriptions'));
 // Driver Module - Common
 import DriverLayout from './modules/driver/components/DriverLayout';
@@ -152,8 +142,6 @@ const ApplicationStatus = lazy(() => import('./modules/driver/pages/registration
 // Driver Module - Core
 const DriverHome = lazy(() => import('./modules/driver/pages/DriverHome'));
 const OwnerDashboard = lazy(() => import('./modules/driver/pages/OwnerDashboard'));
-const OwnerBusServicePage = lazy(() => import('./modules/driver/pages/OwnerBusServicePage'));
-const OwnerBusBookingsPage = lazy(() => import('./modules/driver/pages/OwnerBusBookingsPage'));
 const ActiveTrip = lazy(() => import('./modules/driver/pages/ActiveTrip'));
 const DriverWallet = lazy(() => import('./modules/driver/pages/DriverWallet'));
 const DriverProfile = lazy(() => import('./modules/driver/pages/DriverProfile'));
@@ -161,7 +149,6 @@ const ServiceCenterDashboard = lazy(() => import('./modules/driver/pages/Service
 const ServiceCenterVehicleDetails = lazy(() => import('./modules/driver/pages/ServiceCenterVehicleDetails'));
 const RideRequests = lazy(() => import('./modules/driver/pages/RideRequests'));
 const DriverIncentives = lazy(() => import('./modules/driver/pages/DriverIncentives'));
-const BusDriverHome = lazy(() => import('./modules/driver/pages/BusDriverHome'));
 
 // Driver Module - Settings
 const EditProfile = lazy(() => import('./modules/driver/pages/settings/EditProfile'));
@@ -257,10 +244,6 @@ const AdminPoolingVehicles = lazy(() => import('./modules/admin/pages/pooling/Po
 const AdminPoolingVehicleForm = lazy(() => import('./modules/admin/pages/pooling/PoolingVehicleForm'));
 const AdminPoolingBookings = lazy(() => import('./modules/admin/pages/pooling/PoolingBookings'));
 const AdminPoolingCommissionManager = lazy(() => import('./modules/admin/pages/pooling/PoolingCommissionManager'));
-const AdminBusServiceManager = lazy(() => import('./modules/admin/pages/bus-service/BusServiceManager'));
-const AdminBusServiceDetails = lazy(() => import('./modules/admin/pages/bus-service/BusServiceDetails'));
-const AdminBusBookingManager = lazy(() => import('./modules/admin/pages/bus-service/BusBookingManager'));
-const AdminBusCommissionManager = lazy(() => import('./modules/admin/pages/bus-service/BusCommissionManager'));
 const AdminPricingPlaceholder = ({ title }) => (
   <div className="flex flex-col items-center justify-center min-h-[500px] text-gray-400 bg-white rounded-[32px] border border-gray-100 shadow-sm p-10">
     <MapPin size={60} strokeWidth={1} className="mb-6 opacity-20" />
@@ -554,8 +537,7 @@ const UserUpcomingRideReminderBootstrap = () => {
 
     const syncReminders = async () => {
       try {
-        const [busResult, poolingResult, scheduledRideResult] = await Promise.all([
-          userBusService.getMyBookings({ page: 1, limit: 20, tripState: 'upcoming' }),
+        const [poolingResult, scheduledRideResult] = await Promise.all([
           userService.getMyPoolingBookings(),
           api.get('/rides', {
             params: {
@@ -570,7 +552,6 @@ const UserUpcomingRideReminderBootstrap = () => {
           return;
         }
 
-        const busPayload = getResponsePayload(busResult);
         const poolingPayload = getResponsePayload(poolingResult);
         const scheduledRidePayload = getResponsePayload(scheduledRideResult);
 
@@ -612,7 +593,6 @@ const UserUpcomingRideReminderBootstrap = () => {
         });
 
         syncUpcomingRideReminders({
-          busBookings: Array.isArray(busPayload?.results) ? busPayload.results : [],
           poolingBookings,
           scheduledRides: Array.isArray(scheduledRidePayload?.results) ? scheduledRidePayload.results : [],
         });
@@ -771,11 +751,6 @@ function TaxiApp() {
                 path="cab/spiritual-confirm"
                 element={<SpiritualTripConfirm />}
               />
-              <Route path="bus" element={<BusHome />} />
-              <Route path="bus/list" element={<BusList />} />
-              <Route path="bus/seats" element={<BusSeats />} />
-              <Route path="bus/details" element={<BusDetails />} />
-              <Route path="bus/confirm" element={<BusConfirm />} />
               <Route path="tours" element={<TourHome />} />
               <Route path="tours/:id" element={<TourDetail />} />
               <Route path="tours/:id/book" element={<TourBooking />} />
@@ -940,12 +915,6 @@ function TaxiApp() {
                   path="user/cab/spiritual-confirm"
                   element={<SpiritualTripConfirm />}
                 /> */}
-              <Route path="user/bus" element={<BusHome />} />
-              <Route path="user/bus/list" element={<BusList />} />
-              <Route path="user/bus/seats" element={<BusSeats />} />
-              <Route path="user/bus/details" element={<BusPreview />} />
-              <Route path="user/bus/checkout" element={<BusDetails />} />
-              <Route path="user/bus/confirm" element={<BusConfirm />} />
               <Route path="user/tours" element={<TourHome />} />
               <Route path="user/tours/:id" element={<TourDetail />} />
               <Route path="user/tours/:id/book" element={<TourBooking />} />
@@ -972,14 +941,6 @@ function TaxiApp() {
               <Route
                 path="user/profile/addresses"
                 element={<AddressSettings />}
-              />
-              <Route
-                path="user/profile/bus-bookings"
-                element={<BusBookings />}
-              />
-              <Route
-                path="user/profile/bus-bookings/:id"
-                element={<BusBookingDetail />}
               />
               <Route
                 path="user/profile/subscriptions"
@@ -1026,7 +987,6 @@ function TaxiApp() {
               <Route path="status" element={<ApplicationStatus />} />
 
               <Route path="home" element={<DriverHome />} />
-              <Route path="bus-home" element={<BusDriverHome />} />
               <Route path="dashboard" element={<DriverHome />} />
               <Route path="active-trip" element={<ActiveTrip />} />
               <Route path="chat" element={<Chat />} />
@@ -1084,11 +1044,6 @@ function TaxiApp() {
               <Route path="status" element={<ApplicationStatus />} />
               <Route path="home" element={<OwnerDashboard />} />
               <Route path="dashboard" element={<OwnerDashboard />} />
-              <Route path="bus-service" element={<OwnerBusServicePage />} />
-              <Route path="bus-service/create" element={<OwnerBusServicePage />} />
-              <Route path="bus-service/edit/:id" element={<OwnerBusServicePage />} />
-              <Route path="bus-service/:id" element={<OwnerBusServicePage />} />
-              <Route path="bus-bookings" element={<OwnerBusBookingsPage />} />
               <Route path="profile" element={<DriverProfile />} />
               <Route path="wallet" element={<DriverWallet />} />
               <Route path="history" element={<RideRequests />} />
@@ -1135,12 +1090,6 @@ function TaxiApp() {
               <Route path="deliveries" element={<AdminDeliveries />} />
               <Route path="ongoing" element={<AdminOngoing />} />
               <Route path="admin-bookings" element={<AdminBookings />} />
-              <Route path="bus-service" element={<AdminBusServiceManager basePath="/taxi/admin/bus-service" />} />
-              <Route path="bus-service/create" element={<AdminBusServiceManager mode="create" basePath="/taxi/admin/bus-service" />} />
-              <Route path="bus-service/edit/:id" element={<AdminBusServiceManager mode="edit" basePath="/taxi/admin/bus-service" />} />
-              <Route path="bus-service/commission" element={<AdminBusCommissionManager />} />
-              <Route path="bus-service/bookings" element={<AdminBusBookingManager />} />
-              <Route path="bus-service/:id" element={<AdminBusServiceDetails />} />
               <Route path="pooling" element={<Navigate to="/taxi/admin/pooling/routes" replace />} />
               <Route path="pooling/routes" element={<AdminPoolingManager />} />
               <Route

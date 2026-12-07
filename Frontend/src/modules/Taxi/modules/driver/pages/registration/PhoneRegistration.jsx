@@ -31,7 +31,6 @@ const PhoneRegistration = () => {
         const normalizePortalRole = (value) => {
             const normalized = String(value || '').toLowerCase();
             if (normalized === 'owner') return 'owner';
-            if (normalized === 'bus_driver' || normalized === 'bus-driver' || normalized === 'busdriver') return 'bus_driver';
             if (normalized === 'service_center' || normalized === 'service-center' || normalized === 'servicecenter') return 'service_center';
             if (normalized === 'service_center_staff' || normalized === 'service-center-staff' || normalized === 'servicecenterstaff') return 'service_center_staff';
             return 'driver';
@@ -60,7 +59,6 @@ const PhoneRegistration = () => {
         ? [
             { id: 'driver', label: 'Driver', Icon: UserRound },
             { id: 'owner', label: 'Owner', Icon: Briefcase },
-            { id: 'bus_driver', label: 'Bus', Icon: ShieldCheck },
             { id: 'service_center', label: 'Center', Icon: Building2 },
             { id: 'service_center_staff', label: 'Staff', Icon: UserRound },
         ]

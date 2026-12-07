@@ -12,10 +12,9 @@ import {
   ActivitySupportState,
 } from '../components/activity/ActivityStates';
 import api from '../../../shared/api/axiosInstance';
-import userBusService from '../services/busService';
 import { userService } from '../services/userService';
 import tourService from '../services/tourService';
-import { normalizeBusBooking, normalizePoolingBooking, normalizeRentalBooking, normalizeRide, normalizeTourBooking, PAGE_SIZE, TABS } from '../components/activity/activityHelpers';
+import { normalizePoolingBooking, normalizeRentalBooking, normalizeRide, normalizeTourBooking, PAGE_SIZE, TABS } from '../components/activity/activityHelpers';
 
 const AGGREGATE_FETCH_LIMIT = 60;
 
@@ -53,7 +52,6 @@ const getRideCategoryForTab = (tab) => {
 const getHelperText = (tab) => {
   if (tab === 'Support') return 'Tickets and help requests';
   if (tab === 'Rental') return 'Your rental bookings, pickup schedule, and booking status';
-  if (tab === 'Bus') return 'Your bus tickets, travel timings, and operator details';
   if (tab === 'Tours') return 'Your tour bookings, departure dates, and payment status';
   if (tab === 'Pooling') return 'Shared pooling rides, seat reservations, and upcoming departures';
   if (tab === 'Outstation') return 'Long-distance trips and outstation deliveries';
@@ -122,15 +120,6 @@ const Activity = () => {
           const bookings = Array.isArray(payload?.results) ? payload.results : [];
           nextActivities = bookings.map(normalizeRentalBooking).filter((item) => item.id);
           nextPagination = payload?.pagination || null;
-        } else if (activeTab === 'Bus') {
-          const response = await userBusService.getMyBookings({
-            page: currentPage,
-            limit: PAGE_SIZE,
-          });
-          const payload = getPayload(response);
-          const bookings = Array.isArray(payload?.results) ? payload.results : [];
-          nextActivities = bookings.map(normalizeBusBooking).filter((item) => item.id);
-          nextPagination = payload?.pagination || null;
         } else if (activeTab === 'Tours') {
           const response = await tourService.listMyBookings();
           const payload = getPayload(response);
@@ -152,7 +141,7 @@ const Activity = () => {
           nextActivities = localPage.results;
           nextPagination = localPage.pagination;
         } else if (activeTab === 'All') {
-          const [ridesResponse, rentalResponse, busResponse, tourResponse, poolingResponse] = await Promise.all([
+          const [ridesResponse, rentalResponse, tourResponse, poolingResponse] = await Promise.all([
             api.get('/rides', {
               params: {
                 limit: AGGREGATE_FETCH_LIMIT,
@@ -163,22 +152,16 @@ const Activity = () => {
               page: 1,
               limit: AGGREGATE_FETCH_LIMIT,
             }),
-            userBusService.getMyBookings({
-              page: 1,
-              limit: AGGREGATE_FETCH_LIMIT,
-            }),
             tourService.listMyBookings(),
             userService.getMyPoolingBookings(),
           ]);
 
           const ridePayload = getPayload(ridesResponse);
           const rentalPayload = getPayload(rentalResponse);
-          const busPayload = getPayload(busResponse);
           const tourPayload = getPayload(tourResponse);
           const poolingPayload = getPayload(poolingResponse);
           const rides = Array.isArray(ridePayload?.results) ? ridePayload.results : [];
           const rentalBookings = Array.isArray(rentalPayload?.results) ? rentalPayload.results : [];
-          const bookings = Array.isArray(busPayload?.results) ? busPayload.results : [];
           const tourBookings = Array.isArray(tourPayload?.results) ? tourPayload.results : [];
           const poolingBookings = Array.isArray(poolingPayload)
             ? poolingPayload
@@ -188,7 +171,6 @@ const Activity = () => {
           const merged = sortLatestFirst([
             ...rides.map(normalizeRide).filter((item) => item.id),
             ...rentalBookings.map(normalizeRentalBooking).filter((item) => item.id),
-            ...bookings.map(normalizeBusBooking).filter((item) => item.id),
             ...tourBookings.map(normalizeTourBooking).filter((item) => item.id),
             ...poolingBookings.map(normalizePoolingBooking).filter((item) => item.id),
           ]);

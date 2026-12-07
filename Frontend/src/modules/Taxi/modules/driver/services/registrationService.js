@@ -147,22 +147,22 @@ const getTokenPayload = (token) => {
 
 const readLocalDriverToken = () => {
   const direct = readSessionValue("driverToken");
-  if (["driver", "owner", "bus_driver", "service_center", "service_center_staff"].includes(getTokenPayload(direct)?.role)) {
+  if (["driver", "owner", "service_center", "service_center_staff"].includes(getTokenPayload(direct)?.role)) {
     return direct;
   }
 
   const fallback = readSessionValue("token");
-  if (["driver", "owner", "bus_driver", "service_center", "service_center_staff"].includes(getTokenPayload(fallback)?.role)) {
+  if (["driver", "owner", "service_center", "service_center_staff"].includes(getTokenPayload(fallback)?.role)) {
     return fallback;
   }
 
   const persistedDriverToken = String(localStorage.getItem("driverToken") || "");
-  if (["driver", "owner", "bus_driver", "service_center", "service_center_staff"].includes(getTokenPayload(persistedDriverToken)?.role)) {
+  if (["driver", "owner", "service_center", "service_center_staff"].includes(getTokenPayload(persistedDriverToken)?.role)) {
     return persistedDriverToken;
   }
 
   const persistedGenericToken = String(localStorage.getItem("token") || "");
-  if (["driver", "owner", "bus_driver", "service_center", "service_center_staff"].includes(getTokenPayload(persistedGenericToken)?.role)) {
+  if (["driver", "owner", "service_center", "service_center_staff"].includes(getTokenPayload(persistedGenericToken)?.role)) {
     return persistedGenericToken;
   }
 
