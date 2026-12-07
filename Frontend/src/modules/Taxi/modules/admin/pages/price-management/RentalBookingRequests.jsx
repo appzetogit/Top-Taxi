@@ -372,7 +372,7 @@ const RentalBookingRequests = () => {
                             <span className={`inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${paymentStatusClasses[item.paymentStatus] || paymentStatusClasses.pending}`}>
                               {String(item.paymentStatus || '').replace(/_/g, ' ')}
                             </span>
-                            <p className="text-xs font-semibold text-slate-500">Advance {formatAmount(item.payableNow)} · {item.paymentMethodLabel || item.paymentMethod || \'method pending\'}</p>
+                            <p className="text-xs font-semibold text-slate-500">Advance {formatAmount(item.payableNow)} · {item.paymentMethodLabel || item.paymentMethod || 'method pending'}</p>
                           </div>
                         </td>
                         <td className="px-4 py-4">
