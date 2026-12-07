@@ -206,6 +206,7 @@ export const adminService = {
   // Ongoing / trips / deliveries: params are page, limit, tab, search and the optional
   // from, to (YYYY-MM-DD), payment (cash|online), serviceType and status filters.
   getOngoingRides: (params = {}) => api.get(`/admin/ongoing-rides${rideListQuery(params)}`),
+  getAllBookings: (params = {}) => api.get('/admin/all-bookings', { params }),
   getRideRequests: (params = {}) => api.get(`/admin/ride-requests${rideListQuery(params)}`),
   listRideRequests: (params = {}) => api.get(`/admin/ride-requests${rideListQuery(params)}`),
   getDeliveries: (params = {}) => api.get(`/admin/deliveries${rideListQuery(params)}`),

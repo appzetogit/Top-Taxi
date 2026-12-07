@@ -3,7 +3,7 @@ import {
   CalendarDays,
   Search,
   ChevronRight,
-  MoreVertical,
+  Eye,
   User,
   MapPin,
   Clock,
@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
 import toast from 'react-hot-toast';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
+import BookingDetailsDrawer from '../../components/ui/BookingDetailsDrawer.jsx';
 
 const PoolingBookings = () => {
   const [bookings, setBookings] = useState([]);
@@ -25,6 +27,7 @@ const PoolingBookings = () => {
   const [toDate, setToDate] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [selected, setSelected] = useState(null);
 
   const loadBookings = async () => {
     setLoading(true);
@@ -89,6 +92,21 @@ const PoolingBookings = () => {
       case 'cancelled': return 'bg-rose-50 text-rose-600 border-rose-100';
       default: return 'bg-slate-50 text-slate-600 border-slate-200';
     }
+  };
+
+  const openDetails = (b) => {
+    const rows = (list) => list.filter(([, value]) => value);
+    setSelected({
+      type: 'pooling',
+      code: b.bookingId || b._id.slice(-8),
+      statusLabel: b.bookingStatus,
+      customer: { name: b.user?.name, phone: b.user?.phone },
+      sections: [
+        { title: 'Journey', rows: rows([['Route', b.route?.routeName], ['Pickup', b.pickupLabel], ['Drop', b.dropLabel], ['Travel date', istDay(b.travelDate)], ['Schedule', b.scheduleId], ['Seats', [b.seatsBooked, (b.selectedSeats || []).join(', ')].filter(Boolean).join(' · ')], ['Vehicle', [b.vehicle?.name, b.vehicle?.vehicleNumber].filter(Boolean).join(' · ')], ['Boarding OTP', b.otp]]) },
+        { title: 'Customer', rows: rows([['Name', b.user?.name], ['Phone', b.user?.phone], ['Email', b.user?.email]]) },
+        { title: 'Payment', rows: rows([['Base fare', b.baseFare ? `₹${b.baseFare}` : ''], ['Service tax', b.serviceTaxAmount ? `₹${b.serviceTaxAmount}` : ''], ['Total', `₹${b.fare}`], ['Platform commission', b.adminCommissionAmount ? `₹${b.adminCommissionAmount}` : ''], ['Status', b.paymentStatus], ['Payment id', b.payment?.paymentId]]) },
+      ],
+    });
   };
 
   return (
@@ -202,7 +220,8 @@ const PoolingBookings = () => {
                 pagedBookings.map((booking) => (
                   <tr key={booking._id} className="group transition hover:bg-slate-50/50">
                     <td className="px-6 py-5">
-                      <span className="text-xs font-bold text-indigo-600 ">#{booking.bookingId || booking._id.slice(-8)}</span>
+                      <BookingTypeBadge type="pooling" />
+                      <p className="mt-1.5 text-sm font-bold text-slate-900">#{booking.bookingId || booking._id.slice(-8)}</p>
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
@@ -220,6 +239,7 @@ const PoolingBookings = () => {
                         <MapPin size={14} className="mt-0.5 text-slate-400" />
                         <div>
                           <p className="text-sm font-bold text-slate-900">{booking.route?.routeName || 'N/A'}</p>
+                          {booking.pickupLabel ? <p className="text-xs text-slate-600">{booking.pickupLabel} → {booking.dropLabel}</p> : null}
                           <p className="text-xs font-medium text-slate-500">
                             {new Date(booking.travelDate).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
                           </p>
@@ -274,8 +294,8 @@ const PoolingBookings = () => {
                             </button>
                           </>
                         )}
-                        <button className="rounded-lg bg-slate-50 p-2 text-slate-400 transition hover:bg-slate-200">
-                          <MoreVertical size={16} />
+                        <button type="button" onClick={() => openDetails(booking)} title="View details" aria-label="View details" className="rounded-lg bg-slate-50 p-2 text-slate-500 transition hover:bg-slate-200">
+                          <Eye size={16} />
                         </button>
                       </div>
                     </td>
@@ -299,6 +319,7 @@ const PoolingBookings = () => {
           </div>
         </div>
       </div>
+      {selected && <BookingDetailsDrawer booking={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 };

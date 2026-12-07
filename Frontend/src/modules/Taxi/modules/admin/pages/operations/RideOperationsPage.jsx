@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 /*
  * One list page for Trips, Deliveries and Ongoing: tabs with counts, working
@@ -42,13 +43,6 @@ const PAYMENT_STATE_STYLES = {
   PENDING: 'text-amber-600',
   CREATED: 'text-amber-600',
   FAILED: 'text-rose-600',
-};
-
-const TYPE_STYLES = {
-  daily_cab: 'bg-slate-100 text-slate-600',
-  outstation: 'bg-cyan-100 text-cyan-700',
-  airport: 'bg-sky-100 text-sky-700',
-  parcel: 'bg-violet-100 text-violet-700',
 };
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
@@ -141,9 +135,7 @@ const SummaryCard = ({ label, value, tone = 'text-slate-900', hint }) => (
 
 const TypeBadge = ({ row }) => (
   <div>
-    <span className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${TYPE_STYLES[row.bookingType] || TYPE_STYLES.daily_cab}`}>
-      {row.bookingTypeLabel || row.serviceLabel}
-    </span>
+    <BookingTypeBadge type={row.bookingType} label={row.bookingTypeLabel || row.serviceLabel} />
     {(row.tags || []).length > 0 && (
       <div className="mt-1 flex flex-wrap gap-1">
         {row.tags.map((tag) => (
@@ -156,7 +148,7 @@ const TypeBadge = ({ row }) => (
 
 /* ------------------------------------------------------------------ drawer */
 
-const RideDetailsDrawer = ({ rideId, onClose }) => {
+export const RideDetailsDrawer = ({ rideId, onClose }) => {
   const [ride, setRide] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState('');

@@ -176,6 +176,7 @@ const AdminChat = lazy(() => import('./modules/admin/pages/operations/Chat'));
 const AdminTrips = lazy(() => import('./modules/admin/pages/operations/Trips'));
 const AdminDeliveries = lazy(() => import('./modules/admin/pages/operations/Deliveries'));
 const AdminOngoing = lazy(() => import('./modules/admin/pages/operations/Ongoing'));
+const AdminAllBookings = lazy(() => import('./modules/admin/pages/bookings/AllBookings'));
 const AdminBookings = lazy(() => import('./modules/admin/pages/admin-bookings/AdminBookings'));
 const AdminWalletPayment = lazy(() => import('./modules/admin/pages/wallet/WalletPayment'));
 const AdminUserList = lazy(() => import('./modules/admin/pages/users/UserList'));
@@ -1090,6 +1091,7 @@ function TaxiApp() {
               <Route path="deliveries" element={<AdminDeliveries />} />
               <Route path="ongoing" element={<AdminOngoing />} />
               <Route path="admin-bookings" element={<AdminBookings />} />
+              <Route path="all-bookings" element={<AdminAllBookings />} />
               <Route path="pooling" element={<Navigate to="/taxi/admin/pooling/routes" replace />} />
               <Route path="pooling/routes" element={<AdminPoolingManager />} />
               <Route

@@ -1,3 +1,4 @@
+import { listAllBookings } from '../services/adminAllBookings.js';
 import { Router } from 'express';
 import { authenticate } from '../../middlewares/authMiddleware.js';
 import { requireServiceAccess } from '../../../../core/roles/serviceAccess.middleware.js';
@@ -495,6 +496,13 @@ adminRouter.get('/admin/dashboard/today-earnings', getTodayEarnings);
 adminRouter.get('/admin/dashboard/cancel-chart', getCancelChart);
 adminRouter.get('/admin/safety/alerts', authenticate(['admin']), listSafetyAlerts);
 adminRouter.patch('/admin/safety/alerts/:id/resolve', authenticate(['admin']), resolveSafetyAlert);
+adminRouter.get('/admin/all-bookings', async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await listAllBookings(req.query) });
+  } catch (error) {
+    next(error);
+  }
+});
 adminRouter.get('/admin/ongoing-rides', getOngoingRides);
 adminRouter.get('/admin/ride-requests', getRideRequests);
 // Bookings an admin makes for a customer (daily cab, outstation, airport, parcel,

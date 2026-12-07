@@ -48,7 +48,7 @@ const BOOKING_TYPE_LABEL = {
 const AIRPORT_RADIUS_KM = 3;
 const EARTH_RADIUS_KM = 6378.1;
 
-const activeAirports = async () =>
+export const activeAirports = async () =>
   (await Airport.find({ active: { $ne: false }, status: { $ne: 'inactive' } })
     .select('name boundary location')
     .lean())
