@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Search, Download, UserPlus, MoreHorizontal,
+  Search, Download, MoreHorizontal,
   ChevronRight, UserCheck, Edit2, Lock, Trash2,
   Loader2
 } from 'lucide-react';
@@ -103,7 +103,6 @@ const UserList = () => {
     }
   };
 
-  const handleAddUser = () => { navigate('/taxi/admin/users/create'); };
   const handleEditUser = (user) => { setEditingUser(user); setIsModalOpen(true); };
 
   const handleDeleteUser = async (userId) => {
@@ -121,9 +120,7 @@ const UserList = () => {
   const handleModalSubmit = async (formData) => {
     try {
       setIsSubmitting(true);
-      const resData = editingUser 
-        ? await adminService.updateUser(editingUser.id, formData)
-        : await adminService.createUser(formData);
+      const resData = await adminService.updateUser(editingUser.id, formData);
       if (resData.success) {
         setIsModalOpen(false);
         fetchUsers();
@@ -192,12 +189,6 @@ const UserList = () => {
         <div className="flex items-center gap-3">
           <button className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
             <Download size={15} /> Export
-          </button>
-          <button 
-            onClick={handleAddUser}
-            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
-          >
-            <UserPlus size={15} /> New User
           </button>
         </div>
       </div>

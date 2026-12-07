@@ -30,7 +30,8 @@ const formatWhen = (value) => {
     : '--';
 };
 
-const AllBookings = () => {
+// With `userId` it is embedded in that customer's profile: same list, no page header.
+const AllBookings = ({ userId }) => {
   const [filters, setFilters] = React.useState({ type: '', status: '', search: '', from: '', to: '', page: 1 });
   const [searchInput, setSearchInput] = React.useState('');
   const [data, setData] = React.useState(EMPTY);
@@ -51,7 +52,7 @@ const AllBookings = () => {
     const requestId = ++requestRef.current;
     setLoading(true);
     try {
-      const response = await adminService.getAllBookings(filters);
+      const response = await adminService.getAllBookings({ ...filters, userId });
       if (requestId !== requestRef.current) return;
       setData({ ...EMPTY, ...(response?.data || {}) });
       setError('');
@@ -62,7 +63,7 @@ const AllBookings = () => {
     } finally {
       if (requestId === requestRef.current) setLoading(false);
     }
-  }, [filters]);
+  }, [filters, userId]);
 
   React.useEffect(() => {
     load();
@@ -73,15 +74,15 @@ const AllBookings = () => {
   const inputClass = 'h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-blue-500';
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 lg:p-6">
-      <AdminPageHeader
+    <div className={userId ? '' : 'min-h-screen bg-slate-50 p-4 lg:p-6'}>
+      {!userId && <AdminPageHeader
         title="All Bookings"
         right={(
           <button type="button" onClick={load} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Refresh
           </button>
         )}
-      />
+      />}
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         {typeCards.map(([key, look]) => {

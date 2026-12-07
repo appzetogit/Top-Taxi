@@ -1,591 +1,241 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Mail, 
-  Phone, 
-  Clock, 
-  Filter, 
-  ChevronDown, 
-  CheckCircle2, 
-  X, 
-  CreditCard, 
-  Star, 
-  Car,
-  TrendingUp,
-  AlertCircle,
-  MoreVertical,
-  Plus,
-  Minus,
-  ArrowUpRight,
-  ArrowDownRight,
-  History as HistoryIcon
-} from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
-import RideHistoryTable from '../../components/ui/RideHistoryTable.jsx';
+import React from 'react';
+import { useParams } from 'react-router-dom';
+import { Loader2, Minus, Plus, Star, X } from 'lucide-react';
+import { adminService } from '../../services/adminService';
+import AdminPageHeader from '../../components/ui/AdminPageHeader.jsx';
+import AllBookings from '../bookings/AllBookings.jsx';
+
+const TABS = ['Bookings', 'Wallet', 'Reviews', 'Subscriptions'];
+const money = (value) => `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+const day = (value) => (value ? new Date(value).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '--');
+const dayTime = (value) => (value ? new Date(value).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '--');
+const errorText = (error, fallback) => error?.response?.data?.message || error?.message || fallback;
+
+const Card = ({ label, value, tone = 'text-slate-900' }) => (
+  <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <p className="text-xs font-semibold text-slate-500">{label}</p>
+    <p className={`mt-1 text-2xl font-bold ${tone}`}>{value}</p>
+  </div>
+);
+
+const Empty = ({ children }) => (
+  <div className="rounded-xl border border-slate-200 bg-white py-14 text-center text-sm text-slate-400">{children}</div>
+);
 
 const UserDetails = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('Request List');
-  const [isWalletModalOpen, setWalletModalOpen] = useState(false);
-  const [walletType, setWalletType] = useState('credit'); // credit or debit
-  const [walletAmount, setWalletAmount] = useState('');
-  
-  const [user, setUser] = useState(null);
-  const [requests, setRequests] = useState([]);
-  const [bookings, setBookings] = useState([]);
-  const [walletHistory, setWalletHistory] = useState([]);
-  const [reviews, setReviews] = useState([]);
-  const [subscriptions, setSubscriptions] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState(null);
+  const [data, setData] = React.useState(null);
+  const [error, setError] = React.useState('');
+  const [tab, setTab] = React.useState(TABS[0]);
+  const [adjust, setAdjust] = React.useState(null); // { operation, amount, note }
+  const [saving, setSaving] = React.useState(false);
 
-  const token = (localStorage.getItem('admin_accessToken') || localStorage.getItem('adminToken'));
-
-  const fetchData = async () => {
+  const load = React.useCallback(async () => {
     try {
-      setIsLoading(true);
-      
-      // Fetch User Info
-      const userRes = await fetch(`${globalThis.__LEGACY_BACKEND_ORIGIN__}/api/v1/taxi/admin/users/${id}`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const [user, bookings, wallet, subscriptions] = await Promise.all([
+        adminService.getUser(id),
+        adminService.getAllBookings({ userId: id, limit: 1 }),
+        adminService.getUserWalletHistory(id),
+        adminService.getUserSubscriptionsByUserId(id),
+      ]);
+      setData({
+        user: user.data,
+        summary: bookings.data,
+        wallet: wallet.data,
+        subscriptions: subscriptions.data?.results || [],
       });
-      const userData = await userRes.json();
-      
-      if (userData.success) {
-        let u = userData.data;
-        if (Array.isArray(u)) u = u[0];
-        if (u?.user) u = u.user;
-        
-        if (u) {
-          setUser({
-            id: u._id,
-            name: u.name || u.user_id?.name || 'Anonymous',
-            phone: u.mobile || u.mobile_number || u.user_id?.mobile || 'N/A',
-            email: u.email || u.user_id?.email || 'N/A',
-            joined: (u.createdAt || u.user_id?.createdAt) ? new Date(u.createdAt || u.user_id?.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A',
-            avatar: (u.name || u.user_id?.name || 'A').split(' ').map(n => n[0]).join(''),
-            stats: {
-               completed: 0, 
-               cancelled: 0,
-               upcoming: 0
-            },
-            wallet: {
-              total: u.wallet_balance || u.user_id?.wallet_balance || 0,
-              spend: 0,
-              balance: u.wallet_balance || u.user_id?.wallet_balance || 0
-            },
-            subscriptionSummary: u.subscriptionSummary || { activeCount: 0, activePlans: [] },
-          });
-        }
-
-        const userReviews = Array.isArray(userData.data?.reviews)
-          ? userData.data.reviews
-          : Array.isArray(u?.reviews)
-            ? u.reviews
-            : [];
-        setReviews(
-          userReviews.map((review) => ({
-            _id: review._id,
-            rating: Number(review.rating || 0),
-            comment: review.comment || '',
-            createdAt: review.createdAt || null,
-            driver_id: review.driver_id || null,
-          })),
-        );
-      }
-
-      const subscriptionRes = await fetch(`${globalThis.__LEGACY_BACKEND_ORIGIN__}/api/v1/taxi/admin/users/${id}/subscriptions`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const subscriptionData = await subscriptionRes.json();
-      if (subscriptionData.success) {
-        setSubscriptions(Array.isArray(subscriptionData.data?.results) ? subscriptionData.data.results : []);
-      }
-
-      // Fetch Requests
-      const reqRes = await fetch(`${globalThis.__LEGACY_BACKEND_ORIGIN__}/api/v1/taxi/admin/users/${id}/requests`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const reqData = await reqRes.json();
-      if (reqData.success) {
-        const mappedRequests = (reqData.data?.results || []).map(r => ({
-          id: r.request_id || 'N/A',
-          date: r.trip_start_time ? new Date(r.trip_start_time).toLocaleDateString() : 'N/A',
-          user: userData.data?.name || 'User',
-          driver: r.driver_id?.name || 'Pending',
-          status: r.is_completed ? 'Completed' : r.is_cancelled ? 'Cancelled' : 'Ongoing',
-          paid: r.is_paid ? 'Paid' : 'Not Paid',
-          payment: r.payment_type || 'CASH'
-        }));
-        setRequests(mappedRequests);
-        setBookings(reqData.data?.bookings || []);
-        
-        // Update stats
-        if (userData.success) {
-          setUser(prev => ({
-            ...prev,
-            stats: {
-              completed: mappedRequests.filter(r => r.status === 'Completed').length,
-              cancelled: mappedRequests.filter(r => r.status === 'Cancelled').length,
-              upcoming: mappedRequests.filter(r => r.status === 'Ongoing').length
-            }
-          }));
-        }
-      }
-
-      // Fetch Wallet History
-      const walletRes = await fetch(`${globalThis.__LEGACY_BACKEND_ORIGIN__}/api/v1/taxi/admin/users/${id}/wallet-history`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const walletData = await walletRes.json();
-      if (walletData.success) {
-        const history = (walletData.data?.results || []).map(w => {
-          // Determine type from transaction_alias or amount sign
-          const isCredit = w.transaction_alias === 'ADMIN_CREDIT' || w.amount > 0;
-          return {
-            id: w._id,
-            amount: Math.abs(w.amount), // Use absolute for display but sign for logic
-            type: isCredit ? 'credit' : 'debit',
-            remarks: w.remarks || (isCredit ? 'Credit Adjustment' : 'Debit Adjustment'),
-            date: w.createdAt ? new Date(w.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'N/A'
-          };
-        });
-        setWalletHistory(history);
-        
-        // Calculate dynamic stats from history
-        const totalCredit = history.filter(h => h.type === 'credit').reduce((sum, h) => sum + h.amount, 0);
-        const totalDebit = history.filter(h => h.type === 'debit').reduce((sum, h) => sum + h.amount, 0);
-        
-        setUser(prev => ({
-          ...prev,
-          wallet: {
-            total: totalCredit,
-            spend: totalDebit,
-            balance: totalCredit - totalDebit
-          }
-        }));
-      }
-
+      setError('');
     } catch (err) {
-      setError('Failed to load user details');
-      console.error(err);
+      setError(errorText(err, 'Failed to load user details'));
+    }
+  }, [id]);
+
+  React.useEffect(() => {
+    setData(null);
+    load();
+  }, [load]);
+
+  const submitAdjust = async (event) => {
+    event.preventDefault();
+    if (saving) return;
+    setSaving(true);
+    try {
+      await adminService.adjustUserWallet(id, {
+        operation: adjust.operation,
+        amount: Number(adjust.amount),
+        description: adjust.note.trim() || undefined,
+      });
+      setAdjust(null);
+      await load();
+    } catch (err) {
+      alert(errorText(err, 'Failed to adjust wallet'));
     } finally {
-      setIsLoading(false);
+      setSaving(false);
     }
   };
 
-  useEffect(() => {
-    fetchData();
-  }, [id, token]);
-
-  const handleWalletAction = async () => {
-    if (!walletAmount || isSubmitting) return;
-    try {
-      setIsSubmitting(true);
-      const res = await fetch(`${globalThis.__LEGACY_BACKEND_ORIGIN__}/api/v1/taxi/admin/wallet/users/${id}/adjust`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          amount: parseFloat(walletAmount),
-          payment_type: walletType,
-          remarks: `Admin ${walletType} action`
-        })
-      });
-      
-      const data = await res.json();
-      if (data.success) {
-        setWalletModalOpen(false);
-        setWalletAmount('');
-        // Refresh data to show new balance and history
-        fetchData();
-      } else {
-        alert(data.message || 'Failed to adjust wallet');
-      }
-    } catch (err) {
-      console.error(err);
-      alert('Network error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  if (isLoading) {
+  const header = <AdminPageHeader title="User Profile" backTo="/taxi/admin/users" />;
+  if (!data) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[600px] gap-4">
-         <div className="w-12 h-12 border-4 border-slate-200 border-t-indigo-600 rounded-full animate-spin"></div>
-         <p className="text-xs font-bold text-gray-400 tracking-wide">Loading Profile...</p>
+      <div className="min-h-screen bg-slate-50 p-4 lg:p-6">
+        {header}
+        {error ? <p className="py-20 text-center text-sm text-rose-600">{error}</p> : <Loader2 className="mx-auto mt-20 animate-spin text-slate-300" size={30} />}
       </div>
     );
   }
 
-  if (error || !user) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[600px] gap-4">
-         <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-rose-500">
-            <AlertCircle size={32} />
-         </div>
-         <p className="text-lg font-bold text-gray-900 ">{error || 'User not found'}</p>
-         <button onClick={() => navigate('/taxi/admin/users')} className="px-6 py-2 bg-black text-white rounded-xl text-xs font-bold tracking-wide">Go Back</button>
-      </div>
-    );
-  }
+  const { user, summary, wallet, subscriptions } = data;
+  const reviews = user.reviews || [];
+  const transactions = wallet.results || [];
+  const totalOf = (type) => transactions.filter((t) => t.type === type).reduce((sum, t) => sum + Math.abs(Number(t.amount || 0)), 0);
+  const rating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : '--';
+  const status = user.deletedAt ? 'Deleted' : user.active ? 'Active' : 'Suspended';
+  const details = [
+    ['Phone', user.phone],
+    ['Email', user.email],
+    ['Gender', user.gender && user.gender.replace(/^./, (c) => c.toUpperCase())],
+    ['Joined', day(user.createdAt)],
+    ['Last updated', day(user.updatedAt)],
+    ['Delete request', user.deletionRequest?.status !== 'none' && user.deletionRequest?.status],
+  ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-700 text-slate-900 font-sans">
-      {/* HEADER & BREADCRUMBS */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <button 
-            onClick={() => navigate('/taxi/admin/users')}
-            className="p-2 hover:bg-white rounded-xl border border-transparent hover:border-slate-200 transition-all text-gray-400 hover:text-gray-900"
-          >
-            <ArrowLeft size={20} />
-          </button>
+    <div className="min-h-screen bg-slate-50 p-4 lg:p-6">
+      {header}
+
+      <div className="mb-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center gap-4">
+          {user.profileImage ? (
+            <img src={user.profileImage} alt="" className="h-16 w-16 rounded-full object-cover" />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-2xl font-bold uppercase text-white">{(user.name || 'U')[0]}</div>
+          )}
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-gray-900 ">User Profile</h1>
+            <h2 className="text-xl font-bold text-slate-900">{user.name || 'Unnamed user'}</h2>
+            <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>{status}</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-xs font-bold text-gray-400 tracking-wide">
-          Users <ChevronRight size={12} className="opacity-50" /> <span className="text-gray-900">User Profile</span>
-        </div>
-      </div>
-
-      {/* USER INFO CARD */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white text-3xl font-bold shadow-xl ring-4 ring-white ">
-              {user.avatar}
+        <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 md:grid-cols-3 xl:grid-cols-6">
+          {details.filter(([label]) => label !== 'Delete request' || user.deletionRequest?.status !== 'none').map(([label, value]) => (
+            <div key={label} className="min-w-0">
+              <dt className="text-xs font-semibold text-slate-400">{label}</dt>
+              <dd className="mt-0.5 break-words text-sm font-semibold text-slate-800">{value || 'Not given'}</dd>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 tracking-tight">{user.name}</h2>
-              <div className="mt-2 space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-bold text-gray-400">
-                  <Phone size={14} className="text-indigo-500" /> {user.phone}
-                </div>
-                <div className="flex items-center gap-2 text-sm font-bold text-gray-400">
-                  <Mail size={14} className="text-indigo-500" /> {user.email}
-                </div>
-                <div className="flex items-center gap-2 text-sm font-bold text-gray-400">
-                  <Clock size={14} className="text-indigo-500" /> Joined {user.joined}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* TABS HEADER */}
-        <div className="mt-12 flex gap-1 bg-gray-50/50 p-1 rounded-xl border border-slate-200 w-fit">
-          {['Request List', 'User Payment History', 'Review History', 'Subscriptions'].map(tab => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all ${
-                activeTab === tab 
-                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200' 
-                  : 'text-gray-400 hover:text-gray-600'
-              }`}
-            >
-              {tab}
-            </button>
           ))}
-        </div>
+        </dl>
       </div>
 
-      {/* TAB CONTENT */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 min-h-[500px]">
-        {activeTab === 'Request List' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-            {/* STAT CARDS */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { label: 'Completed Rides', val: user.stats.completed, icon: Car, color: 'emerald' },
-                { label: 'Cancelled Rides', val: user.stats.cancelled, icon: AlertCircle, color: 'rose' },
-                { label: 'Upcoming Rides', val: user.stats.upcoming, icon: Clock, color: 'indigo' }
-              ].map((s, i) => (
-                <div key={i} className={`bg-gray-50/30 p-6 rounded-xl border border-slate-200 flex items-center justify-between group hover:bg-white transition-all hover:shadow-md`}>
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <Card label="Total bookings" value={summary.statusCounts?.all || 0} />
+        <Card label="Completed" value={summary.statusCounts?.completed || 0} tone="text-emerald-700" />
+        <Card label="Cancelled" value={summary.statusCounts?.cancelled || 0} tone="text-rose-700" />
+        <Card label="Spent on completed" value={money(summary.completedAmount)} />
+        <Card label="Wallet balance" value={money(wallet.balance)} tone="text-blue-700" />
+        <Card label="Rating given (avg)" value={rating} />
+      </div>
+
+      <div className="mb-4 flex flex-wrap gap-2">
+        {TABS.map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={tab === item}
+            onClick={() => setTab(item)}
+            className={`rounded-lg border px-4 py-2 text-sm font-bold ${tab === item ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-600'}`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'Bookings' && <AllBookings key={id} userId={id} />}
+
+      {tab === 'Wallet' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <Card label="Available balance" value={money(wallet.balance)} tone="text-blue-700" />
+            <Card label="Total credited" value={money(totalOf('credit'))} tone="text-emerald-700" />
+            <Card label="Total debited" value={money(totalOf('debit'))} tone="text-rose-700" />
+          </div>
+          <div className="flex gap-3">
+            <button type="button" onClick={() => setAdjust({ operation: 'credit', amount: '', note: '' })} className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white"><Plus size={15} /> Credit</button>
+            <button type="button" onClick={() => setAdjust({ operation: 'debit', amount: '', note: '' })} className="flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-bold text-white"><Minus size={15} /> Debit</button>
+          </div>
+          {!transactions.length ? <Empty>No wallet transactions yet.</Empty> : (
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              {transactions.map((t) => (
+                <li key={t._id} className="flex items-center justify-between gap-4 px-4 py-3">
                   <div>
-                    <p className="text-xs font-bold text-gray-400 mb-2">{s.label}</p>
-                    <p className="text-3xl font-bold text-gray-900 leading-none">{s.val}</p>
+                    <p className="text-sm font-semibold text-slate-800">{t.description || 'Wallet transaction'}</p>
+                    <p className="text-xs text-slate-400">{dayTime(t.createdAt)}</p>
                   </div>
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    s.color === 'emerald' ? 'bg-emerald-50 text-emerald-500' : 
-                    s.color === 'rose' ? 'bg-rose-50 text-rose-500' : 
-                    'bg-indigo-50 text-indigo-500'
-                  }`}>
-                    <s.icon size={20} />
-                  </div>
-                </div>
+                  <p className={`whitespace-nowrap text-sm font-bold ${t.type === 'debit' ? 'text-rose-600' : 'text-emerald-600'}`}>{t.type === 'debit' ? '−' : '+'} {money(Math.abs(t.amount))}</p>
+                </li>
               ))}
-            </div>
-
-            {/* TABLE CONTROLS */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
-                show 
-                <select className="bg-gray-50 border border-slate-200 rounded-lg px-2 py-1 outline-none text-gray-900">
-                  <option>15</option>
-                  <option>30</option>
-                  <option>50</option>
-                </select>
-                entries
-              </div>
-              <button className="flex items-center gap-2 bg-rose-500 text-white px-4 py-2 rounded-xl text-xs font-bold tracking-wide hover:opacity-90 transition-all shadow-md">
-                <Filter size={14} /> Filters
-              </button>
-            </div>
-
-            <RideHistoryTable rows={bookings} emptyText="No bookings found for this user." />
-
-            {/* PAGINATION */}
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-              <p className="text-xs font-bold text-gray-400 tracking-wide">Showing 1 to {requests.length} of {requests.length} entries</p>
-              <div className="flex items-center gap-1">
-                <button className="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:bg-gray-50">Prev</button>
-                <button className="w-8 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold">1</button>
-                <button className="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:bg-gray-50">Next</button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'User Payment History' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-            {/* PAYMENT SUMMARY */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { label: 'Total Wallet Balance', val: user.wallet.total, icon: WalletIcon, color: 'blue' },
-                { label: 'Spend Amount', val: user.wallet.spend, icon: TrendingUp, color: 'rose' },
-                { label: 'Available Balance', val: user.wallet.balance, icon: WalletIcon, color: 'emerald' }
-              ].map((s, i) => (
-                <div key={i} className="bg-gray-50/30 p-6 rounded-xl border border-slate-200 relative overflow-hidden group">
-                  <div className={`absolute top-0 right-0 p-4 opacity-5 text-${s.color}-500 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform`}>
-                    <s.icon size={80} strokeWidth={1} />
-                  </div>
-                  <div className="relative z-10 flex flex-col justify-center h-full">
-                    <p className="text-xs font-bold text-gray-400 tracking-wide mb-3">{s.label}</p>
-                    <p className="text-3xl font-bold text-gray-900 tracking-tighter">? {s.val.toFixed(2)}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* ACTION BUTTONS */}
-            <div className="flex gap-4">
-              <button 
-                onClick={() => { setWalletType('credit'); setWalletModalOpen(true); }}
-                className="flex-1 py-4 bg-emerald-500 text-white rounded-xl text-xs font-bold tracking-wide hover:opacity-90 transition-all shadow-lg flex items-center justify-center gap-2"
-              >
-                <Plus size={16} /> Credit Amount
-              </button>
-              <button 
-                onClick={() => { setWalletType('debit'); setWalletModalOpen(true); }}
-                className="flex-1 py-4 bg-rose-500 text-white rounded-xl text-xs font-bold tracking-wide hover:opacity-90 transition-all shadow-lg flex items-center justify-center gap-2"
-              >
-                <Minus size={16} /> Debit Amount
-              </button>
-            </div>
-
-            {/* TRANSACTION LOGS */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-bold text-gray-900 tracking-wide">Recent Transactions</h3>
-              <div className="space-y-3">
-                {walletHistory.length > 0 ? (
-                  walletHistory.map((tr, i) => (
-                    <div key={i} className="bg-gray-50/30 rounded-xl border border-slate-200 p-4 flex items-center justify-between hover:bg-white transition-all shadow-sm">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tr.type === 'credit' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
-                          {tr.type === 'credit' ? <ArrowUpRight size={18} /> : <ArrowDownRight size={18} />}
-                        </div>
-                        <div>
-                          <p className="text-sm font-bold text-gray-900 leading-none capitalize">{tr.remarks}</p>
-                          <p className="text-xs font-bold text-gray-400 mt-1 ">{tr.date}</p>
-                        </div>
-                      </div>
-                      <p className={`text-sm font-bold tracking-tight ${tr.type === 'credit' ? 'text-emerald-600' : 'text-rose-600'}`}>
-                        {tr.type === 'credit' ? '+' : '-'} ?{parseFloat(tr.amount).toFixed(2)}
-                      </p>
-                    </div>
-                  ))
-                ) : (
-                  <div className="bg-gray-50/30 rounded-xl border border-slate-200 p-6 flex flex-col items-center justify-center text-center">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center text-gray-300 mb-4 border border-slate-200">
-                      <HistoryIcon size={32} />
-                    </div>
-                    <p className="text-xs font-bold text-gray-400 tracking-wide">No recent wallet transactions found</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'Review History' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-             <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-bold text-gray-900 tracking-wide">Captain Reviews</h3>
-                <div className="flex items-center gap-1 px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold">
-                   <Star size={12} className="fill-emerald-500" /> {(reviews.reduce((acc, curr) => acc + curr.rating, 0) / (reviews.length || 1)).toFixed(1)} Avg Rating
-                </div>
-             </div>
-
-             <div className="space-y-4">
-                {reviews.length > 0 ? (
-                  reviews.map((rev, i) => (
-                    <div key={rev._id || i} className="bg-white rounded-xl border border-slate-200 p-6 flex items-start gap-5 hover:border-gray-200 transition-all shadow-sm group">
-                       <div className="w-14 h-14 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 border border-amber-100 flex-shrink-0 group-hover:scale-105 transition-transform">
-                          <Star size={24} className="fill-amber-500" />
-                       </div>
-                       <div className="flex-1">
-                          <div className="flex items-center justify-between mb-2">
-                             <div className="flex items-center gap-2">
-                                {[...Array(5)].map((_, starIdx) => (
-                                  <Star 
-                                    key={starIdx} 
-                                    size={14} 
-                                    className={starIdx < rev.rating ? 'fill-amber-500 text-amber-500' : 'text-gray-200'}
-                                  />
-                                ))}
-                             </div>
-                             <span className="text-xs font-bold text-gray-400 tracking-wide italic">{rev.createdAt ? new Date(rev.createdAt).toLocaleDateString() : 'N/A'}</span>
-                          </div>
-                          <p className="text-sm font-bold text-gray-900 mb-2 italic">"{rev.comment || 'No comment provided'}"</p>
-                          <div className="flex items-center gap-2">
-                             <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold">{rev.driver_id?.name?.charAt(0) || 'C'}</div>
-                             <p className="text-xs font-bold text-gray-400 tracking-wide">Captain {rev.driver_id?.name || 'Unknown'}</p>
-                          </div>
-                       </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-6 bg-gray-50/30 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center text-gray-300 mb-4 border border-slate-200">
-                      <Star size={32} />
-                    </div>
-                    <p className="text-xs font-bold text-gray-400 tracking-wide">No reviews found for this user</p>
-                  </div>
-                )}
-             </div>
-          </div>
-        )}
-
-        {activeTab === 'Subscriptions' && (
-          <div className="space-y-6 animate-in fade-in duration-500">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-gray-50/30 p-6 rounded-xl border border-slate-200">
-                <p className="text-xs font-bold text-gray-400 mb-2">Active Plans</p>
-                <p className="text-3xl font-bold text-gray-900">{subscriptions.filter((item) => item.active && item.status === 'active').length}</p>
-              </div>
-              <div className="bg-gray-50/30 p-6 rounded-xl border border-slate-200">
-                <p className="text-xs font-bold text-gray-400 mb-2">Unlimited Plans</p>
-                <p className="text-3xl font-bold text-gray-900">{subscriptions.filter((item) => item.benefit_type === 'unlimited' && item.active).length}</p>
-              </div>
-              <div className="bg-gray-50/30 p-6 rounded-xl border border-slate-200">
-                <p className="text-xs font-bold text-gray-400 mb-2">Limited Ride Credits</p>
-                <p className="text-3xl font-bold text-gray-900">
-                  {subscriptions
-                    .filter((item) => item.active && item.benefit_type !== 'unlimited')
-                    .reduce((sum, item) => sum + Number(item.rides_remaining || 0), 0)}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {subscriptions.length > 0 ? subscriptions.map((item) => (
-                <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-bold text-gray-900">{item.name}</p>
-                      <p className="mt-1 text-xs font-bold text-gray-400">{item.vehicle_type?.name || 'Vehicle plan'} • {item.transport_type}</p>
-                    </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold tracking-wide ${item.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
-                      {item.status}
-                    </span>
-                  </div>
-                  <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs font-bold text-gray-500">
-                    <div>Price: <span className="text-gray-900">?{Number(item.amount || 0).toFixed(2)}</span></div>
-                    <div>Benefit: <span className="text-gray-900">{item.benefit_type === 'unlimited' ? 'Unlimited rides' : `${item.ride_limit} rides`}</span></div>
-                    <div>Used: <span className="text-gray-900">{item.rides_used}</span></div>
-                    <div>Remaining: <span className="text-gray-900">{item.rides_remaining === null ? 'Unlimited' : item.rides_remaining}</span></div>
-                  </div>
-                  <div className="mt-3 text-xs font-bold text-gray-400 tracking-wide">
-                    Expires {item.expiresAt ? new Date(item.expiresAt).toLocaleDateString('en-IN') : 'Never'}
-                  </div>
-                </div>
-              )) : (
-                <div className="p-6 bg-gray-50/30 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
-                  <p className="text-xs font-bold text-gray-400 tracking-wide">No subscriptions found for this user</p>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* WALLET MODAL */}
-      {isWalletModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-xl w-full max-w-sm shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-             <div className="p-6 space-y-6">
-                <div className="flex items-center justify-between">
-                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">
-                      {walletType === 'credit' ? 'Credit Balance' : 'Debit Balance'}
-                   </h3>
-                   <button onClick={() => setWalletModalOpen(false)} className="text-gray-400 hover:text-gray-900 border border-slate-200 rounded-xl p-1">
-                      <X size={18} />
-                   </button>
-                </div>
-
-                <div>
-                   <label className="text-xs font-bold text-gray-400 tracking-wide mb-2 block px-1">Amount to {walletType}</label>
-                   <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold text-gray-300 pointer-events-none">?</span>
-                      <input 
-                        type="number" 
-                        value={walletAmount}
-                        onChange={(e) => setWalletAmount(e.target.value)}
-                        placeholder="0.00"
-                        className="w-full h-16 pl-10 pr-4 bg-gray-50 border border-slate-200 rounded-xl text-2xl font-bold outline-none focus:bg-white focus:border-indigo-200 transition-all"
-                      />
-                   </div>
-                </div>
-
-                <div className="flex flex-col gap-3 pt-2">
-                   <button 
-                     onClick={handleWalletAction}
-                     disabled={isSubmitting}
-                     className={`w-full py-4 rounded-xl text-xs font-bold tracking-wide transition-all shadow-xl flex items-center justify-center gap-2 ${
-                       walletType === 'credit' ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'bg-rose-500 text-white hover:bg-rose-600'
-                     } disabled:opacity-50`}
-                   >
-                     {isSubmitting ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div> : `Confirm ${walletType}`}
-                   </button>
-                </div>
-             </div>
-          </div>
+            </ul>
+          )}
         </div>
       )}
 
-      {/* BACK BUTTON */}
-      <button 
-         onClick={() => navigate('/taxi/admin/users')}
-         className="fixed bottom-10 right-10 w-14 h-14 bg-black text-white rounded-xl shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group z-50">
-         <ArrowLeft size={24} />
-      </button>
+      {tab === 'Reviews' && (!reviews.length ? <Empty>This user has not rated any ride yet.</Empty> : (
+        <div className="space-y-3">
+          {reviews.map((review) => (
+            <div key={review._id} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex gap-1" role="img" aria-label={`${review.rating} out of 5`}>
+                  {[1, 2, 3, 4, 5].map((n) => <Star key={n} size={15} className={n <= review.rating ? 'fill-amber-500 text-amber-500' : 'text-slate-200'} />)}
+                </div>
+                <span className="text-xs text-slate-400">{day(review.createdAt)}</span>
+              </div>
+              <p className="mt-2 text-sm text-slate-700">{review.comment || 'No comment'}</p>
+              <p className="mt-1 text-xs font-semibold text-slate-400">Driver: {review.driver_id?.name || 'Unknown'}</p>
+            </div>
+          ))}
+        </div>
+      ))}
 
+      {tab === 'Subscriptions' && (!subscriptions.length ? <Empty>No subscriptions for this user.</Empty> : (
+        <div className="space-y-3">
+          {subscriptions.map((item) => (
+            <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-bold text-slate-900">{item.name}</p>
+                  <p className="text-xs text-slate-500">{[item.vehicle_type?.name, item.transport_type].filter(Boolean).join(' · ')}</p>
+                </div>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{item.status}</span>
+              </div>
+              <p className="mt-3 text-sm text-slate-600">
+                {money(item.amount)} · {item.benefit_type === 'unlimited' ? 'Unlimited rides' : `${item.rides_used} of ${item.ride_limit} rides used`} · Expires {item.expiresAt ? day(item.expiresAt) : 'never'}
+              </p>
+            </div>
+          ))}
+        </div>
+      ))}
+
+      {adjust && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-6">
+          <form onSubmit={submitAdjust} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-slate-900">{adjust.operation === 'credit' ? 'Credit wallet' : 'Debit wallet'}</h3>
+              <button type="button" aria-label="Close" onClick={() => setAdjust(null)}><X size={18} /></button>
+            </div>
+            <label className="block text-sm font-semibold text-slate-600">
+              Amount (₹)
+              <input type="number" min="1" step="0.01" required autoFocus value={adjust.amount} onChange={(e) => setAdjust({ ...adjust, amount: e.target.value })} className="mt-1 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-blue-500" />
+            </label>
+            <label className="block text-sm font-semibold text-slate-600">
+              Note (optional)
+              <input value={adjust.note} maxLength={200} onChange={(e) => setAdjust({ ...adjust, note: e.target.value })} className="mt-1 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-blue-500" />
+            </label>
+            <button type="submit" disabled={saving} className={`w-full rounded-lg py-3 text-sm font-bold text-white disabled:opacity-50 ${adjust.operation === 'credit' ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+              {saving ? 'Saving…' : `Confirm ${adjust.operation}`}
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 };
 
-const IndianRupeeIcon = ({ size, className }) => <span className={className} style={{fontSize: size}}>?</span>;
-const WalletIcon = ({ size, className }) => <CreditCard size={size} className={className} />;
-
 export default UserDetails;
-
-

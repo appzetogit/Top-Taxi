@@ -182,13 +182,9 @@ const AdminDeliveries = lazy(() => import('./modules/admin/pages/operations/Deli
 const AdminOngoing = lazy(() => import('./modules/admin/pages/operations/Ongoing'));
 const AdminAllBookings = lazy(() => import('./modules/admin/pages/bookings/AllBookings'));
 const AdminBookings = lazy(() => import('./modules/admin/pages/admin-bookings/AdminBookings'));
-const AdminWalletPayment = lazy(() => import('./modules/admin/pages/wallet/WalletPayment'));
 const AdminUserList = lazy(() => import('./modules/admin/pages/users/UserList'));
-const AdminUserCreate = lazy(() => import('./modules/admin/pages/users/UserCreate'));
 const AdminUserDetails = lazy(() => import('./modules/admin/pages/users/UserDetails'));
 const AdminDeleteRequestUsers = lazy(() => import('./modules/admin/pages/users/DeleteRequestUsers'));
-const AdminUserBulkUpload = lazy(() => import('./modules/admin/pages/users/UserBulkUpload'));
-const AdminUserImportCreate = lazy(() => import('./modules/admin/pages/users/UserImportCreate'));
 const AdminUserSubscriptions = lazy(() => import('./modules/admin/pages/users/UserSubscriptions'));
 const AdminUserSubscriptionCreate = lazy(() => import('./modules/admin/pages/users/UserSubscriptionCreate'));
 
@@ -208,8 +204,6 @@ const AdminWithdrawalRequestDetail = lazy(() => import('./modules/admin/pages/dr
 const AdminDriverDeleteRequests = lazy(() => import('./modules/admin/pages/drivers/DriverDeleteRequests'));
 const AdminGlobalDocuments = lazy(() => import('./modules/admin/pages/drivers/GlobalDocuments'));
 const AdminDriverDocumentForm = lazy(() => import('./modules/admin/pages/drivers/DriverDocumentForm'));
-const AdminDriverBulkUpload = lazy(() => import('./modules/admin/pages/drivers/DriverBulkUpload'));
-const AdminDriverImportCreate = lazy(() => import('./modules/admin/pages/drivers/DriverImportCreate'));
 const AdminDriverAudit = lazy(() => import('./modules/admin/pages/drivers/DriverAudit'));
 const AdminPaymentMethods = lazy(() => import('./modules/admin/pages/drivers/PaymentMethods'));
 const AdminDriverCreate = lazy(() => import('./modules/admin/pages/drivers/CreateDriver'));
@@ -1077,12 +1071,6 @@ function TaxiApp() {
 
             {/* Admin Module Routes */}
             <Route path="admin/login" element={<Navigate to="/admin/login" replace />} />
-            <Route path="user-import/create" element={<AdminLayout />}>
-              <Route index element={<AdminUserImportCreate />} />
-            </Route>
-            <Route path="driver-import/create" element={<AdminLayout />}>
-              <Route index element={<AdminDriverImportCreate />} />
-            </Route>
             <Route path="owner/create" element={<AdminLayout />}>
               <Route index element={<AdminOwnerCreate />} />
             </Route>
@@ -1121,9 +1109,9 @@ function TaxiApp() {
                 element={<AdminPoolingVehicleForm mode="view" />}
               />
               <Route path="pooling/bookings" element={<AdminPoolingBookings />} />
-              <Route path="wallet/payment" element={<AdminWalletPayment />} />
+              <Route path="wallet/payment" element={<Navigate to="/taxi/admin/dashboard" replace />} />
               <Route path="users" element={<AdminUserList />} />
-              <Route path="users/create" element={<AdminUserCreate />} />
+              <Route path="users/create" element={<Navigate to="/taxi/admin/users" replace />} />
               <Route path="users/subscriptions" element={<AdminUserSubscriptions />} />
               <Route path="users/subscriptions/create" element={<AdminUserSubscriptionCreate />} />
               <Route path="users/:id" element={<AdminUserDetails />} />
@@ -1131,17 +1119,10 @@ function TaxiApp() {
                 path="users/delete-requests"
                 element={<AdminDeleteRequestUsers />}
               />
-              <Route
-                path="users/bulk-upload"
-                element={<AdminUserBulkUpload />}
-              />
-              <Route
-                path="user-import/create"
-                element={<AdminUserImportCreate />}
-              />
+              <Route path="users/bulk-upload" element={<Navigate to="/taxi/admin/users" replace />} />
 
               <Route path="drivers" element={<AdminDriverList />} />
-              <Route path="drivers/active" element={<AdminDriverList mode="active" />} />
+              <Route path="drivers/active" element={<Navigate to="/taxi/admin/drivers" replace />} />
               <Route path="drivers/create" element={<AdminDriverCreate />} />
               <Route path="drivers/edit/:id" element={<AdminDriverEdit />} />
               <Route path="drivers/:id" element={<AdminDriverDetails />} />
@@ -1195,14 +1176,7 @@ function TaxiApp() {
                 path="drivers/documents/edit/:id"
                 element={<AdminDriverDocumentForm />}
               />
-              <Route
-                path="drivers/bulk-upload"
-                element={<AdminDriverBulkUpload />}
-              />
-              <Route
-                path="driver-import/create"
-                element={<AdminDriverImportCreate />}
-              />
+              <Route path="drivers/bulk-upload" element={<Navigate to="/taxi/admin/drivers" replace />} />
               <Route
                 path="drivers/payment-methods"
                 element={<AdminPaymentMethods />}

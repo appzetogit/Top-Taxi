@@ -50,8 +50,8 @@ export const adminService = {
 
   bulkImportUsers: (payload) => api.post('/admin/users/bulk-import', payload),
 
-  createUser: (userData) => api.post('/admin/users', userData),
 
+  getUser: (id) => api.get(`/admin/users/${id}`),
   updateUser: (id, userData) => api.patch(`/admin/users/${id}`, userData),
 
   deleteUser: (id) => api.delete(`/admin/users/${id}`),

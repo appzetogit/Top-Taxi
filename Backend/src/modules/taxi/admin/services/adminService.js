@@ -2603,9 +2603,6 @@ const resolveVehicleForImport = async (vehicleLabel, transportType) => {
   }).lean();
 };
 
-const normalizeImportTransportType = (value = '') =>
-  String(value || '').trim().toLowerCase() === 'delivery' ? 'delivery' : 'taxi';
-
 const normalizeImportVehicleType = (value = '', vehicleRecord = null) => {
   const vehicleText = String(
     vehicleRecord?.icon_types || vehicleRecord?.name || value || '',
@@ -3379,236 +3376,6 @@ export const listUsers = async ({ page = 1, limit = 50, search = '' }) => {
   };
 };
 
-export const bulkImportUsers = async (payload = {}) => {
-  const incomingUsers = Array.isArray(payload.users) ? payload.users : [];
-
-  if (!incomingUsers.length) {
-    throw new ApiError(400, 'users array is required');
-  }
-
-  if (incomingUsers.length > 2000) {
-    throw new ApiError(400, 'Too many users in one import (max 2000)');
-  }
-
-  const errors = [];
-  const created = [];
-  const skipped = [];
-
-  for (let index = 0; index < incomingUsers.length; index += 1) {
-    const raw = incomingUsers[index] || {};
-    const name = String(raw.name || '').trim();
-    const phone = String(raw.phone || raw.mobile || '').replace(/\D/g, '');
-    const email = String(raw.email || '').trim().toLowerCase();
-    const gender = String(raw.gender || '').trim().toLowerCase();
-    const countryCode = String(raw.countryCode || raw.country_code || raw.country || '').trim();
-
-    if (!name) {
-      errors.push({ index, field: 'name', message: 'Name is required' });
-      continue;
-    }
-
-    if (!/^\d{10}$/.test(phone)) {
-      errors.push({ index, field: 'phone', message: 'A valid 10-digit phone number is required' });
-      continue;
-    }
-
-    if (email && !EMAIL_REGEX.test(email)) {
-      errors.push({ index, field: 'email', message: 'A valid email address is required' });
-      continue;
-    }
-
-    const normalizedGender = VALID_USER_GENDERS.has(gender) ? gender : '';
-    const normalizedCountryCode = countryCode && countryCode.startsWith('+') ? countryCode : '+91';
-
-    const existingUser = await User.findOne({ phone }).lean();
-    if (existingUser) {
-      skipped.push({ index, phone, id: String(existingUser._id) });
-      continue;
-    }
-
-    try {
-      const user = await User.create({
-        name,
-        phone,
-        email,
-        gender: normalizedGender,
-        countryCode: normalizedCountryCode,
-        isVerified: true,
-        active: raw.active ?? true,
-      });
-      created.push(serializeUser(user.toObject()));
-    } catch (error) {
-      const message = error?.message || 'Failed to create user';
-      errors.push({ index, message });
-    }
-  }
-
-  return {
-    created_count: created.length,
-    skipped_count: skipped.length,
-    error_count: errors.length,
-    created,
-    skipped: skipped.slice(0, 200),
-    errors: errors.slice(0, 200),
-  };
-};
-
-export const bulkImportDrivers = async (payload = {}) => {
-  const incomingDrivers = Array.isArray(payload.drivers) ? payload.drivers : [];
-
-  if (!incomingDrivers.length) {
-    throw new ApiError(400, 'drivers array is required');
-  }
-
-  if (incomingDrivers.length > 2000) {
-    throw new ApiError(400, 'Too many drivers in one import (max 2000)');
-  }
-
-  const errors = [];
-  const created = [];
-  const skipped = [];
-
-  for (let index = 0; index < incomingDrivers.length; index += 1) {
-    const raw = incomingDrivers[index] || {};
-    const name = String(raw.name || '').trim();
-    const phone = String(raw.phone || raw.mobile || '').replace(/\D/g, '');
-    const email = String(raw.email || '').trim().toLowerCase();
-    const gender = String(raw.gender || '').trim().toLowerCase();
-    const serviceLocationInput = String(
-      raw.service_location || raw.serviceLocation || '',
-    ).trim();
-    const transportType = normalizeImportTransportType(
-      raw.transport_type || raw.transportType,
-    );
-    const vehicleInput = String(raw.vehicle_type || raw.vehicleType || '').trim();
-
-    if (!name) {
-      errors.push({ index, field: 'name', message: 'Name is required' });
-      continue;
-    }
-
-    if (!/^\d{10}$/.test(phone)) {
-      errors.push({
-        index,
-        field: 'phone',
-        message: 'A valid 10-digit phone number is required',
-      });
-      continue;
-    }
-
-    if (email && !EMAIL_REGEX.test(email)) {
-      errors.push({ index, field: 'email', message: 'A valid email address is required' });
-      continue;
-    }
-
-    if (!serviceLocationInput) {
-      errors.push({
-        index,
-        field: 'service_location',
-        message: 'Service location is required',
-      });
-      continue;
-    }
-
-    const existingDriver = await Driver.findOne({ phone }).lean();
-    if (existingDriver) {
-      skipped.push({ index, phone, id: String(existingDriver._id) });
-      continue;
-    }
-
-    const serviceLocation = await resolveServiceLocationForImport(serviceLocationInput);
-    const normalizedVehicleInput = vehicleInput || transportType || 'car';
-    const vehicleRecord = await resolveVehicleForImport(
-      normalizedVehicleInput,
-      transportType,
-    );
-    const vehicleType = normalizeImportVehicleType(
-      normalizedVehicleInput,
-      vehicleRecord,
-    );
-
-    try {
-      const driver = await Driver.create({
-        name,
-        phone,
-        email,
-        gender,
-        password: await hashPassword(phone),
-        vehicleType,
-        vehicleTypeId: vehicleRecord?._id || null,
-        vehicleMake: String(raw.vehicle_make || raw.vehicleMake || '').trim(),
-        vehicleModel: String(raw.vehicle_model || raw.vehicleModel || '').trim(),
-        vehicleColor: String(raw.vehicle_color || raw.vehicleColor || '').trim(),
-        vehicleNumber: String(raw.vehicle_number || raw.vehicleNumber || '').trim(),
-        registerFor: transportType,
-        city:
-          serviceLocation?.service_location_name ||
-          serviceLocation?.name ||
-          serviceLocationInput ||
-          String(raw.country || '').trim(),
-        approve: raw.approve !== undefined ? Boolean(raw.approve) : true,
-        status: raw.status || (raw.approve === false ? 'pending' : 'approved'),
-        onboarding: {
-          importCountry: String(raw.country || '').trim(),
-          importServiceLocation: serviceLocationInput,
-          importedByAdmin: true,
-        },
-      });
-
-      created.push(serializeDriver(driver.toObject()));
-    } catch (error) {
-      errors.push({ index, message: error?.message || 'Failed to create driver' });
-    }
-  }
-
-  return {
-    created_count: created.length,
-    skipped_count: skipped.length,
-    error_count: errors.length,
-    created,
-    skipped: skipped.slice(0, 200),
-    errors: errors.slice(0, 200),
-  };
-};
-
-export const createUser = async (payload) => {
-  const name = String(payload.name || '').trim();
-  const phone = String(payload.phone || payload.mobile || '').replace(/\D/g, '');
-  const email = String(payload.email || '').trim().toLowerCase();
-  const password = String(payload.password || '');
-  const passwordConfirmation = String(payload.password_confirmation ?? payload.confirmPassword ?? '');
-  const gender = String(payload.gender || '').trim().toLowerCase();
-  const profileImage = String(payload.profileImage || '').trim();
-
-  if (!name) throw new ApiError(400, 'User name is required');
-  if (!/^\d{10}$/.test(phone)) throw new ApiError(400, 'A valid 10-digit phone number is required');
-  if (!email) throw new ApiError(400, 'Email is required');
-  if (!EMAIL_REGEX.test(email)) throw new ApiError(400, 'A valid email address is required');
-  if (!gender || !VALID_USER_GENDERS.has(gender)) throw new ApiError(400, 'A valid gender is required');
-  if (!password.trim()) throw new ApiError(400, 'Password is required');
-  if (password.length < 5) throw new ApiError(400, 'Password must be at least 5 characters');
-  if (!passwordConfirmation) throw new ApiError(400, 'Confirm password is required');
-  if (password !== passwordConfirmation) throw new ApiError(400, 'Passwords do not match');
-
-  const existingUser = await User.findOne({ phone });
-  if (existingUser) {
-    throw new ApiError(409, 'Phone number already exists');
-  }
-
-  const user = await User.create({
-    name,
-    phone,
-    email,
-    gender,
-    profileImage,
-    password: await hashPassword(password),
-    wallet_balance: Number(payload.wallet_balance || 0),
-    active: payload.active ?? true,
-  });
-
-  return serializeUser(user.toObject());
-};
-
 export const getOwnerDashboardData = async () => {
   await ensureFleetOwnersSeeded();
 
@@ -4025,8 +3792,8 @@ export const listUserWalletHistory = async (id) => {
     results: (wallet?.transactions || []).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(t => ({
       _id: String(t._id),
       amount: t.amount,
-      type: t.kind,
-      description: t.title,
+      type: t.kind || (t.type === 'deduction' ? 'debit' : 'credit'),
+      description: t.title || t.description,
       createdAt: t.createdAt,
     })),
   };
@@ -4055,6 +3822,7 @@ export const adjustUserWallet = async (id, payload = {}) => {
 
   const currentBalance = wallet.balance || 0;
   const nextBalance = operation === 'credit' ? currentBalance + amount : currentBalance - amount;
+  if (nextBalance < 0) throw new ApiError(400, `Wallet has only ₹${currentBalance}; cannot debit more than that`);
 
   wallet.balance = nextBalance;
   wallet.transactions.push({

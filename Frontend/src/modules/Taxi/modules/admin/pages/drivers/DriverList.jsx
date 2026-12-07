@@ -26,7 +26,7 @@ const ACTION_MENU_WIDTH = 176;
 const ACTION_MENU_GAP = 8;
 const ACTION_MENU_MAX_HEIGHT = 260;
 
-const DriverList = ({ mode = 'approved' }) => {
+const DriverList = () => {
   const navigate = useNavigate();
   const driverPaths = useDriverPaths();
   const [searchTerm, setSearchTerm] = useState('');
@@ -45,7 +45,7 @@ const DriverList = ({ mode = 'approved' }) => {
     setError('');
     try {
       const responseData = await adminService.getDrivers(nextPage, nextLimit, {
-        ...(mode === 'active' ? { isOnline: true } : { approve: true }),
+        approve: true,
         search: String(nextSearch || '').trim(),
       });
       const driversList = responseData.data?.results || [];
@@ -61,7 +61,7 @@ const DriverList = ({ mode = 'approved' }) => {
             : 0,
           isOnline: Boolean(d.isOnline),
           registeredAt: d.createdAt || null,
-          status: mode === 'active' ? 'Online' : (d.approve ? 'Approved' : (d.status || 'Approved')),
+          status: d.approve ? 'Approved' : (d.status || 'Approved'),
         }));
         setDrivers(approved);
         setPaginator(responseData.data?.paginator || null);
@@ -216,10 +216,10 @@ const DriverList = ({ mode = 'approved' }) => {
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Drivers</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700">{mode === 'active' ? 'Active Drivers' : 'Approved Drivers'}</span>
+          <span className="text-gray-700">Drivers</span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-xl font-semibold text-gray-900">{mode === 'active' ? 'Active Drivers' : 'Approved Drivers'}</h1>
+          <h1 className="text-xl font-semibold text-gray-900">Drivers</h1>
           {mode !== 'active' ? (
             <button
               onClick={() => navigate(`${driverPaths.drivers}/create`)}

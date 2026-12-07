@@ -2,6 +2,7 @@
  * Every booking of every kind in one list, for the admin's "All Bookings" page.
  * Read only: each kind is still managed on its own page.
  */
+import mongoose from 'mongoose';
 import { Ride } from '../../user/models/Ride.js';
 import { TourBooking } from '../../user/models/TourBooking.js';
 import { RentalBookingRequest } from '../models/RentalBookingRequest.js';
@@ -195,6 +196,7 @@ export const filterBookings = (rows, { type, status, search, from, to, page = 1,
 
   return {
     results: matched.slice((current - 1) * perPage, current * perPage),
+    completedAmount: base.filter((row) => row.status === 'completed').reduce((sum, row) => sum + Number(row.amount || 0), 0),
     typeCounts: countBy(base.filter(ofStatus), 'type', TYPES),
     statusCounts: countBy(base.filter(ofType), 'status', STATUSES),
     paginator: { current_page: current, per_page: perPage, total: matched.length, last_page: lastPage },
@@ -202,19 +204,22 @@ export const filterBookings = (rows, { type, status, search, from, to, page = 1,
 };
 
 export const listAllBookings = async (query = {}) => {
+  // One customer's bookings, for their profile page.
+  const userId = mongoose.isValidObjectId(query.userId) ? query.userId : null;
+  const of = (field) => (userId ? { [field]: userId } : {});
   const newest = (find) => find.sort({ createdAt: -1 }).limit(PER_KIND).lean();
   const [airports, rides, rentals, pooling, tours] = await Promise.all([
     activeAirports(),
-    newest(Ride.find({ adminHiddenAt: null })
+    newest(Ride.find({ adminHiddenAt: null, ...of('userId') })
       .populate('deliveryId', 'parcel')
       .populate('userId', 'name phone email profileImage')
       .populate('driverId', 'name phone vehicleNumber vehicleType')),
-    newest(RentalBookingRequest.find().populate('userId', 'name phone email')),
-    newest(PoolingBooking.find()
+    newest(RentalBookingRequest.find(of('userId')).populate('userId', 'name phone email')),
+    newest(PoolingBooking.find(of('user'))
       .populate('user', 'name phone email')
       .populate('route', 'routeName originLabel destinationLabel')
       .populate('vehicle', 'name vehicleNumber')),
-    newest(TourBooking.find()),
+    newest(TourBooking.find(of('userId'))),
   ]);
 
   const rows = [

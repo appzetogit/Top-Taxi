@@ -14,7 +14,6 @@ import {
   createGoodsType,
   createDriver,
   createDriverNeededDocument,
-  bulkImportDrivers,
   createRentalPackageType,
   createOwner,
   createOwnerBooking,
@@ -31,9 +30,7 @@ import {
   createSubscriptionPlan,
   createCustomerSubscriptionPlan,
   createTourPackage,
-  createUser,
   createZone,
-  bulkImportUsers,
   approveUserDeletionRequest,
   approveDriverDeletionRequest,
   deleteAppModule,
@@ -282,8 +279,6 @@ adminRouter.patch('/admin/admin-management/admins/:id', updateAdminAccount);
 adminRouter.delete('/admin/admin-management/admins/:id', deleteAdminAccount);
 
 adminRouter.get('/admin/users', getUsers);
-adminRouter.post('/admin/users/bulk-import', bulkImportUsers);
-adminRouter.post('/admin/users', createUser);
 adminRouter.get('/admin/users/deleted', getDeletedUsers);
 adminRouter.patch('/admin/users/deleted/:id/restore', restoreDeletedUser);
 adminRouter.delete('/admin/users/deleted/:id', permanentlyDeleteDeletedUser);
@@ -300,7 +295,6 @@ adminRouter.get('/admin/users/:id/wallet-history', getUserWalletHistory);
 adminRouter.get('/admin/drivers', getDrivers);
 // Before any /admin/drivers/:id route, which would read "tracking" as an id.
 adminRouter.get('/admin/drivers/tracking', getDriverTracking);
-adminRouter.post('/admin/drivers/bulk-import', bulkImportDrivers);
 adminRouter.get('/admin/drivers/deleted', authenticate(['admin']), getDeletedDrivers);
 adminRouter.get('/admin/drivers/delete-requests', authenticate(['admin']), getDriverDeletionRequests);
 adminRouter.patch('/admin/drivers/delete-requests/:id/approve', authenticate(['admin']), approveDriverDeletionRequest);
