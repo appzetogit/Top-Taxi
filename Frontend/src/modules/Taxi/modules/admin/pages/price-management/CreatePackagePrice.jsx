@@ -248,9 +248,6 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
               <ArrowLeft size={16} />
               Back to Package Pricing
             </button>
-            <button type="button" className="text-sm font-semibold text-teal-600 underline underline-offset-4">
-              How It Works
-            </button>
           </div>
 
           <div className="grid grid-cols-1 gap-6 border-b border-dashed border-gray-200 pb-8 md:grid-cols-2">

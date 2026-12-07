@@ -339,13 +339,6 @@ const BannerImage = () => {
                   Showing {rows.length > 0 ? 1 : 0} to {rows.length} of {rows.length} entries
                 </span>
                 <div className="flex items-center gap-2">
-                  <button className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-400" disabled>
-                    Prev
-                  </button>
-                  <button className="px-4 py-2 rounded-lg bg-[#2D3A6E] text-white">1</button>
-                  <button className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-400" disabled>
-                    Next
-                  </button>
                 </div>
               </div>
             </div>

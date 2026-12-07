@@ -102,12 +102,6 @@ const FleetDrivers = () => {
         <div className="relative rounded border border-gray-200 bg-white shadow-sm">
           <div className="flex flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
-              <button className="flex h-11 w-14 items-center justify-center rounded bg-teal-500 text-white transition-colors hover:bg-teal-600">
-                <List size={17} />
-              </button>
-              <button className="flex h-11 w-14 items-center justify-center rounded bg-gray-200 text-indigo-950 transition-colors hover:bg-gray-300">
-                <LayoutGrid size={16} />
-              </button>
 
               <div className="ml-5 flex items-center gap-3 text-sm font-semibold text-slate-400">
                 <span>show</span>
@@ -133,15 +127,6 @@ const FleetDrivers = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 bg-white text-slate-500 transition-colors hover:border-indigo-500 hover:text-indigo-600"
-              >
-                <Search size={17} />
-              </button>
-              <button className="flex h-12 items-center gap-2 rounded bg-blue-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
-                <Filter size={15} /> Filters
-              </button>
               <button
                 type="button"
                 onClick={() => navigate('/taxi/admin/fleet/drivers/create')}
@@ -229,12 +214,6 @@ const FleetDrivers = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="absolute -right-1 top-[66%] flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
-          >
-            <Menu size={24} />
-          </button>
         </div>
 
         <div className="mt-8 flex items-center justify-between">

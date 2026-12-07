@@ -185,9 +185,6 @@ const RentalPackageTypes = ({ mode: propMode }) => {
                       className="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 outline-none transition-all w-64"
                     />
                   </div>
-                  <button className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#D95B3D] transition-colors">
-                    <Filter size={16} /> Filters
-                  </button>
                   <button 
                     onClick={() => navigate("create")}
                     className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#2D3870] transition-colors"

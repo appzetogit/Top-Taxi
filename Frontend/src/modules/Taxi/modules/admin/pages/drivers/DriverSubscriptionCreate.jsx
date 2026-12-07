@@ -244,9 +244,6 @@ const DriverSubscriptionCreate = () => {
               Cancel
             </button>
             <div className="pt-4 border-t border-slate-200">
-              <button className="flex items-center gap-2 text-xs font-medium text-emerald-600 hover:text-emerald-700 transition-colors">
-                <Info size={14} /> How It Works
-              </button>
             </div>
           </div>
         </div>

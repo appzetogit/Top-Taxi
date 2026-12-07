@@ -9,7 +9,8 @@ import {
   Car,
   MoreVertical,
   List,
-  LayoutGrid
+  LayoutGrid,
+  Loader2
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
@@ -93,9 +94,6 @@ const DriverSubscriptions = () => {
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-xl font-semibold text-gray-900">Subscription</h1>
           <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors">
-              <Download size={15} /> Export List
-            </button>
           </div>
         </div>
       </div>
@@ -125,12 +123,6 @@ const DriverSubscriptions = () => {
         {/* TOOLBAR */}
         <div className="p-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <button className="w-10 h-10 bg-teal-500 text-white rounded-lg flex items-center justify-center shadow-sm">
-              <List size={18} />
-            </button>
-            <button className="w-10 h-10 bg-gray-100 text-gray-400 rounded-lg flex items-center justify-center hover:bg-indigo-50 transition-all">
-              <LayoutGrid size={18} />
-            </button>
             <div className="flex items-center gap-2 text-xs text-gray-500 ml-4 font-medium">
               <span>Show</span>
               <select
@@ -147,9 +139,6 @@ const DriverSubscriptions = () => {
           </div>
           
           <div className="flex items-center gap-3">
-            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm tracking-wide">
-              <Filter size={14} /> Filters
-            </button>
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input 
@@ -211,9 +200,6 @@ const DriverSubscriptions = () => {
                        </span>
                     </td>
                     <td className="px-4 py-4 text-center">
-                       <button className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
-                          <MoreVertical size={16} />
-                       </button>
                     </td>
                   </tr>
                 ))
@@ -227,9 +213,6 @@ const DriverSubscriptions = () => {
           <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-gray-400">
              <span>Showing 1 to {filteredPlans.length} of {filteredPlans.length} entries</span>
              <div className="flex items-center gap-1">
-                <button className="px-3 py-1.5 border border-gray-200 rounded text-xs text-gray-400" disabled>Prev</button>
-                <button className="w-7 h-7 rounded bg-indigo-600 text-white text-xs font-medium flex items-center justify-center">1</button>
-                <button className="px-3 py-1.5 border border-gray-200 rounded text-xs text-gray-400" disabled>Next</button>
              </div>
           </div>
         )}

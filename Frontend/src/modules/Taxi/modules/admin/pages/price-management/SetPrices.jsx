@@ -399,9 +399,6 @@ const SetPrices = ({ mode }) => {
                            <button onClick={() => fetchInitialData()} className={`w-10 h-10 flex items-center justify-center bg-white border border-gray-200 rounded-full text-slate-400 hover:text-indigo-600 transition-all shadow-sm ${loading ? 'animate-spin' : ''}`}>
                               {loading ? <Loader2 size={18} /> : <Search size={18} />}
                            </button>
-                           <button className="flex items-center gap-2 px-6 py-2 bg-[#F37048] text-white rounded text-sm font-bold shadow-sm">
-                              <Filter size={16} /> Filters
-                           </button>
                            <button onClick={() => navigate('/taxi/admin/pricing/set-price/create')} className="flex items-center gap-2 px-6 py-2 bg-[#44516F] text-white rounded text-sm font-bold shadow-sm">
                               <Plus size={18} /> Add Set Price
                            </button>
@@ -502,7 +499,6 @@ const SetPrices = ({ mode }) => {
                      )}
 
                      <div className="flex justify-end mb-4">
-                        <button className="text-xs font-bold text-[#00BFA5] underline decoration-dotted underline-offset-4">How It Works</button>
                      </div>
 
                      <form onSubmit={handleSave} className="space-y-6">

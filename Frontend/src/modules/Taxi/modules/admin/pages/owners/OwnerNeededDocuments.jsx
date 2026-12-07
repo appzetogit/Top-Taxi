@@ -61,7 +61,7 @@ const OwnerNeededDocuments = () => {
       else alert(json?.message || 'Delete failed');
     } catch (e) {
       console.error('Failed to delete owner needed document:', e);
-      alert(describeApiError(err, 'Delete failed'));
+      alert(describeApiError(e, 'Delete failed'));
     }
   };
 

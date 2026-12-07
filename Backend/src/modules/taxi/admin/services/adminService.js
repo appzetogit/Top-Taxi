@@ -20,6 +20,7 @@ import { GoodsType } from '../models/GoodsType.js';
 import { OwnerNeededDocument } from '../models/OwnerNeededDocument.js';
 import { OwnerBooking } from '../models/OwnerBooking.js';
 import { Owner } from '../models/Owner.js';
+import { OwnerWalletTransaction } from '../models/OwnerWalletTransaction.js';
 import { FleetVehicle } from '../models/FleetVehicle.js';
 import { ReferralTranslation } from '../models/ReferralTranslation.js';
 import { AdminThirdPartySetting } from '../models/AdminThirdPartySetting.js';
@@ -9931,6 +9932,12 @@ export const listOwnerDocumentUploadFields = async ({ activeOnly = true } = {}) 
     });
 
     return serializeOwnerNeededDocument(item.toObject());
+  };
+
+  export const getOwnerNeededDocumentById = async (id) => {
+    const item = await OwnerNeededDocument.findById(id).lean();
+    if (!item) throw new ApiError(404, 'Owner needed document not found');
+    return serializeOwnerNeededDocument(item);
   };
 
   export const updateOwnerNeededDocument = async (id, payload) => {

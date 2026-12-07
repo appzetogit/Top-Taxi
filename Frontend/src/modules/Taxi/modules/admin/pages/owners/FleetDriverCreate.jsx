@@ -339,12 +339,6 @@ const FleetDriverCreate = () => {
 
         </form>
 
-        <button
-          type="button"
-          className="absolute right-2 top-48 flex h-14 w-14 items-center justify-center rounded-full bg-teal-500 text-white shadow-xl transition-colors hover:bg-teal-600"
-        >
-          <Menu size={24} />
-        </button>
       </div>
     </div>
   );

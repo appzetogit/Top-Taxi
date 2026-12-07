@@ -264,15 +264,6 @@ const DeleteRequestUsers = () => {
                 Showing {filteredUsers.length ? 1 : 0} to {filteredUsers.length} of {filteredUsers.length} entries
               </span>
               <div className="flex items-center gap-2">
-                <button className="px-4 py-2 text-sm text-gray-500 bg-white border border-gray-200 rounded-lg disabled:opacity-50" disabled>
-                  Prev
-                </button>
-                <button className="px-4 py-2 text-sm text-white bg-indigo-600 border border-indigo-600 rounded-lg">
-                  1
-                </button>
-                <button className="px-4 py-2 text-sm text-gray-500 bg-white border border-gray-200 rounded-lg disabled:opacity-50" disabled>
-                  Next
-                </button>
               </div>
             </div>
           </div>

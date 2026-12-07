@@ -114,8 +114,8 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
         adminService.getDrivers(1, 200),
       ]);
 
+      const zoneData = zoneRes?.success ? (zoneRes.data?.results || zoneRes.data) : zoneRes;
       if (zoneRes) {
-        const zoneData = zoneRes.success ? (zoneRes.data?.results || zoneRes.data) : zoneRes;
         setZones(Array.isArray(zoneData) ? zoneData : []);
       }
 

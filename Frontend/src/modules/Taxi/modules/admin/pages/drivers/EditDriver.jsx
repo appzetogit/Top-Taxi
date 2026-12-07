@@ -813,13 +813,6 @@ const EditDriver = () => {
             </button>
 
             <div className="pt-3 border-t border-slate-200">
-              <button 
-                type="button"
-                className="w-full py-2.5 text-red-500 bg-red-50 border border-red-100 rounded-lg text-xs font-medium hover:bg-red-100 transition-colors flex items-center justify-center gap-1.5"
-              >
-                <AlertCircle size={13} />
-                Disable Account
-              </button>
             </div>
           </div>
 

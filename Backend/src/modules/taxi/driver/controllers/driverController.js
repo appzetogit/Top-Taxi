@@ -6056,6 +6056,13 @@ export const createOwnerFleetDriver = async (req, res) => {
     throw new ApiError(400, "A valid 10-digit mobile number is required");
   }
 
+  const salaryValue = Number(
+    req.body?.salary ?? req.body?.monthly_salary ?? req.body?.monthlySalary ?? 0,
+  );
+  if (!Number.isFinite(salaryValue) || salaryValue < 0) {
+    throw new ApiError(400, "A valid non-negative salary is required");
+  }
+
   const existing = await Driver.findOne({ phone }).lean();
   if (existing) {
     throw new ApiError(409, "Phone number is already registered");

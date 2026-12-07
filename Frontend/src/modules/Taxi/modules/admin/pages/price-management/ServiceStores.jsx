@@ -935,6 +935,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                     <div className="w-full md:max-w-md">
                       <div className="flex h-12 items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 shadow-sm">
                         <Search size={18} className="text-gray-400" />
+                        {isLoaded ? (
                         <Autocomplete onLoad={setAutocomplete} onPlaceChanged={handlePlaceChanged}>
                           <input
                             type="text"
@@ -942,6 +943,9 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                             className="w-full bg-transparent text-sm font-semibold text-gray-800 outline-none placeholder:text-gray-400"
                           />
                         </Autocomplete>
+                        ) : (
+                          <p className="text-sm text-slate-400">Loading map search…</p>
+                        )}
                       </div>
                     </div>
 

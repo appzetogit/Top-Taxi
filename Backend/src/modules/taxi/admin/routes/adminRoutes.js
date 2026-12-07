@@ -87,6 +87,7 @@ import {
   getRideRequestDetails,
   getDriver,
   getDriverNeededDocument,
+  getOwnerNeededDocument,
   getDriverNeededDocuments,
   getDriverProfile,
   getDriverOnboarding,
@@ -469,6 +470,7 @@ adminRouter.patch('/admin/owner-management/bookings/:id', updateOwnerBooking);
 adminRouter.delete('/admin/owner-management/bookings/:id', deleteOwnerBooking);
 adminRouter.get('/admin/owner-management/owner-needed-document', getOwnerNeededDocuments);
 adminRouter.post('/admin/owner-management/owner-needed-document', createOwnerNeededDocument);
+adminRouter.get('/admin/owner-management/owner-needed-document/:id', getOwnerNeededDocument);
 adminRouter.patch('/admin/owner-management/owner-needed-document/:id', updateOwnerNeededDocument);
 adminRouter.delete('/admin/owner-management/owner-needed-document/:id', deleteOwnerNeededDocument);
 adminRouter.get('/admin/owner-management/driver-needed-document', getDriverNeededDocuments);
