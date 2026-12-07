@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
 import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
+import AdminPageHeader from '../../components/ui/AdminPageHeader.jsx';
 
 /*
  * One list page for Trips, Deliveries and Ongoing: tabs with counts, working
@@ -502,7 +503,6 @@ const REFRESH_MS = 15000;
 
 const RideOperationsPage = ({
   title,
-  breadcrumb,
   tabs,
   loadRows,
   searchPlaceholder = 'Search id, rider, driver, address',
@@ -596,14 +596,7 @@ const RideOperationsPage = ({
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 font-sans">
       <div className="space-y-4 p-4">
-        <div className="flex items-center justify-between rounded-t-xl bg-white px-4 py-2">
-          <h1 className="text-[20px] font-bold tracking-tight text-slate-800">{title}</h1>
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
-            <span>{breadcrumb[0]}</span>
-            <ChevronRight size={14} className="text-slate-300" />
-            <span className="text-slate-500">{breadcrumb[1]}</span>
-          </div>
-        </div>
+        <AdminPageHeader title={title} />
 
         {summary === 'revenue' ? (
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">

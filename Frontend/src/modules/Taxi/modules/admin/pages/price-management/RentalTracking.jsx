@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import AdminPageHeader from '../../components/ui/AdminPageHeader';
 import { socketService } from '../../../../shared/api/socket';
 import { adminService } from '../../services/adminService';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 const statusTone = {
   active: 'bg-emerald-50 text-emerald-700 border-emerald-100',
@@ -295,7 +296,8 @@ const RentalTracking = () => {
                     return (
                       <tr key={item.id} className="border-b border-slate-200 last:border-0">
                         <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-900">{item.bookingReference || 'Rental booking'}</p>
+                          <BookingTypeBadge type="rental" />
+                          <p className="mt-1.5 text-sm font-bold text-slate-900">{item.bookingReference || 'Rental booking'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{item.serviceLocation?.name || 'Rental hub'}</p>
                         </td>
                         <td className="px-4 py-4">

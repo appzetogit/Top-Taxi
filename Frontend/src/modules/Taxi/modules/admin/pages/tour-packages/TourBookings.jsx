@@ -4,6 +4,7 @@ import { adminService } from '../../services/adminService';
 import AdminPageHeader from '../../components/ui/AdminPageHeader.jsx';
 import { adminCardClass, adminInputClass, adminLabelClass, adminPageContainerClass } from '../../components/ui/adminUi.js';
 import { describeApiError } from '../../../../shared/utils/apiError';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 const STATUS_OPTIONS = ['', 'pending', 'partial', 'paid', 'failed', 'expired'];
 const BOOKING_STATUS_OPTIONS = [
@@ -609,7 +610,8 @@ const TourBookings = () => {
                   <Fragment key={booking.id}>
                     <tr className="border-b border-slate-200 align-top last:border-b-0">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-gray-900">{booking.customerName}</p>
+                        <BookingTypeBadge type="tour" />
+                        <p className="mt-1.5 font-semibold text-gray-900">{booking.customerName}</p>
                         <p className="text-xs text-gray-500">{booking.customerPhone}</p>
                         <p className="mt-0.5 text-xs font-semibold tracking-wide text-gray-400">
                           {booking.bookingCode} · {booking.bookingSource === 'admin' ? 'Admin booking' : 'App booking'}

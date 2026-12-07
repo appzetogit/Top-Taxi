@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
 import { BACKEND_LABEL } from '../../../../shared/api/runtimeConfig';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 const REFRESH_MS = 20000;
 const money = (value) => `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 0 })}`;
@@ -390,9 +391,10 @@ const MainDashboard = () => {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Panel className="xl:col-span-2" title="Recent trips" subtitle="Latest requests across all services" right={<button type="button" onClick={go('/taxi/admin/trips')} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50">View all</button>}>
           {(d.recentRides || []).length ? (
-            <Table head={['Customer', 'Route', 'Driver', 'Fare', 'Status', 'Time']}>
+            <Table head={['Type', 'Customer', 'Route', 'Driver', 'Fare', 'Status', 'Time']}>
               {d.recentRides.map((ride) => (
                 <tr key={ride.id}>
+                  <td className="px-3 py-3"><BookingTypeBadge type={{ parcel: 'parcel', intercity: 'outstation' }[ride.serviceType]} label={{ parcel: 'Parcel', intercity: 'Outstation' }[ride.serviceType] || 'Ride'} /></td>
                   <td className="whitespace-nowrap px-3 py-3 font-medium text-neutral-900">{ride.user}</td>
                   <td className="max-w-[260px] truncate px-3 py-3 text-neutral-600" title={`${ride.pickup} → ${ride.drop}`}>{ride.pickup || '-'}{ride.drop ? ` → ${ride.drop}` : ''}</td>
                   <td className="whitespace-nowrap px-3 py-3 text-neutral-600">{ride.driver || '-'}</td>

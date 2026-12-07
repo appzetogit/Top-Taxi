@@ -22,6 +22,7 @@ import {
   History as HistoryIcon
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
+import RideHistoryTable from '../../components/ui/RideHistoryTable.jsx';
 
 const UserDetails = () => {
   const { id } = useParams();
@@ -33,6 +34,7 @@ const UserDetails = () => {
   
   const [user, setUser] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [bookings, setBookings] = useState([]);
   const [walletHistory, setWalletHistory] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
@@ -119,6 +121,7 @@ const UserDetails = () => {
           payment: r.payment_type || 'CASH'
         }));
         setRequests(mappedRequests);
+        setBookings(reqData.data?.bookings || []);
         
         // Update stats
         if (userData.success) {
@@ -338,48 +341,7 @@ const UserDetails = () => {
               </button>
             </div>
 
-            {/* TABLE */}
-            <div className="overflow-x-auto no-scrollbar">
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="bg-gray-50/50 text-xs font-bold text-gray-400 tracking-wide">
-                    <th className="px-5 py-4 first:rounded-l-xl">Request Id</th>
-                    <th className="px-5 py-4">Date</th>
-                    <th className="px-5 py-4">User Name</th>
-                    <th className="px-5 py-4">Driver Name</th>
-                    <th className="px-5 py-4">Trip Status</th>
-                    <th className="px-5 py-4">Paid</th>
-                    <th className="px-5 py-4 last:rounded-r-xl">Payment Option</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {requests.length > 0 ? requests.map((r, i) => (
-                    <tr key={i} className="group hover:bg-gray-50/30 transition-all">
-                      <td className="px-5 py-4 text-xs font-bold text-gray-500">#{r.id.slice(-8).toUpperCase()}</td>
-                      <td className="px-5 py-4 text-xs font-bold text-gray-500">{r.date}</td>
-                      <td className="px-5 py-4 text-sm font-bold text-gray-900">{r.user}</td>
-                      <td className="px-5 py-4 text-sm font-bold text-gray-900">{r.driver}</td>
-                      <td className="px-5 py-4">
-                        <span className={`text-xs font-bold ${
-                          r.status === 'Completed' ? 'text-emerald-500' : 
-                          r.status === 'Cancelled' ? 'text-rose-500' : 'text-amber-500'
-                        }`}>{r.status}</span>
-                      </td>
-                      <td className="px-5 py-4 text-xs font-bold text-gray-500">{r.paid}</td>
-                      <td className="px-5 py-4">
-                        <span className={`px-2 py-1 rounded text-xs font-bold tracking-wide ${r.payment === 'CASH' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}`}>
-                          {r.payment}
-                        </span>
-                      </td>
-                    </tr>
-                  )) : (
-                    <tr>
-                      <td colSpan="7" className="px-5 py-12 text-center text-gray-400 font-bold tracking-wide text-xs">No requests found for this user</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+            <RideHistoryTable rows={bookings} emptyText="No bookings found for this user." />
 
             {/* PAGINATION */}
             <div className="flex items-center justify-between pt-4 border-t border-slate-200">

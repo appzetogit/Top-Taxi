@@ -3,6 +3,7 @@ import { ArrowLeft, Edit2, Loader2, Plus, Save, Search, Trash2, ChevronDown, Che
 import { AnimatePresence, motion } from 'framer-motion';
 import { adminService } from '../../services/adminService';
 import AdminPageHeader from '../../components/ui/AdminPageHeader';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 const MotionDiv = motion.div;
 
@@ -254,7 +255,7 @@ const OwnerBookings = () => {
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.owner_id?.name || '-'}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.driver_id?.name ? `${booking.driver_id.name} (${booking.driver_id.phone})` : '-'}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.customer_name}</td>
-                                  <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.trip_type}</td>
+                                  <td className="px-4 py-4"><BookingTypeBadge type={String(booking.trip_type || '').toLowerCase()} label={String(booking.trip_type || 'city').replace(/^./, (c) => c.toUpperCase())} /></td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.fare_amount}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.payment_status}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.booking_status}</td>

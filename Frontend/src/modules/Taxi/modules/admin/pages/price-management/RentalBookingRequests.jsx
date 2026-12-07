@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { adminService } from '../../services/adminService';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 const inputClass =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100/60';
@@ -48,7 +49,7 @@ const paymentStatusClasses = {
 const formatDateTime = (value) => {
   const parsed = value ? new Date(value) : null;
   if (!parsed || Number.isNaN(parsed.getTime())) return 'Not set';
-  return parsed.toLocaleString();
+  return parsed.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 };
 
 const formatAmount = (value) => `Rs.${Number(value || 0)}`;
@@ -331,7 +332,6 @@ const RentalBookingRequests = () => {
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Customer</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Vehicle</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Pickup</th>
-                    <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Location</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Advance</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Status</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400 text-right">Action</th>
@@ -343,7 +343,8 @@ const RentalBookingRequests = () => {
                     return (
                       <tr key={id} className="border-b border-slate-200 last:border-0">
                         <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-900">{item.bookingReference || 'Not generated'}</p>
+                          <BookingTypeBadge type="rental" />
+                          <p className="mt-1.5 text-sm font-bold text-slate-900">{item.bookingReference || 'Not generated'}</p>
                           {item.adminBooking ? (
                             <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
                               Admin booking · {item.adminBooking.confirmation}
@@ -362,10 +363,7 @@ const RentalBookingRequests = () => {
                         <td className="px-4 py-4">
                           <p className="text-sm font-bold text-slate-800">{formatDateTime(item.pickupDateTime)}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-400">{Number(item.requestedHours || 0)} hrs</p>
-                        </td>
-                        <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-800">{item.serviceLocation?.name || 'Not selected'}</p>
-                          <p className="mt-1 text-xs font-semibold text-slate-400">{item.serviceLocation?.city || item.serviceLocation?.address || '-'}</p>
+                          <p className="mt-1 text-xs text-slate-500">Store: {[item.serviceLocation?.name, item.serviceLocation?.city].filter(Boolean).join(', ') || 'Not selected'}</p>
                         </td>
                         <td className="px-4 py-4">
                           <p className="text-sm font-bold text-slate-900">{formatAmount(item.payableNow)}</p>
@@ -374,10 +372,10 @@ const RentalBookingRequests = () => {
                         <td className="px-4 py-4">
                           <div className="flex flex-col gap-2">
                             <span className={`inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${statusClasses[item.status] || statusClasses.pending}`}>
-                              {item.status}
+                              {String(item.status || '').replace(/_/g, ' ')}
                             </span>
                             <span className={`inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${paymentStatusClasses[item.paymentStatus] || paymentStatusClasses.pending}`}>
-                              {item.paymentStatus}
+                              {String(item.paymentStatus || '').replace(/_/g, ' ')}
                             </span>
                           </div>
                         </td>
@@ -389,7 +387,7 @@ const RentalBookingRequests = () => {
                               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
                             >
                               <Eye size={15} />
-                              View Details
+                              View
                             </button>
                           </div>
                         </td>

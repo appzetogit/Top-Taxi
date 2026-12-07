@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { managedBrand } from '../../../../core/settings/platformProfile.service.js';
 import { ApiError } from '../../../../utils/ApiError.js';
-import { getAdminRideDetails, listAdminRides } from './adminRideOperations.js';
+import { activeAirports, getAdminRideDetails, listAdminRides, toRideRow } from './adminRideOperations.js';
 import { createDefaultAdminState } from '../data/defaultAdminState.js';
 import { Admin } from '../models/Admin.js';
 import { User } from '../../user/models/User.js';
@@ -3963,6 +3963,20 @@ const ensureDefaultDriverVehicleFields = async () => {
   }
 };
 
+const rideHistory = async (filter) => {
+  const [rides, airports] = await Promise.all([
+    Ride.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(200)
+      .populate('deliveryId', 'parcel')
+      .populate('userId', 'name phone email profileImage')
+      .populate('driverId', 'name phone vehicleNumber vehicleType')
+      .lean(),
+    activeAirports(),
+  ]);
+  return rides.map((ride) => toRideRow(ride, airports));
+};
+
 export const listUserRequests = async (id) => {
   const user = await User.findById(id).lean();
 
@@ -3973,6 +3987,7 @@ export const listUserRequests = async (id) => {
   const rides = await Ride.find({ userId: id }).sort({ createdAt: -1 }).populate('driverId', 'name').lean();
 
   return {
+    bookings: await rideHistory({ userId: id }),
     results: rides.map((ride) => ({
       request_id: String(ride._id),
       trip_start_time: ride.createdAt,
@@ -5354,6 +5369,7 @@ export const getDriverProfile = async (id) => {
   const hasValidLocation = Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
 
   return {
+    requests: await rideHistory({ driverId: id }),
     ...serializeDriver(driver),
     joined_at: driver.createdAt ? new Date(driver.createdAt).toLocaleString('en-IN') : 'N/A',
     vehicle: {

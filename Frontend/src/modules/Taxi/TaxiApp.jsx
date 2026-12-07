@@ -18,6 +18,10 @@ import { installBrowserFcmRegistration } from './shared/push/browserFcmRegistrat
 import { installNativeFcmBridge } from './shared/push/nativeFcmBridge';
 import './App.css';
 import './modules/admin/adminFoodTheme.css';
+import { installLegacyBackendShim } from './shared/api/legacyBackendShim';
+
+// Several admin pages build their URLs from the origin this sets.
+installLegacyBackendShim();
 
 
 // Lazy loading pages for performance

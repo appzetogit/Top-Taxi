@@ -29,6 +29,7 @@ import AdminPageHeader from '../../components/ui/AdminPageHeader.jsx';
 import { adminInputClass, adminPageContainerClass } from '../../components/ui/adminUi.js';
 import CreateAdminBookingModal from './CreateAdminBookingModal.jsx';
 import AssignDriverModal from './AssignDriverModal.jsx';
+import BookingTypeBadge from '../../components/ui/BookingTypeBadge.jsx';
 
 /*
  * Bookings made for customers: the queue the admin works through.
@@ -263,7 +264,7 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
           <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${look.badge}`}><Icon size={18} /></span>
           <div>
             <p className="text-sm font-bold text-indigo-700">{booking.code}</p>
-            <p className="text-xs font-semibold text-gray-500">{booking.bookingTypeLabel}</p>
+            <BookingTypeBadge type={booking.bookingType} label={booking.bookingTypeLabel} />
           </div>
           <span className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide ${CONFIRMATION_STYLE[booking.confirmation] || CONFIRMATION_STYLE.awaiting}`}>
             {CONFIRMATION_LABEL[booking.confirmation] || booking.confirmation}

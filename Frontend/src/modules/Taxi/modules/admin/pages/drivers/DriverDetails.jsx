@@ -28,6 +28,7 @@ import LuxuryIcon from '@/assets/icons/Luxury.png';
 import PremiumIcon from '@/assets/icons/Premium.png';
 import SuvIcon from '@/assets/icons/SUV.png';
 import { useDriverPaths } from './driverPaths';
+import RideHistoryTable from '../../components/ui/RideHistoryTable.jsx';
 
 const mapContainerStyle = { width: '100%', height: '100%' };
 
@@ -584,44 +585,7 @@ const DriverDetails = () => {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left">
-                    <thead>
-                      <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
-                        <th className="px-6 py-3">Request Id</th>
-                        <th className="px-4 py-3">Date</th>
-                        <th className="px-4 py-3">User Name</th>
-                        <th className="px-4 py-3">Driver Name</th>
-                        <th className="px-4 py-3">Trip Status</th>
-                        <th className="px-4 py-3">Paid</th>
-                        <th className="px-4 py-3">Payment Option</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 text-sm text-gray-700">
-                      {requests.length === 0 ? (
-                        <tr>
-                          <td colSpan="7" className="px-6 py-12 text-center text-gray-400">No data found.</td>
-                        </tr>
-                      ) : (
-                        requests.map((item) => (
-                          <tr key={item.request_id}>
-                            <td className="px-6 py-3">{item.request_id.slice(-8).toUpperCase()}</td>
-                            <td className="px-4 py-3">
-                              {item.date ? new Date(item.date).toLocaleString('en-IN') : 'N/A'}
-                            </td>
-                            <td className="px-4 py-3">{item.user_name}</td>
-                            <td className="px-4 py-3">{item.driver_name}</td>
-                            <td className="px-4 py-3 capitalize">{item.trip_status}</td>
-                            <td className="px-4 py-3">{item.paid ? 'Yes' : 'No'}</td>
-                            <td className="px-4 py-3 capitalize">{item.payment_option}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <RideHistoryTable rows={requests} emptyText="This driver has no bookings yet." />
             </div>
           )}
 
