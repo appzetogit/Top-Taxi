@@ -332,7 +332,6 @@ const RentalBookingRequests = () => {
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Customer</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Vehicle</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Pickup</th>
-                    <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Advance</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Status</th>
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400 text-right">Action</th>
                   </tr>
@@ -366,10 +365,6 @@ const RentalBookingRequests = () => {
                           <p className="mt-1 text-xs text-slate-500">Store: {[item.serviceLocation?.name, item.serviceLocation?.city].filter(Boolean).join(', ') || 'Not selected'}</p>
                         </td>
                         <td className="px-4 py-4">
-                          <p className="text-sm font-bold text-slate-900">{formatAmount(item.payableNow)}</p>
-                          <p className="mt-1 text-xs font-semibold text-slate-400">{item.paymentMethodLabel || item.paymentMethod || 'Pending method'}</p>
-                        </td>
-                        <td className="px-4 py-4">
                           <div className="flex flex-col gap-2">
                             <span className={`inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${statusClasses[item.status] || statusClasses.pending}`}>
                               {String(item.status || '').replace(/_/g, ' ')}
@@ -377,6 +372,7 @@ const RentalBookingRequests = () => {
                             <span className={`inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${paymentStatusClasses[item.paymentStatus] || paymentStatusClasses.pending}`}>
                               {String(item.paymentStatus || '').replace(/_/g, ' ')}
                             </span>
+                            <p className="text-xs font-semibold text-slate-500">Advance {formatAmount(item.payableNow)} · {item.paymentMethodLabel || item.paymentMethod || \'method pending\'}</p>
                           </div>
                         </td>
                         <td className="px-4 py-4">
