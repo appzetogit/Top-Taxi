@@ -325,7 +325,7 @@ const RentalBookingRequests = () => {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1080px] border-collapse">
+              <table className="w-full min-w-[820px] border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-left">
                     <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Booking Ref</th>
