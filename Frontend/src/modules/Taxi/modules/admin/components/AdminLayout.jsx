@@ -1046,7 +1046,6 @@ const AdminLayout = () => {
                 ],
               },
               { label: 'Owner Needed Document', path: '/taxi/admin/owners/documents', permission: 'owners.view' },
-              { label: 'Deleted Owners', path: '/taxi/admin/owners/deleted', permission: 'owners.view' },
               { label: 'Bookings', path: '/taxi/admin/owners/bookings', permission: 'owners.view' },
             ],
           },

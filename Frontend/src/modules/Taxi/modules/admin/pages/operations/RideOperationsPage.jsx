@@ -749,7 +749,7 @@ const RideOperationsPage = ({
               <thead>
                 <tr className="bg-slate-50">
                   {headings.map((heading) => (
-                    <th key={heading} className="whitespace-nowrap border-b border-slate-200 px-5 py-4 text-sm font-bold text-slate-900">
+                    <th key={heading} className="whitespace-nowrap border-b border-slate-200 px-3 py-4 text-sm font-bold text-slate-900">
                       {heading}
                     </th>
                   ))}
@@ -775,15 +775,15 @@ const RideOperationsPage = ({
                 ) : (
                   data.results.map((row) => (
                     <tr key={row.id} onClick={() => setSelectedId(row.id)} className="cursor-pointer align-top transition-colors hover:bg-slate-50">
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-4">
                         <p className="whitespace-nowrap text-sm font-bold text-indigo-700">{row.requestId}</p>
                         <div className="mt-1"><TypeBadge row={row} /></div>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-sm font-medium text-slate-600">
+                      <td className="whitespace-nowrap px-3 py-4 text-sm font-medium text-slate-600">
                         {formatTime(row.date)}
                         {row.scheduledAt && <p className="text-xs font-bold text-amber-600">For {formatTime(row.scheduledAt)}</p>}
                       </td>
-                      <td className="px-5 py-4 text-sm">
+                      <td className="px-3 py-4 text-sm">
                         <Person person={row.user} fallback={row.userName} />
                         <div className="mt-2 border-t border-slate-100 pt-2">
                           <p className="text-xs font-bold text-slate-400">Driver</p>
@@ -791,18 +791,18 @@ const RideOperationsPage = ({
                         </div>
                       </td>
                       {extraColumns.map((column) => (
-                        <td key={column.header} className="px-5 py-4 text-sm text-slate-600">{column.render(row)}</td>
+                        <td key={column.header} className="px-3 py-4 text-sm text-slate-600">{column.render(row)}</td>
                       ))}
-                      <td className="min-w-[220px] max-w-[300px] px-5 py-4 text-xs text-slate-600">
+                      <td className="min-w-[190px] max-w-[260px] px-3 py-4 text-xs text-slate-600">
                         <p className="flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-emerald-500" /><span className="line-clamp-2">{row.pickupLabel}</span></p>
                         <p className="mt-1 flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-rose-500" /><span className="line-clamp-2">{row.dropLabel}</span></p>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-slate-800">
+                      <td className="whitespace-nowrap px-3 py-4 text-sm font-bold text-slate-800">
                         <p className="mb-1">{money(row.fare)}</p>
                         <PaymentBadge method={row.paymentOption} status={row.paymentStatus} />
                       </td>
-                      <td className="px-5 py-4"><StatusBadge row={row} /></td>
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-4"><StatusBadge row={row} /></td>
+                      <td className="px-3 py-4">
                         <div className="flex items-center gap-3">
                           <button
                             type="button"

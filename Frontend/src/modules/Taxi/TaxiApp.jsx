@@ -268,7 +268,6 @@ const AdminFleetNeededDocuments = lazy(() => import('./modules/admin/pages/owner
 const AdminFleetNeededDocumentsCreate = lazy(() => import('./modules/admin/pages/owners/FleetNeededDocumentsCreate'));
 const AdminWithdrawalRequestOwners = lazy(() => import('./modules/admin/pages/owners/WithdrawalRequestOwners'));
 const AdminWithdrawalRequestOwnerDetail = lazy(() => import('./modules/admin/pages/owners/WithdrawalRequestOwnerDetail'));
-const AdminDeletedOwners = lazy(() => import('./modules/admin/pages/owners/DeletedOwners'));
 const AdminOwnerBookings = lazy(() => import('./modules/admin/pages/owners/OwnerBookings'));
 
 const AdminGeoFencing = lazy(() => import('./modules/admin/pages/geo/GeoFencing'));
@@ -1286,7 +1285,7 @@ function TaxiApp() {
                 path="owners/documents/create"
                 element={<AdminOwnerNeededDocumentsCreate />}
               />
-              <Route path="owners/deleted" element={<AdminDeletedOwners />} />
+              <Route path="owners/deleted" element={<Navigate to="/taxi/admin/owners" replace />} />
               <Route
                 path="owners/bookings"
                 element={<AdminOwnerBookings />}
