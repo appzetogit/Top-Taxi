@@ -171,7 +171,7 @@ const WalletSettings = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] p-5 lg:p-6">
+    <div className="min-h-screen bg-slate-50 p-5 lg:p-6">
       <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-bold tracking-wide text-slate-400">App Settings</p>
@@ -227,7 +227,7 @@ const WalletSettings = () => {
             <div className="food-hero mt-4 rounded-xl bg-slate-950 p-5 text-white">
               <p className="text-xs font-bold tracking-wide text-white/45">Sample wallet balance</p>
               <h3 className="mt-2 text-4xl font-bold">Rs {preview.sampleBalance.toFixed(2)}</h3>
-              <p className={`mt-4 inline-flex rounded-full px-3 py-1 text-xs font-bold ${preview.canReceiveOrders ? 'bg-emerald-400/15 text-emerald-200' : 'bg-amber-400/15 text-amber-200'}`}>
+              <p className={`mt-4 inline-flex rounded-full px-3 py-1 text-xs font-bold ${preview.canReceiveOrders ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
                 {preview.canReceiveOrders ? 'Ready for orders' : 'Top up to receive orders'}
               </p>
             </div>
@@ -252,7 +252,7 @@ const WalletSettings = () => {
           <button
             onClick={handleUpdate}
             disabled={saving}
-            className="food-hero flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 text-sm font-bold tracking-wide text-white shadow-lg disabled:bg-slate-300"
+            className="flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-bold tracking-wide text-white shadow-lg disabled:bg-slate-300"
           >
             {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
             Save

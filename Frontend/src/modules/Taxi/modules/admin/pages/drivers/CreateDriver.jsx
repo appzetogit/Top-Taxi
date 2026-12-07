@@ -1271,7 +1271,7 @@ const CreateDriver = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="food-hero inline-flex h-14 items-center justify-center gap-3 rounded-xl bg-slate-900 px-6 text-sm font-bold tracking-wide text-white shadow-[0_20px_40px_rgba(0,0,0,0.18)] transition-all hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 text-sm font-bold tracking-wide text-white shadow-[0_20px_40px_rgba(0,0,0,0.18)] transition-all hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? <Loader2 size={18} className="animate-spin" /> : <FileText size={18} />}
               {submitting ? 'Creating Driver...' : 'Create Driver'}

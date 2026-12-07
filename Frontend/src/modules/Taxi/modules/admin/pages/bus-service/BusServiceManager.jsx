@@ -2037,7 +2037,7 @@ const BusServiceManager = ({
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="food-hero inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
                 >
                   <Save size={16} />
                   {isSaving ? 'Saving...' : 'Save Bus Service'}
