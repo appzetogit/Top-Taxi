@@ -93,13 +93,13 @@ const PlaceField = ({ label, value, onChange, disabled = false }) => {
             <li key={option.placeId}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(option)} className="block w-full px-3 py-2 text-left hover:bg-gray-50">
                 <span className="block text-sm font-semibold text-gray-900">{option.main}</span>
-                <span className="block text-[11px] text-gray-500">{option.secondary}</span>
+                <span className="block text-xs text-gray-500">{option.secondary}</span>
               </button>
             </li>
           ))}
         </ul>
       ) : null}
-      <p className={`mt-1 flex items-center gap-1 text-[11px] font-semibold ${error ? 'text-rose-600' : hasPoint ? 'text-emerald-600' : 'text-gray-400'}`}>
+      <p className={`mt-1 flex items-center gap-1 text-xs font-semibold ${error ? 'text-rose-600' : hasPoint ? 'text-emerald-600' : 'text-gray-400'}`}>
         {loading ? <Loader2 size={12} className="animate-spin" /> : hasPoint ? <Check size={12} /> : <MapPin size={12} />}
         {error || (hasPoint ? `Location set (${value.lat.toFixed(4)}, ${value.lng.toFixed(4)})` : 'Location not set yet')}
       </p>

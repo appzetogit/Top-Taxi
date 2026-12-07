@@ -108,8 +108,8 @@ const DeletedOwners = () => {
       : Math.min(showingFrom + pagedOwners.length - 1, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
-      <div className="p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader
           module="Owner Management"
           page="Deleted Owners"
@@ -129,7 +129,7 @@ const DeletedOwners = () => {
                       onChange={(event) =>
                         setItemsPerPage(Number(event.target.value) || 10)
                       }
-                      className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+                      className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
                       {[10, 25, 50, 100].map((value) => (
                         <option key={value} value={value}>
                           {value}
@@ -150,16 +150,16 @@ const DeletedOwners = () => {
                   <table className="w-full text-left">
                     <thead className="bg-gray-50">
                       <tr>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-slate-900">
                           Name
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-slate-900">
                           Email
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-slate-900">
                           Mobile Number
                         </th>
-                        <th className="px-3 py-4 text-sm font-bold text-gray-950">
+                        <th className="px-3 py-4 text-sm font-bold text-slate-900">
                           Action
                         </th>
                       </tr>
@@ -201,13 +201,13 @@ const DeletedOwners = () => {
                           <tr
                             key={owner._id}
                             className="bg-white transition-colors hover:bg-gray-50">
-                            <td className="px-3 py-5 text-sm text-gray-950">
+                            <td className="px-3 py-5 text-sm text-slate-900">
                               {getOwnerName(owner)}
                             </td>
-                            <td className="px-3 py-5 text-sm text-gray-950">
+                            <td className="px-3 py-5 text-sm text-slate-900">
                               {getOwnerEmail(owner)}
                             </td>
-                            <td className="px-3 py-5 text-sm text-gray-950">
+                            <td className="px-3 py-5 text-sm text-slate-900">
                               {getOwnerMobile(owner)}
                             </td>
                             <td className="px-3 py-5">

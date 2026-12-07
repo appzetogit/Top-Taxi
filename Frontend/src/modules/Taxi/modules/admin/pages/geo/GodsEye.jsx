@@ -52,7 +52,7 @@ const GodsEye = () => {
 
    const inputClass = "w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors appearance-none cursor-pointer";
    const textInputClass = "w-full border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors";
-   const labelClass = "block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-widest";
+   const labelClass = "block text-xs font-semibold text-gray-500 mb-1.5 tracking-wide";
 
    const fetchData = async () => {
       setLoading(true);
@@ -205,7 +205,7 @@ const GodsEye = () => {
    }, [filteredMarkers]);
 
    return (
-      <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans animate-in fade-in duration-500">
+      <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans animate-in fade-in duration-500">
 
          {/* Header Block */}
          <div className="mb-6">
@@ -225,21 +225,21 @@ const GodsEye = () => {
             </div>
          </div>
 
-         <div className="space-y-8">
+         <div className="space-y-6">
 
             {/* Filters Section (Card Pattern) */}
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden animate-in slide-in-from-top-4 duration-700">
-               <div className="px-8 py-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/30">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden animate-in slide-in-from-top-4 duration-700">
+               <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-gray-50/30">
                   <div className="flex items-center gap-3">
                      <div className="w-9 h-9 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
                         <Filter size={18} />
                      </div>
-                     <h3 className="text-sm font-black text-gray-900 uppercase tracking-[0.1em]">Fleet Filtration</h3>
+                     <h3 className="text-sm font-bold text-gray-900 tracking-wide">Fleet Filtration</h3>
                   </div>
                   {loading && <RefreshCw size={16} className="text-indigo-400 animate-spin" />}
                </div>
 
-               <div className="p-8">
+               <div className="p-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6">
                      {/* Search Input */}
                      <div className="space-y-2">
@@ -311,11 +311,11 @@ const GodsEye = () => {
                      </div>
                   </div>
 
-                  <div className="flex items-center gap-3 mt-8 pt-8 border-t border-gray-50">
-                     <button onClick={fetchData} className="px-8 py-3 bg-[#00BFA5] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-[#00BFA5]/20 hover:scale-[1.02] transition-all">
+                  <div className="flex items-center gap-3 mt-8 pt-8 border-t border-slate-200">
+                     <button onClick={fetchData} className="px-6 py-3 bg-[#00BFA5] text-white rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-[#00BFA5]/20 hover:scale-[1.02] transition-all">
                         Apply Grid
                      </button>
-                     <button onClick={() => { setDriverMode('all'); setVehicleType('all'); setSelectedZone('all'); setSearchQuery(''); }} className="px-8 py-3 bg-rose-500 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-rose-100 hover:scale-[1.02] transition-all">
+                     <button onClick={() => { setDriverMode('all'); setVehicleType('all'); setSelectedZone('all'); setSearchQuery(''); }} className="px-6 py-3 bg-rose-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-rose-100 hover:scale-[1.02] transition-all">
                         Reset Deck
                      </button>
                   </div>
@@ -328,7 +328,7 @@ const GodsEye = () => {
                <div className="lg:col-span-3 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-2">
                   <div className="rounded-lg overflow-hidden relative">
                      {loadError ? (
-                        <div className="h-[400px] flex items-center justify-center bg-gray-50 uppercase font-semibold text-rose-500">Maps Load Failed</div>
+                        <div className="h-[400px] flex items-center justify-center bg-gray-50 font-semibold text-rose-500">Maps Load Failed</div>
                      ) : HAS_VALID_GOOGLE_MAPS_KEY && isLoaded ? (
                         <GoogleMap
                            mapContainerStyle={MAP_CONTAINER_STYLE} center={INDIA_CENTER} zoom={12} options={mapOptions} onLoad={setMapRef}
@@ -348,12 +348,12 @@ const GodsEye = () => {
                            {selectedMarker && (
                               <InfoWindow position={selectedMarker.pos} onCloseClick={() => setSelectedMarker(null)}>
                                  <div className="p-3 bg-white min-w-[200px]">
-                                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{selectedMarker.type}</p>
-                                    <p className="text-sm font-black text-gray-900 mb-1">{selectedMarker.title}</p>
-                                    <p className="text-[11px] text-gray-500 mb-2">ID: {selectedMarker.riderId} | Zone: {selectedMarker.zoneName}</p>
+                                    <p className="text-xs font-bold text-gray-400 tracking-wide mb-1">{selectedMarker.type}</p>
+                                    <p className="text-sm font-bold text-gray-900 mb-1">{selectedMarker.title}</p>
+                                    <p className="text-xs text-gray-500 mb-2">ID: {selectedMarker.riderId} | Zone: {selectedMarker.zoneName}</p>
                                     <div className="flex items-center gap-2">
                                        <div className={`w-2 h-2 rounded-full ${selectedMarker.status === 'On Ride' ? 'bg-amber-500' : selectedMarker.status === 'Pending' ? 'bg-orange-400' : 'bg-emerald-500'}`} />
-                                       <span className="text-[11px] font-bold text-gray-600">{selectedMarker.status}</span>
+                                       <span className="text-xs font-bold text-gray-600">{selectedMarker.status}</span>
                                     </div>
                                  </div>
                               </InfoWindow>
@@ -363,7 +363,7 @@ const GodsEye = () => {
                         <div className="h-[400px] bg-slate-100 flex items-center justify-center">
                            <div className="text-center space-y-4">
                               <MapIcon size={40} className="mx-auto text-gray-300" />
-                              <p className="text-xs font-black text-gray-300 uppercase tracking-[0.3em]">Command Grid Offline</p>
+                              <p className="text-xs font-bold text-gray-300 tracking-wide">Command Grid Offline</p>
                            </div>
                         </div>
                      )}
@@ -372,9 +372,9 @@ const GodsEye = () => {
 
                {/* Right side: Scrollable Driver Directory (suggests driver names from selected zone/filters) */}
                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col h-[416px]">
-                  <div className="px-5 py-4 border-b border-gray-100 bg-gray-50/50">
-                     <h4 className="text-xs font-black text-gray-900 uppercase tracking-widest">Rider Directory</h4>
-                     <p className="text-[10px] text-gray-500 mt-0.5">{filteredDriversList.length} matching riders</p>
+                  <div className="px-5 py-4 border-b border-slate-200 bg-gray-50/50">
+                     <h4 className="text-xs font-bold text-gray-900 tracking-wide">Rider Directory</h4>
+                     <p className="text-xs text-gray-500 mt-0.5">{filteredDriversList.length} matching riders</p>
                   </div>
                   <div className="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar" style={{ maxHeight: '350px' }}>
                      {filteredDriversList.length === 0 ? (
@@ -394,14 +394,14 @@ const GodsEye = () => {
                               className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between ${
                                  selectedMarker?.id === driver.id 
                                     ? 'border-indigo-500 bg-indigo-50/40 shadow-sm' 
-                                    : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50/30'
+                                    : 'border-slate-200 hover:border-gray-200 hover:bg-gray-50/30'
                               }`}
                            >
                               <div>
-                                 <p className="text-xs font-black text-gray-800">{driver.title}</p>
-                                 <p className="text-[9px] text-gray-500 mt-0.5">ID: {driver.riderId} | {driver.zoneName}</p>
+                                 <p className="text-xs font-bold text-gray-800">{driver.title}</p>
+                                 <p className="text-xs text-gray-500 mt-0.5">ID: {driver.riderId} | {driver.zoneName}</p>
                               </div>
-                              <span className={`px-2 py-0.5 rounded-full text-[8px] font-extrabold uppercase ${
+                              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                  driver.status === 'On Ride' 
                                     ? 'bg-amber-100 text-amber-700' 
                                     : 'bg-emerald-100 text-emerald-700'
@@ -417,21 +417,21 @@ const GodsEye = () => {
 
             {/* Status Deck */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pb-12">
-               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
+               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                   <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Activity size={22} /></div>
-                  <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Fleet Connectivity</p><p className="text-xl font-black text-gray-900 tracking-tight leading-none">98.2% Active</p></div>
+                  <div><p className="text-xs font-bold text-gray-400 tracking-wide mb-0.5">Fleet Connectivity</p><p className="text-xl font-bold text-gray-900 tracking-tight leading-none">98.2% Active</p></div>
                </div>
-               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
+               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                   <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><Navigation size={22} /></div>
-                  <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Active Pockets</p><p className="text-xl font-black text-gray-900 tracking-tight leading-none">{zones.length} Localities</p></div>
+                  <div><p className="text-xs font-bold text-gray-400 tracking-wide mb-0.5">Active Pockets</p><p className="text-xl font-bold text-gray-900 tracking-tight leading-none">{zones.length} Localities</p></div>
                </div>
-               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
+               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                   <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm"><MousePointer2 size={22} /></div>
-                  <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Incoming Feed</p><p className="text-xl font-black text-amber-600 tracking-tight leading-none">Live Syncing</p></div>
+                  <div><p className="text-xs font-bold text-gray-400 tracking-wide mb-0.5">Incoming Feed</p><p className="text-xl font-bold text-amber-600 tracking-tight leading-none">Live Syncing</p></div>
                </div>
-               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4 border-l-4 border-l-indigo-500">
+               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 border-l-4 border-l-indigo-500">
                   <div className="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-indigo-100"><Search size={22} /></div>
-                  <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Precision</p><p className="text-xl font-black text-gray-900 tracking-tight leading-none">0.8s Latency</p></div>
+                  <div><p className="text-xs font-bold text-gray-400 tracking-wide mb-0.5">Precision</p><p className="text-xl font-bold text-gray-900 tracking-tight leading-none">0.8s Latency</p></div>
                </div>
             </div>
 

@@ -86,8 +86,8 @@ const WithdrawalRequestOwners = () => {
   const showingTo = totalEntries === 0 ? 0 : Math.min(showingFrom + pagedRequests.length - 1, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
-      <div className="p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader module="Owner Wallet" page="Withdrawal Requests" title="Withdrawal Requests" />
 
         <div className="mt-6">
@@ -98,7 +98,7 @@ const WithdrawalRequestOwners = () => {
               <select
                 value={itemsPerPage}
                 onChange={(event) => setItemsPerPage(Number(event.target.value) || 10)}
-                className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
               >
                 {[10, 25, 50, 100].map((value) => (
                   <option key={value} value={value}>
@@ -119,11 +119,11 @@ const WithdrawalRequestOwners = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Date</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Requested Amount</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Date</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Name</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Requested Amount</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Status</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -152,11 +152,11 @@ const WithdrawalRequestOwners = () => {
 
                       return (
                         <tr key={item._id || ownerId} className="bg-white transition-colors hover:bg-gray-50">
-                          <td className="px-3 py-5 text-sm text-gray-950">
+                          <td className="px-3 py-5 text-sm text-slate-900">
                             {formatDate(item.createdAt || item.last_request_at)}
                           </td>
-                          <td className="px-3 py-5 text-sm text-gray-950">{getOwnerName(item)}</td>
-                          <td className="px-3 py-5 text-sm text-gray-950">
+                          <td className="px-3 py-5 text-sm text-slate-900">{getOwnerName(item)}</td>
+                          <td className="px-3 py-5 text-sm text-slate-900">
                             {formatAmount(item.amount || item.pending_amount, item.requested_currency || 'INR')}
                           </td>
                           <td className="px-3 py-5 text-sm">

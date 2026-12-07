@@ -120,7 +120,7 @@ const SupportTickets = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-1.5 text-xs text-gray-400">
           <span>Support Management</span>
@@ -157,7 +157,7 @@ const SupportTickets = () => {
 
       <div className="grid gap-6 xl:grid-cols-[1fr_420px]">
         <div className="rounded-xl border border-gray-200 bg-white">
-          <div className="flex flex-wrap items-center gap-3 border-b border-gray-100 p-4">
+          <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
             <div className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-500">
               <Filter size={15} />
               <span>Filters</span>
@@ -193,7 +193,7 @@ const SupportTickets = () => {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50">
+                <tr className="border-b border-slate-200 bg-gray-50">
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Ticket ID</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Title</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">User</th>
@@ -216,7 +216,7 @@ const SupportTickets = () => {
                   </tr>
                 ) : (
                   tickets.map((ticket) => (
-                    <tr key={ticket.id} className="border-b border-gray-50 last:border-b-0">
+                    <tr key={ticket.id} className="border-b border-slate-200 last:border-b-0">
                       <td className="px-4 py-3 text-xs font-semibold text-gray-700">{ticket.ticketCode}</td>
                       <td className="px-4 py-3 text-sm font-medium text-gray-900">{ticket.title}</td>
                       <td className="px-4 py-3 text-sm text-gray-600">
@@ -253,7 +253,7 @@ const SupportTickets = () => {
           ) : (
             <div className="space-y-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p className="text-xs font-semibold tracking-wide text-gray-500">
                   {selectedTicket.ticketCode}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold text-gray-900">{selectedTicket.title}</h3>
@@ -280,10 +280,10 @@ const SupportTickets = () => {
                 </button>
               </div>
 
-              <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
+              <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border border-slate-200 bg-gray-50 p-3">
                 {(selectedTicket.messages || []).map((message) => (
-                  <div key={message.id} className="rounded-lg border border-gray-100 bg-white p-3">
-                    <p className="text-xs font-semibold uppercase text-gray-500">
+                  <div key={message.id} className="rounded-lg border border-slate-200 bg-white p-3">
+                    <p className="text-xs font-semibold text-gray-500">
                       {message.senderRole} • {message.senderName}
                     </p>
                     <p className="mt-1 text-sm text-gray-800">{message.message}</p>

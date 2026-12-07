@@ -15,7 +15,7 @@ import toast from 'react-hot-toast';
 import { adminService } from '../../services/adminService';
 
 const inputClass =
-  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-100';
+  'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-100';
 
 const ScopeBadgeList = ({ items = [], emptyLabel }) => {
   if (!items.length) {
@@ -27,7 +27,7 @@ const ScopeBadgeList = ({ items = [], emptyLabel }) => {
       {items.map((item) => (
         <span
           key={item.id}
-          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700"
+          className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-bold tracking-wide text-blue-700"
         >
           {item.name}
         </span>
@@ -104,16 +104,16 @@ const Admins = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#E0F2FE,_#F8FAFC_42%)] p-6 lg:p-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#E0F2FE,_#F8FAFC_42%)] p-6 lg:p-6">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-slate-400">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-400">
               <span>Admin Management</span>
               <ChevronRight size={12} />
               <span className="text-slate-700">Subadmins</span>
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-950">Scoped Admin Control</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">Scoped Admin Control</h1>
             <p className="mt-2 max-w-2xl text-sm font-semibold text-slate-500">
               Create subadmins, assign sidebar permissions, and lock them to specific service locations and zones.
             </p>
@@ -122,7 +122,7 @@ const Admins = () => {
           <button
             type="button"
             onClick={() => navigate('/taxi/admin/management/admins/create')}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-5 py-3 text-sm font-black text-white shadow-lg shadow-blue-200 transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
           >
             <Plus size={18} />
             Add Subadmin
@@ -152,14 +152,14 @@ const Admins = () => {
           ].map((card) => (
             <div
               key={card.label}
-              className={`rounded-[28px] border bg-gradient-to-br ${card.tone} p-5 shadow-sm`}
+              className={`rounded-xl border bg-gradient-to-br ${card.tone} p-5 shadow-sm`}
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.24em] text-slate-500">{card.label}</p>
-                  <p className="mt-2 text-3xl font-black text-slate-950">{card.value}</p>
+                  <p className="text-xs font-bold tracking-wide text-slate-500">{card.label}</p>
+                  <p className="mt-2 text-3xl font-bold text-slate-900">{card.value}</p>
                 </div>
-                <div className="rounded-2xl bg-white/80 p-3 shadow-sm">
+                <div className="rounded-xl bg-white/80 p-3 shadow-sm">
                   <card.icon size={20} />
                 </div>
               </div>
@@ -167,8 +167,8 @@ const Admins = () => {
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-          <div className="flex flex-col gap-4 border-b border-slate-100 bg-slate-50/80 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+          <div className="flex flex-col gap-4 border-b border-slate-200 bg-slate-50/80 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full max-w-md">
               <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -178,7 +178,7 @@ const Admins = () => {
                 className={`${inputClass} pl-11`}
               />
             </div>
-            <div className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">
+            <div className="text-xs font-bold tracking-wide text-slate-400">
               {filteredAdmins.length} visible accounts
             </div>
           </div>
@@ -187,11 +187,11 @@ const Admins = () => {
             {loading ? (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-24">
                 <Loader2 size={30} className="animate-spin text-blue-600" />
-                <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">Loading admin matrix</p>
+                <p className="text-xs font-bold tracking-wide text-slate-400">Loading admin matrix</p>
               </div>
             ) : filteredAdmins.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-24 text-center">
-                <div className="rounded-3xl border border-slate-100 bg-slate-50 p-5 text-slate-300">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-slate-300">
                   <FileSearch size={34} strokeWidth={1.5} />
                 </div>
                 <p className="text-sm font-bold text-slate-900">No admin accounts matched your search.</p>
@@ -202,7 +202,7 @@ const Admins = () => {
             ) : (
               <table className="min-w-full text-left">
                 <thead className="bg-white">
-                  <tr className="border-b border-slate-100 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+                  <tr className="border-b border-slate-200 text-xs font-bold tracking-wide text-slate-400">
                     <th className="px-6 py-4">Admin</th>
                     <th className="px-6 py-4">Type</th>
                     <th className="px-6 py-4">Permissions</th>
@@ -221,11 +221,11 @@ const Admins = () => {
                       <tr key={admin.id || admin._id} className="align-top transition-colors hover:bg-slate-50/80">
                         <td className="px-6 py-5">
                           <div className="flex items-start gap-3">
-                            <div className={`rounded-2xl p-3 ${isSuperadmin ? 'bg-amber-50 text-amber-600' : 'bg-blue-50 text-blue-600'}`}>
+                            <div className={`rounded-xl p-3 ${isSuperadmin ? 'bg-amber-50 text-amber-600' : 'bg-blue-50 text-blue-600'}`}>
                               {isSuperadmin ? <Crown size={18} /> : <Shield size={18} />}
                             </div>
                             <div>
-                              <p className="text-sm font-black text-slate-950">{admin.name || '-'}</p>
+                              <p className="text-sm font-bold text-slate-900">{admin.name || '-'}</p>
                               <p className="mt-1 text-xs font-semibold text-slate-500">{admin.email || '-'}</p>
                               <p className="mt-1 text-xs font-semibold text-slate-400">{admin.phone || 'No phone'}</p>
                             </div>
@@ -233,7 +233,7 @@ const Admins = () => {
                         </td>
                         <td className="px-6 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-bold tracking-wide ${
                               isSuperadmin
                                 ? 'bg-amber-50 text-amber-700'
                                 : 'bg-blue-50 text-blue-700'
@@ -264,7 +264,7 @@ const Admins = () => {
                         </td>
                         <td className="px-6 py-5">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] ${
+                            className={`inline-flex rounded-full px-3 py-1 text-xs font-bold tracking-wide ${
                               admin.active !== false
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : 'bg-rose-50 text-rose-700'
@@ -278,7 +278,7 @@ const Admins = () => {
                             <button
                               type="button"
                               onClick={() => navigate(`/taxi/admin/management/admins/edit/${admin.id || admin._id}`)}
-                              className="rounded-2xl border border-slate-200 p-2.5 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                              className="rounded-xl border border-slate-200 p-2.5 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                             >
                               <Pencil size={15} />
                             </button>
@@ -287,7 +287,7 @@ const Admins = () => {
                                 type="button"
                                 disabled={isDeleting}
                                 onClick={() => handleDelete(admin)}
-                                className="rounded-2xl border border-slate-200 p-2.5 text-slate-500 transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="rounded-xl border border-slate-200 p-2.5 text-slate-500 transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
                               >
                                 {isDeleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
                               </button>

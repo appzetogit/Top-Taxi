@@ -191,7 +191,7 @@ const RentalTrackingDetail = () => {
     : '';
 
   return (
-    <div className="min-h-screen bg-[#f6f7fb] p-6 lg:p-8">
+    <div className="min-h-screen bg-slate-50 p-6 lg:p-6">
       <AdminPageHeader
         module="Pricing"
         page="Rental Tracking"
@@ -200,42 +200,42 @@ const RentalTrackingDetail = () => {
       />
 
       {loading ? (
-        <div className="flex min-h-[420px] items-center justify-center rounded-[28px] border border-slate-200 bg-white shadow-sm">
+        <div className="flex min-h-[420px] items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm">
           <Loader2 size={30} className="animate-spin text-slate-400" />
         </div>
       ) : !item ? (
-        <div className="rounded-[28px] border border-dashed border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
-          <h2 className="text-xl font-black text-slate-900">Tracking item not found</h2>
+        <div className="rounded-xl border border-dashed border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900">Tracking item not found</h2>
         </div>
       ) : (
         <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
           <div className="space-y-6">
-            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Live Vehicle Tracking</p>
-                  <h2 className="mt-1 text-xl font-black text-slate-900">{item.bookingReference || 'Rental booking'}</h2>
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Live Vehicle Tracking</p>
+                  <h2 className="mt-1 text-xl font-bold text-slate-900">{item.bookingReference || 'Rental booking'}</h2>
                   <p className="mt-1 text-sm font-semibold text-slate-500">
                     {item.user?.name || 'Customer'} riding {item.vehicle?.name || 'Assigned Vehicle'}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${statusTone[tracking.trackingStatus] || statusTone.inactive}`}>
+                  <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${statusTone[tracking.trackingStatus] || statusTone.inactive}`}>
                     {tracking.trackingStatus === 'active' ? <Radio size={12} /> : <WifiOff size={12} />}
                     {tracking.trackingStatus || 'inactive'}
                   </span>
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${zoneTone[tracking.zoneStatus] || zoneTone.unknown}`}>
+                  <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${zoneTone[tracking.zoneStatus] || zoneTone.unknown}`}>
                     <ShieldAlert size={12} />
                     {tracking.zoneStatus || 'unknown'}
                   </span>
                 </div>
               </div>
 
-              <div className="h-[420px] overflow-hidden rounded-[24px] border border-slate-200 bg-slate-50">
+              <div className="h-[420px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                 {!HAS_VALID_GOOGLE_MAPS_KEY ? (
                   <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
                     <MapPin size={34} className="text-slate-300" />
-                    <p className="text-lg font-black text-slate-900">Map key not configured</p>
+                    <p className="text-lg font-bold text-slate-900">Map key not configured</p>
                     <p className="max-w-md text-sm font-medium text-slate-500">
                       The live coordinates are still available below. Add `VITE_GOOGLE_MAPS_API_KEY` to render the map on this page.
                     </p>
@@ -272,83 +272,83 @@ const RentalTrackingDetail = () => {
               </div>
 
               <div className="mt-4 grid gap-3 md:grid-cols-3">
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Current Coordinates</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Current Coordinates</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">
                     {hasLiveLocation
                       ? `${Number(tracking.currentLocation.lat).toFixed(6)}, ${Number(tracking.currentLocation.lng).toFixed(6)}`
                       : 'Waiting for location'}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Last Ping</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">{formatMinutesAgo(tracking.lastLocationAt)}</p>
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Last Ping</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">{formatMinutesAgo(tracking.lastLocationAt)}</p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Hub Distance</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">{formatDistance(tracking.distanceFromHubMeters)}</p>
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Hub Distance</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">{formatDistance(tracking.distanceFromHubMeters)}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
-              <h3 className="text-lg font-black text-slate-900">Rental Details</h3>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900">Rental Details</h3>
               <div className="mt-4 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="rounded-xl bg-slate-100 p-2 text-slate-500"><User2 size={16} /></div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Customer</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{item.user?.name || 'Customer'}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Customer</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{item.user?.name || 'Customer'}</p>
                     <p className="mt-1 text-xs font-semibold text-slate-500">{item.user?.phone || 'No phone number'}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="rounded-xl bg-slate-100 p-2 text-slate-500"><Navigation size={16} /></div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Vehicle</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{item.vehicle?.name || 'Assigned Vehicle'}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Vehicle</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{item.vehicle?.name || 'Assigned Vehicle'}</p>
                     <p className="mt-1 text-xs font-semibold text-slate-500">{item.vehicle?.category || 'Rental'}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="rounded-xl bg-slate-100 p-2 text-slate-500"><MapPin size={16} /></div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Service Location</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{item.serviceLocation?.name || 'Rental hub'}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Service Location</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{item.serviceLocation?.name || 'Rental hub'}</p>
                     <p className="mt-1 text-xs font-semibold text-slate-500">{item.serviceLocation?.address || item.serviceLocation?.city || 'No address'}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="rounded-xl bg-slate-100 p-2 text-slate-500"><Clock3 size={16} /></div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Assigned At</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{formatDateTime(item.assignedAt)}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Assigned At</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{formatDateTime(item.assignedAt)}</p>
                     <p className="mt-1 text-xs font-semibold text-slate-500">Status: {item.status || 'assigned'}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
-              <h3 className="text-lg font-black text-slate-900">Tracking Metrics</h3>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900">Tracking Metrics</h3>
               <div className="mt-4 grid gap-3">
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Accuracy</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Accuracy</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">
                     {Number.isFinite(Number(tracking.accuracyMeters)) ? `${Number(tracking.accuracyMeters).toFixed(0)} m` : 'N/A'}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Speed</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Speed</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">
                     {Number.isFinite(Number(tracking.speed)) ? `${Number(tracking.speed).toFixed(1)} m/s` : 'N/A'}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Heading</p>
-                  <p className="mt-2 text-sm font-black text-slate-900">
+                <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Heading</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">
                     {Number.isFinite(Number(tracking.heading)) ? `${Number(tracking.heading).toFixed(0)} deg` : 'N/A'}
                   </p>
                 </div>
@@ -357,7 +357,7 @@ const RentalTrackingDetail = () => {
                     href={mapHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold tracking-wide text-white"
                   >
                     <MapPin size={14} />
                     Open External Map
@@ -366,16 +366,16 @@ const RentalTrackingDetail = () => {
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2">
                 <AlertTriangle size={16} className="text-rose-500" />
-                <h3 className="text-lg font-black text-slate-900">Active Alerts</h3>
+                <h3 className="text-lg font-bold text-slate-900">Active Alerts</h3>
               </div>
               {Array.isArray(tracking.alerts) && tracking.alerts.length > 0 ? (
                 <div className="mt-4 space-y-3">
                   {tracking.alerts.map((alert) => (
-                    <div key={`${item.id}-${alert.code}`} className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3">
-                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-rose-700">{String(alert.code || '').replace(/_/g, ' ')}</p>
+                    <div key={`${item.id}-${alert.code}`} className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3">
+                      <p className="text-xs font-bold tracking-wide text-rose-700">{String(alert.code || '').replace(/_/g, ' ')}</p>
                       <p className="mt-1 text-sm font-semibold text-rose-900">{alert.message || 'Tracking alert triggered'}</p>
                       <p className="mt-1 text-xs font-semibold text-rose-500">{formatDateTime(alert.updatedAt || alert.createdAt)}</p>
                     </div>

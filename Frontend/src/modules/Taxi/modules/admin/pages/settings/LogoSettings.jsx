@@ -20,7 +20,7 @@ import apiClient from '../../../../../../services/api/axios';
 
 const SectionHeader = ({ title }) => (
   <div className="bg-slate-50 dark:bg-slate-800/50 border-l-4 border-indigo-600 p-2.5 mb-4 rounded-r-lg shadow-sm">
-    <h3 className="text-[12px] font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">{title}</h3>
+    <h3 className="text-xs font-bold text-slate-700 dark:text-slate-200 tracking-wide">{title}</h3>
   </div>
 );
 
@@ -186,7 +186,7 @@ const LogoSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800/50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 dark:text-indigo-400 animate-spin" />
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading branding parameters...</p>
+          <p className="text-xs font-bold text-slate-400 tracking-wide">Loading branding parameters...</p>
         </div>
       </div>
     );
@@ -199,7 +199,7 @@ const LogoSettings = () => {
         {/* Breadcrumb Area */}
         <div className="flex items-center justify-between mb-2">
            <div></div>
-           <div className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+           <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
              <span>Settings</span>
              <ChevronRight size={14} />
              <span className="text-indigo-600 dark:text-indigo-400">Logo Management</span>
@@ -208,29 +208,29 @@ const LogoSettings = () => {
 
         {/* Global branding dashboard */}
         <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden p-5 mb-6">
-           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-4 mb-5">
+           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/50 pb-4 mb-5">
              <div className="flex items-center gap-2">
                <ImageIcon size={18} className="text-indigo-600 dark:text-indigo-400" />
-               <h2 className="text-sm font-black text-slate-800 dark:text-slate-100">Branding & Logo Management</h2>
+               <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">Branding & Logo Management</h2>
              </div>
-             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Multitask Setup</span>
+             <span className="text-xs font-bold tracking-wide text-slate-400">Multitask Setup</span>
            </div>
 
-           <div className="space-y-8">
+           <div className="space-y-6">
               {Object.entries(MODULE_METADATA).map(([key, meta]) => {
                 const IconComponent = meta.icon;
                 const faviconUrl = settings.favicons[key] || '';
                 
                 return (
-                  <div key={key} className="border border-slate-100 dark:border-slate-700 rounded-xl p-5 hover:shadow-md transition-all duration-300">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100 dark:border-slate-700/50">
+                  <div key={key} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 hover:shadow-md transition-all duration-300">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200 dark:border-slate-700/50">
                       <div className="flex items-center gap-3">
                         <div className={`p-2.5 rounded-xl ${meta.colorClass}`}>
                           <IconComponent size={20} />
                         </div>
                         <div>
-                          <h4 className="text-[14px] font-black text-slate-800 dark:text-slate-200">{meta.label}</h4>
-                          <p className="text-[11px] text-slate-400 mt-0.5">{meta.description}</p>
+                          <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">{meta.label}</h4>
+                          <p className="text-xs text-slate-400 mt-0.5">{meta.description}</p>
                         </div>
                       </div>
                     </div>
@@ -241,12 +241,12 @@ const LogoSettings = () => {
                         {meta.logos.map((logoMeta) => {
                           const logoUrl = settings.logos[logoMeta.key] || '';
                           return (
-                            <div key={logoMeta.key} className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-700 flex flex-col justify-between">
+                            <div key={logoMeta.key} className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[12px] font-bold text-slate-700 dark:text-slate-200">{logoMeta.label}</span>
+                                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{logoMeta.label}</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 mb-3">{logoMeta.description}</p>
+                                <p className="text-xs text-slate-400 mb-3">{logoMeta.description}</p>
                               </div>
 
                               <div className="flex items-center gap-4">
@@ -257,14 +257,14 @@ const LogoSettings = () => {
                                   ) : (
                                     <div className="text-center">
                                       <ImageIcon className="w-5 h-5 mx-auto text-slate-300 dark:text-slate-600" />
-                                      <span className="text-[9px] text-slate-400 block mt-1">No Logo</span>
+                                      <span className="text-xs text-slate-400 block mt-1">No Logo</span>
                                     </div>
                                   )}
                                 </div>
 
                                 {/* Actions */}
                                 <div className="flex-1 flex gap-2">
-                                  <label className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-indigo-600/30 bg-indigo-50 hover:bg-indigo-100/50 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold cursor-pointer transition-all active:scale-95 ${
+                                  <label className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-indigo-600/30 bg-indigo-50 hover:bg-indigo-100/50 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 text-indigo-600 dark:text-indigo-400 text-xs font-bold cursor-pointer transition-all active:scale-95 ${
                                     uploading[`${logoMeta.key}_logo`] ? 'opacity-50 pointer-events-none' : ''
                                   }`}>
                                     {uploading[`${logoMeta.key}_logo`] ? (
@@ -298,10 +298,10 @@ const LogoSettings = () => {
                       </div>
 
                       {/* Favicon Upload Card */}
-                      <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-700">
+                      <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[12px] font-bold text-slate-600 dark:text-slate-300">Module Favicon</span>
-                          <span className="text-[10px] text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Module Favicon</span>
+                          <span className="text-xs text-slate-400">SVG/ICO, equal dimensions (e.g. 64x64)</span>
                         </div>
 
                         <div className="flex items-center gap-4">
@@ -312,14 +312,14 @@ const LogoSettings = () => {
                             ) : (
                               <div className="text-center">
                                 <ImageIcon className="w-4 h-4 mx-auto text-slate-300 dark:text-slate-600" />
-                                <span className="text-[9px] text-slate-400 block mt-1">No Icon</span>
+                                <span className="text-xs text-slate-400 block mt-1">No Icon</span>
                               </div>
                             )}
                           </div>
 
                           {/* Actions */}
                           <div className="flex-1 flex gap-2">
-                            <label className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-indigo-600/30 bg-indigo-50 hover:bg-indigo-100/50 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold cursor-pointer transition-all active:scale-95 ${
+                            <label className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-indigo-600/30 bg-indigo-50 hover:bg-indigo-100/50 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 text-indigo-600 dark:text-indigo-400 text-xs font-bold cursor-pointer transition-all active:scale-95 ${
                               uploading[`${key}_favicon`] ? 'opacity-50 pointer-events-none' : ''
                             }`}>
                               {uploading[`${key}_favicon`] ? (
@@ -355,11 +355,11 @@ const LogoSettings = () => {
            </div>
 
            {/* Save Button */}
-           <div className="mt-8 flex justify-end pt-6 border-t border-slate-100 dark:border-slate-700/50">
+           <div className="mt-8 flex justify-end pt-6 border-t border-slate-200 dark:border-slate-700/50">
               <button 
                 onClick={handleUpdate}
                 disabled={saving}
-                className="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-3 rounded-lg text-[14px] font-black shadow-lg flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
+                className="bg-indigo-600 dark:bg-indigo-500 text-white px-6 py-3 rounded-lg text-sm font-bold shadow-sm flex items-center justify-center gap-2 hover:bg-indigo-700 dark:hover:bg-indigo-600 active:scale-95 transition-all disabled:opacity-50"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 {saving ? "Saving Changes..." : "Save Branding Settings"}

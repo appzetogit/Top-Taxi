@@ -19,7 +19,7 @@ import api from '../../../../shared/api/axiosInstance';
 import { adminService } from '../../services/adminService';
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all focus:border-primary-orange/40 focus:ring-2 focus:ring-primary-orange/10';
-const labelClass = 'mb-2 block text-[12px] font-bold text-slate-700';
+const labelClass = 'mb-2 block text-xs font-bold text-slate-700';
 
 const defaultFormData = {
   name: '',
@@ -362,7 +362,7 @@ const GoodsTypes = ({ mode }) => {
 
   if (!isEditor) {
     return (
-      <div className="min-h-screen bg-[#f6f7fb] p-6 lg:p-8">
+      <div className="min-h-screen bg-slate-50 p-6 lg:p-6">
         <div className="mb-6">
           <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-400">
             <span>Pricing</span>
@@ -390,8 +390,8 @@ const GoodsTypes = ({ mode }) => {
           </div>
         ) : null}
 
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-100 p-5">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 p-5">
             <div className="relative max-w-sm">
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -408,10 +408,10 @@ const GoodsTypes = ({ mode }) => {
             <table className="w-full text-left">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Name</th>
-                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Compatible With</th>
-                  <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Status</th>
-                  <th className="px-6 py-4 text-right text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Action</th>
+                  <th className="px-6 py-4 text-xs font-bold tracking-wide text-slate-500">Name</th>
+                  <th className="px-6 py-4 text-xs font-bold tracking-wide text-slate-500">Compatible With</th>
+                  <th className="px-6 py-4 text-xs font-bold tracking-wide text-slate-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-bold tracking-wide text-slate-500">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -424,10 +424,10 @@ const GoodsTypes = ({ mode }) => {
                     <td colSpan={4} className="px-6 py-20 text-center text-sm text-slate-400">No goods types found.</td>
                   </tr>
                 ) : filteredGoods.map((item) => (
-                  <tr key={item.id} className="border-t border-slate-100">
+                  <tr key={item.id} className="border-t border-slate-200">
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50">
                           {item.icon ? (
                             <img src={item.icon} alt={item.name} className="h-10 w-10 object-contain" />
                           ) : (
@@ -472,7 +472,7 @@ const GoodsTypes = ({ mode }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f7fb] p-6 lg:p-8">
+    <div className="min-h-screen bg-slate-50 p-6 lg:p-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-400">
@@ -500,8 +500,8 @@ const GoodsTypes = ({ mode }) => {
         </div>
       ) : null}
 
-      <form onSubmit={handleSave} className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
-        <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-2 lg:p-8">
+      <form onSubmit={handleSave} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-2 lg:p-6">
           <div>
             <label className={labelClass}>Goods Type Name *</label>
             <input
@@ -528,7 +528,7 @@ const GoodsTypes = ({ mode }) => {
 
           <div className="lg:col-span-2">
             <label className={labelClass}>Available For *</label>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
               {loading ? (
                 <p className="text-sm text-slate-400">Loading vehicle types...</p>
               ) : availableForOptions.length ? (
@@ -563,14 +563,14 @@ const GoodsTypes = ({ mode }) => {
 
           <div className="lg:col-span-2">
             <label className={labelClass}>Weight Slots &amp; Extra Price</label>
-            <div className="space-y-3 rounded-2xl border border-slate-200 p-5">
-              <p className="text-[12px] text-slate-500">
+            <div className="space-y-3 rounded-xl border border-slate-200 p-5">
+              <p className="text-xs text-slate-500">
                 The customer picks one of these weights for this goods type. The price is added on top of the
                 selected vehicle's normal fare (for example 0 to 2 kg, price 10 adds Rs 10).
               </p>
 
               {formData.weight_slots.length ? (
-                <div className="hidden grid-cols-[1.4fr_1fr_1fr_1fr_auto] gap-3 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 md:grid">
+                <div className="hidden grid-cols-[1.4fr_1fr_1fr_1fr_auto] gap-3 px-1 text-xs font-bold tracking-wide text-slate-400 md:grid">
                   <span>Label (optional)</span>
                   <span>From (kg)</span>
                   <span>To (kg)</span>
@@ -629,7 +629,7 @@ const GoodsTypes = ({ mode }) => {
               <button
                 type="button"
                 onClick={addSlot}
-                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2.5 text-[12px] font-bold text-slate-600 transition hover:border-primary-orange/50 hover:text-primary-orange"
+                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:border-primary-orange/50 hover:text-primary-orange"
               >
                 <Plus size={15} />
                 Add weight slot
@@ -639,20 +639,20 @@ const GoodsTypes = ({ mode }) => {
 
           <div className="lg:col-span-2">
             <label className={labelClass}>Goods Icon</label>
-            <div className="flex flex-col gap-5 rounded-2xl border border-slate-200 p-5 lg:flex-row lg:items-center">
-              <div className="flex h-36 w-full max-w-[220px] items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50">
+            <div className="flex flex-col gap-5 rounded-xl border border-slate-200 p-5 lg:flex-row lg:items-center">
+              <div className="flex h-36 w-full max-w-[220px] items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-slate-200 bg-slate-50">
                 {previewIcon ? (
                   <img src={previewIcon} alt="Goods type preview" className="h-full w-full object-contain p-4" />
                 ) : (
                   <div className="text-center text-slate-400">
                     <Package size={28} className="mx-auto mb-2" />
-                    <p className="text-[11px] font-semibold uppercase tracking-wider">No Icon</p>
+                    <p className="text-xs font-semibold tracking-wide">No Icon</p>
                   </div>
                 )}
               </div>
 
               <div className="flex-1 space-y-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2e3c78] px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-white transition hover:bg-[#24305f]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2e3c78] px-4 py-3 text-xs font-bold tracking-wide text-white transition hover:bg-[#24305f]">
                   <Upload size={15} />
                   Upload Icon
                   <input
@@ -662,12 +662,12 @@ const GoodsTypes = ({ mode }) => {
                     onChange={(e) => updateForm('iconFile', e.target.files?.[0] || null)}
                   />
                 </label>
-                <p className="text-[11px] text-slate-500">Upload a simple square icon for the admin and app listing screens.</p>
+                <p className="text-xs text-slate-500">Upload a simple square icon for the admin and app listing screens.</p>
                 {(formData.icon || formData.iconFile) ? (
                   <button
                     type="button"
                     onClick={() => setFormData((current) => ({ ...current, icon: '', iconFile: null }))}
-                    className="text-[11px] font-semibold text-rose-500 transition-colors hover:text-rose-600"
+                    className="text-xs font-semibold text-rose-500 transition-colors hover:text-rose-600"
                   >
                     Remove current icon
                   </button>
@@ -677,8 +677,8 @@ const GoodsTypes = ({ mode }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 border-t border-slate-100 bg-slate-50/50 p-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div className="flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3">
+        <div className="grid grid-cols-1 gap-4 border-t border-slate-200 bg-slate-50/50 p-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="flex items-start gap-3 rounded-xl bg-amber-50 px-4 py-3">
             <Info size={16} className="mt-0.5 shrink-0 text-amber-600" />
             <p className="text-sm text-amber-800">
               Assign each goods type only to compatible vehicle categories so dispatch and pricing stay consistent.

@@ -136,7 +136,7 @@ const RichTextEditor = ({ value, onChange }) => {
           ref={editorRef}
           contentEditable
           onInput={(e) => onChange(e.currentTarget.innerHTML)}
-          className="w-full min-h-[300px] p-6 text-sm text-slate-800 bg-white outline-none focus:ring-0 overflow-y-auto prose max-w-none prose-slate prose-headings:font-black prose-p:leading-relaxed"
+          className="w-full min-h-[300px] p-6 text-sm text-slate-800 bg-white outline-none focus:ring-0 overflow-y-auto prose max-w-none prose-slate prose-headings:font-bold prose-p:leading-relaxed"
           style={{ minHeight: '300px' }}
         />
       )}
@@ -147,12 +147,12 @@ const RichTextEditor = ({ value, onChange }) => {
 const SectionCard = ({ title, children, subtitle }) => (
   <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-8">
     {title && (
-      <div className="px-8 py-5 border-b border-gray-100 bg-gray-50/30">
-        <h3 className="text-[13px] font-bold text-gray-700 uppercase tracking-tight">{title}</h3>
+      <div className="px-6 py-5 border-b border-slate-200 bg-gray-50/30">
+        <h3 className="text-sm font-bold text-gray-700 tracking-tight">{title}</h3>
         {subtitle && <p className="text-xs text-gray-400 mt-1 font-medium italic">{subtitle}</p>}
       </div>
     )}
-    <div className="p-8">
+    <div className="p-6">
       {children}
     </div>
   </div>
@@ -169,7 +169,7 @@ const InputField = ({ label, name, value, onChange, placeholder, info, type = "t
       placeholder={placeholder}
       className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors shadow-sm"
     />
-    {info && <p className="text-[10px] text-gray-400 italic mt-1">{info}</p>}
+    {info && <p className="text-xs text-gray-400 italic mt-1">{info}</p>}
   </div>
 );
 
@@ -403,7 +403,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans pb-20">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans pb-20">
       {/* Header Block */}
       <div className="mb-8 max-w-6xl mx-auto">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
@@ -416,7 +416,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-gray-900">Website Pages</h1>
-            <p className="text-gray-400 font-bold text-[11px] mt-1 uppercase tracking-widest leading-none">About Us, Careers, Newsroom, Terms, Privacy and refund policies</p>
+            <p className="text-gray-400 font-bold text-xs mt-1 tracking-wide leading-none">About Us, Careers, Newsroom, Terms, Privacy and refund policies</p>
           </div>
           <button onClick={() => navigate('/taxi/admin/dashboard')} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm">
             <ArrowLeft size={16} /> Back to Dashboard
@@ -424,7 +424,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8">
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-6">
 
         {/* Navigation Tabs */}
         <div className="w-full lg:w-64 shrink-0 space-y-2">
@@ -436,20 +436,20 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
               onClick={() => setActiveTab(tab.id)}
               className={`w-full flex items-center justify-between p-3.5 rounded-xl transition-all border ${activeTab === tab.id
                   ? 'bg-black text-white border-black shadow-lg shadow-black/10'
-                  : 'bg-white text-gray-600 hover:bg-gray-50 border-gray-100 shadow-sm'
+                  : 'bg-white text-gray-600 hover:bg-gray-50 border-slate-200 shadow-sm'
                 }`}
             >
-              <div className="flex items-center gap-3 font-bold text-[13px]">
+              <div className="flex items-center gap-3 font-bold text-sm">
                 {tab.icon} {tab.label}
               </div>
             </button>
           ))}
 
           <div className="mt-8 p-4 bg-amber-50/50 border border-amber-200/50 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-[#C5902A] font-bold text-[12px] uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[#C5902A] font-bold text-xs tracking-wide">
               <Globe size={16} /> Live Sync
             </div>
-            <p className="text-[11px] font-semibold text-amber-800 leading-relaxed">
+            <p className="text-xs font-semibold text-amber-800 leading-relaxed">
               These pages open from the app and website links (About, Careers, Newsroom, Terms, Privacy, Refund). The website's home page is edited in <a href="/admin/master/website-landing" className="underline font-bold text-amber-900">Master &gt; Website Landing Page</a>.
             </p>
           </div>
@@ -463,7 +463,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
               <div className="space-y-6">
 
                 {/* Policy Page selector tabs */}
-                <div className="flex flex-wrap gap-2 border-b border-gray-100 pb-4">
+                <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
                   {[
                     { id: 'about_us', label: 'About Us' },
                     { id: 'careers', label: 'Careers' },
@@ -478,7 +478,7 @@ const LandingPageSettings = ({ defaultTab = 'general', defaultPage = 'about_us' 
                       type="button"
                       onClick={() => setActivePage(page.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${activePage === page.id
-                          ? 'bg-indigo-50 text-indigo-600 border-indigo-200 font-black'
+                          ? 'bg-indigo-50 text-indigo-600 border-indigo-200 font-bold'
                           : 'bg-white text-gray-500 hover:text-gray-700 border-gray-200'
                         }`}
                     >

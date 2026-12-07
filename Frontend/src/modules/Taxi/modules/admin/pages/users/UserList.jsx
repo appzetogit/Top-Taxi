@@ -178,7 +178,7 @@ const UserList = () => {
   }
 
   return (
-    <div className="p-6 lg:p-8 bg-gray-50 min-h-screen">
+    <div className="p-6 lg:p-6 bg-gray-50 min-h-screen">
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
         <span>Users</span>
@@ -240,7 +240,7 @@ const UserList = () => {
         <div className="overflow-x-auto overflow-y-visible">
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
+              <tr className="bg-gray-50 border-b border-slate-200">
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">User</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">Gender</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">Mobile</th>
@@ -290,7 +290,7 @@ const UserList = () => {
           </table>
         </div>
         {!isLoading && (
-          <div className="border-t border-gray-100 px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-gray-500">
+          <div className="border-t border-slate-200 px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-gray-500">
             <span>Showing {showingFrom} to {showingTo} of {totalEntries} entries</span>
             <div className="flex items-center gap-2">
               <button

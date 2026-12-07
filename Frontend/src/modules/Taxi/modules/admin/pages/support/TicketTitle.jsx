@@ -114,7 +114,7 @@ const TicketTitle = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-1.5 text-xs text-gray-400">
           <span>Support Management</span>
@@ -134,7 +134,7 @@ const TicketTitle = () => {
 
       <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
         <form onSubmit={submitForm} className="rounded-xl border border-gray-200 bg-white p-6">
-          <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
+          <div className="mb-6 flex items-center gap-3 border-b border-slate-200 pb-4">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
               <Plus size={18} />
             </div>
@@ -205,7 +205,7 @@ const TicketTitle = () => {
         </form>
 
         <div className="rounded-xl border border-gray-200 bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
             <h3 className="text-sm font-semibold text-gray-900">Ticket Title List</h3>
             <input
               value={search}
@@ -218,7 +218,7 @@ const TicketTitle = () => {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50">
+                <tr className="border-b border-slate-200 bg-gray-50">
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Title</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">User Type</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500">Status</th>
@@ -240,7 +240,7 @@ const TicketTitle = () => {
                   </tr>
                 ) : (
                   filteredRows.map((row) => (
-                    <tr key={row.id} className="border-b border-gray-50 last:border-b-0">
+                    <tr key={row.id} className="border-b border-slate-200 last:border-b-0">
                       <td className="px-4 py-3 text-sm font-medium text-gray-900">{row.title}</td>
                       <td className="px-4 py-3 text-sm text-gray-600">{row.userType}</td>
                       <td className="px-4 py-3">

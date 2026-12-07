@@ -42,9 +42,9 @@ const AMENITY_OPTIONS = [
 ];
 
 const fieldClassName =
-  'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
+  'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5';
 
-const labelClassName = 'mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400';
+const labelClassName = 'mb-2 block text-xs font-bold tracking-wide text-slate-400';
 
 const statusTone = {
   active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -136,7 +136,7 @@ const SeatCell = ({ cell, onToggle }) => {
     <button
       type="button"
       onClick={onToggle}
-      className={`relative flex items-center justify-center border text-[10px] font-black tracking-wider transition ${
+      className={`relative flex items-center justify-center border text-xs font-bold tracking-wide transition ${
         isBlocked
           ? 'border-rose-200 bg-rose-50 text-rose-500'
           : isSleeper
@@ -168,13 +168,13 @@ const SeatDeckPreview = ({ title, deckRows, onToggleSeat }) => {
   if (!deckRows?.length) return null;
 
   return (
-    <div className="rounded-[28px] border border-slate-200 bg-slate-50/70 p-4 shadow-inner">
+    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 shadow-inner">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h4 className="text-sm font-bold text-slate-900">{title}</h4>
-          <p className="text-[10px] font-medium text-slate-500">Click any seat to block or reopen it.</p>
+          <p className="text-xs font-medium text-slate-500">Click any seat to block or reopen it.</p>
         </div>
-        <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+        <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold tracking-wide text-slate-400">
           Coach View
         </div>
       </div>
@@ -718,11 +718,11 @@ const BusServiceManager = ({
   };
 
   return (
-    <div className="space-y-5 sm:space-y-8">
-      <section className="rounded-3xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-200 sm:p-8">
+    <div className="space-y-5 sm:space-y-6">
+      <section className="food-hero rounded-xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-200 sm:p-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold tracking-wide text-slate-300">
               <Bus size={14} />
               {badgeLabel}
             </div>
@@ -736,7 +736,7 @@ const BusServiceManager = ({
             <button
               type="button"
               onClick={handleCreateNew}
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-black text-slate-900 shadow-lg transition hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-lg transition hover:-translate-y-0.5"
             >
               <Plus size={16} />
               New Bus
@@ -744,7 +744,7 @@ const BusServiceManager = ({
             <button
               type="button"
               onClick={handleDuplicate}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-black text-white transition hover:bg-white/15"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15"
             >
               <CopyPlus size={16} />
               Duplicate
@@ -753,22 +753,22 @@ const BusServiceManager = ({
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Capacity</p>
+          <div className="rounded-xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
+            <p className="text-xs font-bold tracking-wide text-slate-400">Total Capacity</p>
             <div className="mt-3 flex items-end justify-between">
               <p className="text-3xl font-bold">{totalSeats}</p>
               <Armchair className="text-slate-500" size={24} />
             </div>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stops Configured</p>
+          <div className="rounded-xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
+            <p className="text-xs font-bold tracking-wide text-slate-400">Stops Configured</p>
             <div className="mt-3 flex items-end justify-between">
               <p className="text-3xl font-bold">{totalStops}</p>
               <Route className="text-slate-500" size={24} />
             </div>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Schedules</p>
+          <div className="rounded-xl bg-white/5 p-4 backdrop-blur-sm border border-white/10">
+            <p className="text-xs font-bold tracking-wide text-slate-400">Schedules</p>
             <div className="mt-3 flex items-end justify-between">
               <p className="text-3xl font-bold">{totalSchedules}</p>
               <CalendarDays className="text-slate-500" size={24} />
@@ -778,17 +778,17 @@ const BusServiceManager = ({
       </section>
 
       {currentMode === 'list' ? (
-      <section className="rounded-[32px] border border-slate-100 bg-white p-5 shadow-sm sm:p-8">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <h2 className="text-xl font-black tracking-tight text-slate-900">Bus Services</h2>
+            <h2 className="text-xl font-bold tracking-tight text-slate-900">Bus Services</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">Manage coaches, routes, assigned drivers, pricing and schedules.</p>
           </div>
 
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="flex items-center gap-3 text-sm font-semibold text-slate-400">
               <span>show</span>
-              <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-900">
+              <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900">
                 {filteredCatalog.length}
               </div>
               <span>entries</span>
@@ -797,7 +797,7 @@ const BusServiceManager = ({
             <div className="relative">
               <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
-                className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5 md:w-80"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-400/5 md:w-80"
                 placeholder="Search buses"
                 value={catalogSearch}
                 onChange={(event) => setCatalogSearch(event.target.value)}
@@ -807,7 +807,7 @@ const BusServiceManager = ({
             <button
               type="button"
               onClick={handleCreateNew}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5"
             >
               <Plus size={16} />
               Add Bus Service
@@ -817,46 +817,46 @@ const BusServiceManager = ({
 
         <div className="mt-8 space-y-3 md:hidden">
           {isLoadingCatalog ? (
-            <div className="rounded-[24px] border border-slate-100 bg-white px-5 py-8 text-center text-sm font-bold text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center text-sm font-bold text-slate-400">
               Loading bus services...
             </div>
           ) : filteredCatalog.length === 0 ? (
-            <div className="rounded-[24px] border border-slate-100 bg-white px-5 py-8 text-center text-sm font-bold text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center text-sm font-bold text-slate-400">
               {emptyLabel}
             </div>
           ) : (
             filteredCatalog.map((bus) => (
-              <div key={`mobile-catalog-${bus.id}`} className="rounded-[24px] border border-slate-100 bg-white p-4 shadow-sm">
+              <div key={`mobile-catalog-${bus.id}`} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-base font-black text-slate-900">{bus.busName || 'Untitled Bus'}</p>
+                    <p className="truncate text-base font-bold text-slate-900">{bus.busName || 'Untitled Bus'}</p>
                     <p className="mt-1 truncate text-sm font-semibold text-slate-500">{bus.operatorName || 'Operator not set'}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider ${statusTone[bus.status] || statusTone.draft}`}>
+                  <span className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${statusTone[bus.status] || statusTone.draft}`}>
                     {bus.status || 'draft'}
                   </span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-slate-400">Route</p>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Route</p>
                     <p className="mt-1 text-xs font-bold text-slate-900">{bus.route?.originCity || 'Origin'} to {bus.route?.destinationCity || 'Destination'}</p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-slate-400">Fare</p>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Fare</p>
                     <p className="mt-1 text-xs font-bold text-slate-900">Rs {bus.seatPrice || 0}</p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-slate-400">Commission / Tax</p>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Commission / Tax</p>
                     <p className="mt-1 text-xs font-bold text-slate-900">
                       {bus.adminCommissionPercentage || 0}% / {bus.serviceTaxPercentage || 0}%
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-slate-400">Driver</p>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Driver</p>
                     <p className="mt-1 text-xs font-bold text-slate-900">{bus.driverName || 'Not assigned'}</p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-3 py-2.5">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-slate-400">Seats</p>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Seats</p>
                     <p className="mt-1 text-xs font-bold text-slate-900">{countTotalSeats(bus.blueprint)}</p>
                   </div>
                 </div>
@@ -864,14 +864,14 @@ const BusServiceManager = ({
                   <button
                     type="button"
                     onClick={() => openEditView(bus.id)}
-                    className="flex-1 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-black text-white"
+                    className="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => openDetailView(bus.id)}
-                    className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-700"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700"
                   >
                     View
                   </button>
@@ -881,8 +881,8 @@ const BusServiceManager = ({
           )}
         </div>
 
-        <div className="mt-8 hidden overflow-hidden rounded-[28px] border border-slate-100 md:block">
-          <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1fr)_120px_120px_170px] gap-4 bg-slate-100 px-6 py-5 text-sm font-black text-slate-700">
+        <div className="mt-8 hidden overflow-hidden rounded-xl border border-slate-200 md:block">
+          <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1fr)_120px_120px_170px] gap-4 bg-slate-100 px-6 py-5 text-sm font-bold text-slate-700">
             <p>Name</p>
             <p>Driver</p>
             <p>Route</p>
@@ -907,39 +907,39 @@ const BusServiceManager = ({
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-lg font-black text-slate-900">{bus.busName || 'Untitled Bus'}</p>
+                      <p className="truncate text-lg font-bold text-slate-900">{bus.busName || 'Untitled Bus'}</p>
                       <p className="mt-2 truncate text-sm font-semibold text-slate-500">{bus.operatorName || 'Operator not set'}</p>
-                      <p className="mt-1 truncate text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mt-1 truncate text-xs font-bold tracking-wide text-slate-400">
                         {bus.serviceNumber || 'No service number'} | {bus.registrationNumber || 'No registration'}
                       </p>
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-base font-black text-slate-900">{bus.driverName || 'Driver not assigned'}</p>
+                      <p className="truncate text-base font-bold text-slate-900">{bus.driverName || 'Driver not assigned'}</p>
                       <p className="mt-2 text-sm font-semibold text-slate-500">{bus.driverPhone || 'No phone added'}</p>
-                      <p className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-400">{countTotalSeats(bus.blueprint)} seats</p>
+                      <p className="mt-2 text-xs font-bold tracking-wide text-slate-400">{countTotalSeats(bus.blueprint)} seats</p>
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-base font-black text-slate-900">
+                      <p className="truncate text-base font-bold text-slate-900">
                         {bus.route?.originCity || 'Origin'} to {bus.route?.destinationCity || 'Destination'}
                       </p>
                       <p className="mt-2 truncate text-sm font-semibold text-slate-500">{bus.route?.routeName || 'Route not set'}</p>
                     </div>
 
                     <div>
-                      <p className="text-base font-black text-slate-900">Rs {bus.seatPrice || 0}</p>
+                      <p className="text-base font-bold text-slate-900">Rs {bus.seatPrice || 0}</p>
                       <p className="mt-2 text-sm font-semibold text-slate-500">{bus.fareCurrency || 'INR'}</p>
-                      <p className="mt-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mt-2 text-xs font-bold tracking-wide text-slate-400">
                         {bus.adminCommissionPercentage || 0}% commission
                       </p>
-                      <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mt-1 text-xs font-bold tracking-wide text-slate-400">
                         {bus.serviceTaxPercentage || 0}% tax
                       </p>
                     </div>
 
                     <div className="flex items-center">
-                      <span className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-wider ${statusTone[bus.status] || statusTone.draft}`}>
+                      <span className={`rounded-full border px-4 py-2 text-xs font-bold tracking-wide ${statusTone[bus.status] || statusTone.draft}`}>
                         {bus.status || 'draft'}
                       </span>
                     </div>
@@ -948,7 +948,7 @@ const BusServiceManager = ({
                       <button
                         type="button"
                         onClick={() => openEditView(bus.id)}
-                        className={`inline-flex h-11 items-center justify-center rounded-2xl px-4 text-sm font-black transition ${
+                        className={`inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-bold transition ${
                           active
                             ? 'bg-slate-900 text-white'
                             : 'border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100'
@@ -959,7 +959,7 @@ const BusServiceManager = ({
                       <button
                         type="button"
                         onClick={() => openDetailView(bus.id)}
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
                       >
                         <Eye size={16} />
                         View Details
@@ -975,11 +975,11 @@ const BusServiceManager = ({
       ) : null}
 
       {currentMode === 'details' && detailBus ? (
-        <section className="space-y-6 rounded-[32px] border border-slate-100 bg-white p-5 shadow-sm sm:p-8">
+        <section className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.28em] text-slate-400">Bus Details</p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900">{detailBus.busName || 'Untitled Bus'}</h2>
+              <p className="text-xs font-bold tracking-wide text-slate-400">Bus Details</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{detailBus.busName || 'Untitled Bus'}</h2>
               <p className="mt-2 text-sm font-semibold text-slate-500">
                 {detailBus.operatorName || 'Operator'} | {detailBus.serviceNumber || 'No service number'} | {detailBus.registrationNumber || 'No registration'}
               </p>
@@ -989,14 +989,14 @@ const BusServiceManager = ({
               <button
                 type="button"
                 onClick={openListView}
-                className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-700 transition hover:bg-slate-50"
+                className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
               >
                 Back To List
               </button>
               <button
                 type="button"
                 onClick={() => openEditView(detailBus.id)}
-                className="rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
+                className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5"
               >
                 Edit Bus
               </button>
@@ -1005,36 +1005,36 @@ const BusServiceManager = ({
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="space-y-6">
-              <div className="rounded-[28px] border border-slate-200 bg-slate-50/70 p-5">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Route Overview</p>
-                <h3 className="mt-3 text-xl font-black text-slate-900">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+                <p className="text-xs font-bold tracking-wide text-slate-400">Route Overview</p>
+                <h3 className="mt-3 text-xl font-bold text-slate-900">
                   {detailBus.route?.originCity || 'Origin'} to {detailBus.route?.destinationCity || 'Destination'}
                 </h3>
                 <p className="mt-1 text-sm font-semibold text-slate-500">{detailBus.route?.routeName || 'Route name not configured'}</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl bg-white px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Distance</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{detailBus.route?.distanceKm || 'N/A'}</p>
+                  <div className="rounded-xl bg-white px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Distance</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{detailBus.route?.distanceKm || 'N/A'}</p>
                   </div>
-                  <div className="rounded-2xl bg-white px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Duration</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{detailBus.route?.durationHours || 'N/A'}</p>
+                  <div className="rounded-xl bg-white px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Duration</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{detailBus.route?.durationHours || 'N/A'}</p>
                   </div>
-                  <div className="rounded-2xl bg-white px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Stops</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{detailBus.route?.stops?.length || 0}</p>
+                  <div className="rounded-xl bg-white px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Stops</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{detailBus.route?.stops?.length || 0}</p>
                   </div>
                 </div>
                 <div className="mt-5 space-y-3">
                   {(detailBus.route?.stops || []).map((stop, index) => (
-                    <div key={stop.id || `${detailBus.id}-stop-${index}`} className="rounded-2xl bg-white px-4 py-3">
+                    <div key={stop.id || `${detailBus.id}-stop-${index}`} className="rounded-xl bg-white px-4 py-3">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-sm font-black text-slate-900">{stop.city || 'City not set'}</p>
+                          <p className="text-sm font-bold text-slate-900">{stop.city || 'City not set'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-500">{stop.pointName || 'Point not set'}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">{stop.stopType || 'stop'}</p>
+                          <p className="text-xs font-bold tracking-wide text-slate-400">{stop.stopType || 'stop'}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-500">{stop.arrivalTime || '--:--'} | {stop.departureTime || '--:--'}</p>
                         </div>
                       </div>
@@ -1044,30 +1044,30 @@ const BusServiceManager = ({
               </div>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-                  <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Policies</p>
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Policies</p>
                   <div className="mt-4 space-y-4">
                     <div>
-                      <p className="text-xs font-black uppercase tracking-wider text-slate-500">Boarding</p>
+                      <p className="text-xs font-bold tracking-wide text-slate-500">Boarding</p>
                       <p className="mt-1 text-sm font-semibold text-slate-700">{detailBus.boardingPolicy || 'Not set'}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-black uppercase tracking-wider text-slate-500">Cancellation</p>
+                      <p className="text-xs font-bold tracking-wide text-slate-500">Cancellation</p>
                       <p className="mt-1 text-sm font-semibold text-slate-700">{detailBus.cancellationPolicy || 'Not set'}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-black uppercase tracking-wider text-slate-500">Luggage</p>
+                      <p className="text-xs font-bold tracking-wide text-slate-500">Luggage</p>
                       <p className="mt-1 text-sm font-semibold text-slate-700">{detailBus.luggagePolicy || 'Not set'}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-                  <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Amenities</p>
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Amenities</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {(detailBus.amenities || []).length > 0 ? (
                       detailBus.amenities.map((amenity) => (
-                        <span key={amenity} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-black text-slate-700">
+                        <span key={amenity} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700">
                           {amenity}
                         </span>
                       ))
@@ -1080,82 +1080,82 @@ const BusServiceManager = ({
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-[28px] border border-slate-200 bg-slate-900 p-5 text-white">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Coach Summary</p>
+              <div className="food-hero rounded-xl border border-slate-200 bg-slate-900 p-5 text-white">
+                <p className="text-xs font-bold tracking-wide text-slate-400">Coach Summary</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Coach Type</p>
-                    <p className="mt-1 text-sm font-black">{detailBus.coachType || 'N/A'}</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Coach Type</p>
+                    <p className="mt-1 text-sm font-bold">{detailBus.coachType || 'N/A'}</p>
                   </div>
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Category</p>
-                    <p className="mt-1 text-sm font-black">{detailBus.busCategory || 'N/A'}</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Category</p>
+                    <p className="mt-1 text-sm font-bold">{detailBus.busCategory || 'N/A'}</p>
                   </div>
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Seat Capacity</p>
-                    <p className="mt-1 text-sm font-black">{countTotalSeats(detailBus.blueprint)}</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Seat Capacity</p>
+                    <p className="mt-1 text-sm font-bold">{countTotalSeats(detailBus.blueprint)}</p>
                   </div>
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Fare</p>
-                    <p className="mt-1 text-sm font-black">Rs {detailBus.seatPrice || 0} {detailBus.fareCurrency || 'INR'}</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Fare</p>
+                    <p className="mt-1 text-sm font-bold">Rs {detailBus.seatPrice || 0} {detailBus.fareCurrency || 'INR'}</p>
                   </div>
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Commission</p>
-                    <p className="mt-1 text-sm font-black">{detailBus.adminCommissionPercentage || 0}%</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Commission</p>
+                    <p className="mt-1 text-sm font-bold">{detailBus.adminCommissionPercentage || 0}%</p>
                   </div>
-                  <div className="rounded-2xl bg-white/10 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Service Tax</p>
-                    <p className="mt-1 text-sm font-black">{detailBus.serviceTaxPercentage || 0}%</p>
+                  <div className="rounded-xl bg-white/10 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Service Tax</p>
+                    <p className="mt-1 text-sm font-bold">{detailBus.serviceTaxPercentage || 0}%</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Driver Assignment</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-bold tracking-wide text-slate-400">Driver Assignment</p>
                 <div className="mt-4 space-y-3">
-                  <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Driver Name</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{detailBus.driverName || 'Not assigned'}</p>
+                  <div className="rounded-xl bg-slate-50 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Driver Name</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{detailBus.driverName || 'Not assigned'}</p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 px-4 py-3">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Driver Phone</p>
-                    <p className="mt-1 text-sm font-black text-slate-900">{detailBus.driverPhone || 'Not assigned'}</p>
+                  <div className="rounded-xl bg-slate-50 px-4 py-3">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Driver Phone</p>
+                    <p className="mt-1 text-sm font-bold text-slate-900">{detailBus.driverPhone || 'Not assigned'}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Schedules</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-bold tracking-wide text-slate-400">Schedules</p>
                 <div className="mt-4 space-y-3">
                   {(detailBus.schedules || []).map((schedule, index) => (
-                    <div key={schedule.id || `${detailBus.id}-schedule-${index}`} className="rounded-2xl bg-slate-50 px-4 py-3">
+                    <div key={schedule.id || `${detailBus.id}-schedule-${index}`} className="rounded-xl bg-slate-50 px-4 py-3">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-sm font-black text-slate-900">{schedule.label || `Schedule ${index + 1}`}</p>
+                          <p className="text-sm font-bold text-slate-900">{schedule.label || `Schedule ${index + 1}`}</p>
                           <p className="mt-1 text-xs font-semibold text-slate-500">{schedule.departureTime || '--:--'} to {schedule.arrivalTime || '--:--'}</p>
                         </div>
-                        <span className={`rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-wider ${statusTone[schedule.status] || statusTone.draft}`}>
+                        <span className={`rounded-full border px-2 py-1 text-xs font-bold tracking-wide ${statusTone[schedule.status] || statusTone.draft}`}>
                           {schedule.status || 'draft'}
                         </span>
                       </div>
-                      <p className="mt-3 text-[11px] font-semibold text-slate-500">{(schedule.activeDays || []).join(', ') || 'No active days'}</p>
+                      <p className="mt-3 text-xs font-semibold text-slate-500">{(schedule.activeDays || []).join(', ') || 'No active days'}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Cancellation Slabs</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-bold tracking-wide text-slate-400">Cancellation Slabs</p>
                 <div className="mt-4 space-y-3">
                   {(detailBus.cancellationRules || []).length > 0 ? (
                     detailBus.cancellationRules.map((rule, index) => (
-                      <div key={rule.id || `${detailBus.id}-cancel-${index}`} className="rounded-2xl bg-slate-50 px-4 py-3">
+                      <div key={rule.id || `${detailBus.id}-cancel-${index}`} className="rounded-xl bg-slate-50 px-4 py-3">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="text-sm font-black text-slate-900">{rule.label || `Slab ${index + 1}`}</p>
+                            <p className="text-sm font-bold text-slate-900">{rule.label || `Slab ${index + 1}`}</p>
                             <p className="mt-1 text-xs font-semibold text-slate-500">{rule.hoursBeforeDeparture ?? 0} hours before departure</p>
                           </div>
-                          <p className="text-xs font-black uppercase tracking-wider text-slate-500">
+                          <p className="text-xs font-bold tracking-wide text-slate-500">
                             {rule.refundType === 'percentage'
                               ? `${rule.refundValue ?? 0}% refund`
                               : rule.refundType === 'fixed'
@@ -1163,7 +1163,7 @@ const BusServiceManager = ({
                                 : 'No refund'}
                           </p>
                         </div>
-                        <p className="mt-3 text-[11px] font-semibold text-slate-500">{rule.notes || 'No extra notes.'}</p>
+                        <p className="mt-3 text-xs font-semibold text-slate-500">{rule.notes || 'No extra notes.'}</p>
                       </div>
                     ))
                   ) : (
@@ -1177,35 +1177,35 @@ const BusServiceManager = ({
       ) : null}
 
       {currentMode === 'edit' || currentMode === 'create' ? (
-      <section className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)] xl:gap-8">
+      <section className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)] xl:gap-6">
         <div className="space-y-4">
-          <div className="hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+          <div className="hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">Bus Catalog</h2>
                 <p className="text-xs font-medium text-slate-500">Choose a coach to edit or publish.</p>
               </div>
-              <div className="rounded-full bg-slate-50 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="rounded-full bg-slate-50 px-3 py-1 text-xs font-bold tracking-wide text-slate-400">
                 {catalog.length} Active
               </div>
             </div>
 
             <div className="space-y-3">
               {isLoadingCatalog && (
-                <div className="rounded-2xl border border-dashed border-slate-100 bg-slate-50 px-4 py-8 text-center text-sm font-bold text-slate-400">
+                <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm font-bold text-slate-400">
                   Loading catalog...
                 </div>
               )}
 
               {!isLoadingCatalog && catalog.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-slate-100 bg-slate-50 px-4 py-8 text-center text-sm font-bold text-slate-400">
+                <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm font-bold text-slate-400">
                   No buses found.
                 </div>
               )}
 
               {!isLoadingCatalog && catalog.length > 0 && (
-                <div className="overflow-hidden rounded-3xl border border-slate-100">
-                  <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-3 bg-slate-50 px-4 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                <div className="overflow-hidden rounded-xl border border-slate-200">
+                  <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-3 bg-slate-50 px-4 py-3 text-xs font-bold tracking-wide text-slate-400">
                     <p>Bus</p>
                     <p>Route</p>
                     <p>Actions</p>
@@ -1222,29 +1222,29 @@ const BusServiceManager = ({
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-[10px] font-black uppercase tracking-wider text-slate-400">
+                            <p className="truncate text-xs font-bold tracking-wide text-slate-400">
                               {bus.operatorName || 'Operator'}
                             </p>
-                            <p className={`mt-1 truncate text-sm font-black ${active ? 'text-white' : 'text-slate-900'}`}>
+                            <p className={`mt-1 truncate text-sm font-bold ${active ? 'text-white' : 'text-slate-900'}`}>
                               {bus.busName || 'Untitled Bus'}
                             </p>
-                            <p className={`mt-1 truncate text-[11px] font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                            <p className={`mt-1 truncate text-xs font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
                               {bus.serviceNumber || 'No service number'} | {bus.registrationNumber || 'No reg no.'}
                             </p>
                             <div className="mt-3 flex flex-wrap gap-2">
-                              <span className={`rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-wider ${
+                              <span className={`rounded-full border px-2 py-1 text-xs font-bold tracking-wide ${
                                 active
                                   ? 'border-white/20 bg-white/10 text-white'
                                   : statusTone[bus.status] || statusTone.draft
                               }`}>
                                 {bus.status || 'draft'}
                               </span>
-                              <span className={`rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-wider ${
+                              <span className={`rounded-full px-2 py-1 text-xs font-bold tracking-wide ${
                                 active ? 'bg-white/10 text-slate-200' : 'bg-slate-100 text-slate-600'
                               }`}>
                                 {countTotalSeats(bus.blueprint)} seats
                               </span>
-                              <span className={`rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-wider ${
+                              <span className={`rounded-full px-2 py-1 text-xs font-bold tracking-wide ${
                                 active ? 'bg-white/10 text-slate-200' : 'bg-slate-100 text-slate-600'
                               }`}>
                                 Rs {bus.seatPrice || 0}
@@ -1256,10 +1256,10 @@ const BusServiceManager = ({
                             <p className={`truncate text-sm font-bold ${active ? 'text-white' : 'text-slate-900'}`}>
                               {bus.route?.originCity || 'Origin'} to {bus.route?.destinationCity || 'Destination'}
                             </p>
-                            <p className={`mt-1 truncate text-[11px] font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                            <p className={`mt-1 truncate text-xs font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
                               {bus.route?.routeName || 'Route name not set'}
                             </p>
-                            <p className={`mt-3 text-[11px] font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                            <p className={`mt-3 text-xs font-semibold ${active ? 'text-slate-300' : 'text-slate-500'}`}>
                               {bus.route?.stops?.length || 0} stops configured
                             </p>
                           </div>
@@ -1268,7 +1268,7 @@ const BusServiceManager = ({
                             <button
                               type="button"
                               onClick={() => setSelectedBusId(bus.id)}
-                              className={`min-w-[92px] rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-wider transition ${
+                              className={`min-w-[92px] rounded-xl px-3 py-2 text-xs font-bold tracking-wide transition ${
                                 active
                                   ? 'bg-white text-slate-900'
                                   : 'bg-slate-900 text-white hover:-translate-y-0.5'
@@ -1279,7 +1279,7 @@ const BusServiceManager = ({
                             <button
                               type="button"
                               onClick={() => setDetailBusId(bus.id)}
-                              className={`inline-flex min-w-[92px] items-center justify-center gap-1 rounded-xl border px-3 py-2 text-[10px] font-black uppercase tracking-wider transition ${
+                              className={`inline-flex min-w-[92px] items-center justify-center gap-1 rounded-xl border px-3 py-2 text-xs font-bold tracking-wide transition ${
                                 active
                                   ? 'border-white/20 bg-white/10 text-white'
                                   : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
@@ -1301,22 +1301,22 @@ const BusServiceManager = ({
                   key={bus.id}
                   type="button"
                   onClick={() => setSelectedBusId(bus.id)}
-                  className={`w-full rounded-2xl border p-4 text-left transition-all ${
+                  className={`w-full rounded-xl border p-4 text-left transition-all ${
                     selectedBusId === bus.id
                       ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
-                      : 'border-slate-100 bg-white hover:border-slate-200'
+                      : 'border-slate-200 bg-white hover:border-slate-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className={`text-[9px] font-bold uppercase tracking-wider ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>
+                      <p className={`text-xs font-bold tracking-wide ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>
                         {bus.operatorName}
                       </p>
                       <h3 className={`mt-1 text-sm font-bold truncate ${selectedBusId === bus.id ? 'text-white' : 'text-slate-900'}`}>
                         {bus.busName}
                       </h3>
                     </div>
-                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-bold tracking-wide ${
                       selectedBusId === bus.id 
                         ? 'border-white/20 bg-white/10 text-white' 
                         : statusTone[bus.status] || statusTone.draft
@@ -1327,15 +1327,15 @@ const BusServiceManager = ({
                   
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-bold uppercase tracking-wider ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Seats</p>
+                      <p className={`text-xs font-bold tracking-wide ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Seats</p>
                       <p className="mt-0.5 text-xs font-bold">{countTotalSeats(bus.blueprint)}</p>
                     </div>
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-bold uppercase tracking-wider ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Stops</p>
+                      <p className={`text-xs font-bold tracking-wide ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Stops</p>
                       <p className="mt-0.5 text-xs font-bold">{bus.route.stops.length}</p>
                     </div>
                     <div className={`rounded-xl px-2 py-2 ${selectedBusId === bus.id ? 'bg-white/10' : 'bg-slate-50'}`}>
-                      <p className={`text-[8px] font-bold uppercase tracking-wider ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Fare</p>
+                      <p className={`text-xs font-bold tracking-wide ${selectedBusId === bus.id ? 'text-slate-400' : 'text-slate-400'}`}>Fare</p>
                       <p className="mt-0.5 text-xs font-bold">₹{bus.seatPrice}</p>
                     </div>
                   </div>
@@ -1344,7 +1344,7 @@ const BusServiceManager = ({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h3 className="text-sm font-bold text-slate-900">Module Overview</h3>
             <div className="mt-4 space-y-4 text-xs font-medium text-slate-500">
               <div className="flex items-start gap-3">
@@ -1363,8 +1363,8 @@ const BusServiceManager = ({
           </div>
         </div>
 
-        <div className="space-y-8">
-          <section className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+        <div className="space-y-6">
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">Bus Specification</h2>
@@ -1377,8 +1377,8 @@ const BusServiceManager = ({
                     key={status}
                     type="button"
                     onClick={() => updateDraft('status', status)}
-                    className={`rounded-full border px-4 py-2 text-[9px] font-bold uppercase tracking-wider transition-all ${
-                      draft.status === status ? statusTone[status] : 'border-slate-100 bg-white text-slate-400 hover:border-slate-200'
+                    className={`rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition-all ${
+                      draft.status === status ? statusTone[status] : 'border-slate-200 bg-white text-slate-400 hover:border-slate-200'
                     }`}
                   >
                     {status}
@@ -1400,7 +1400,7 @@ const BusServiceManager = ({
                       onChange={(event) => setDriverSearch(event.target.value)}
                       placeholder="Search owner drivers by name or phone"
                     />
-                    <div className="max-h-52 space-y-2 overflow-auto rounded-2xl border border-slate-200 bg-slate-50 p-2">
+                    <div className="max-h-52 space-y-2 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
                       {filteredOwnerDrivers.length === 0 ? (
                         <p className="px-3 py-4 text-xs font-semibold text-slate-500">No matching fleet drivers found.</p>
                       ) : (
@@ -1418,13 +1418,13 @@ const BusServiceManager = ({
                                   driverPhone: driver.phone || '',
                                 }))
                               }
-                              className={`w-full rounded-2xl border px-3 py-3 text-left transition ${
+                              className={`w-full rounded-xl border px-3 py-3 text-left transition ${
                                 isActive
                                   ? 'border-slate-900 bg-slate-900 text-white'
                                   : 'border-slate-200 bg-white text-slate-900 hover:border-slate-300'
                               }`}
                             >
-                              <p className="text-sm font-black">{driver.name || 'Driver'}</p>
+                              <p className="text-sm font-bold">{driver.name || 'Driver'}</p>
                               <p className={`mt-1 text-xs font-semibold ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
                                 {driver.phone || 'No phone'}{driver.city ? ` | ${driver.city}` : ''}
                               </p>
@@ -1573,8 +1573,8 @@ const BusServiceManager = ({
               </div>
               <div className="md:col-span-2">
                 <label className={labelClassName}>Bus Main Image</label>
-                <div className="rounded-[28px] border border-dashed border-slate-300 p-4">
-                  <div className="group relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-[24px] bg-slate-50">
+                <div className="rounded-xl border border-dashed border-slate-300 p-4">
+                  <div className="group relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-xl bg-slate-50">
                     {draft.coverImage ? (
                       <>
                         <img src={draft.coverImage} alt={draft.busName || 'Bus cover'} className="h-full w-full object-cover" />
@@ -1592,7 +1592,7 @@ const BusServiceManager = ({
                     ) : (
                       <label className="flex cursor-pointer flex-col items-center gap-3 text-center">
                         <input type="file" accept="image/*" className="hidden" onChange={(event) => handleImageChange(event, 'coverImage')} />
-                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-primary-orange/50 shadow-sm">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary-orange/50 shadow-sm">
                           <Upload size={20} />
                         </span>
                         <span className="text-sm font-bold text-slate-700">Upload main bus image</span>
@@ -1608,7 +1608,7 @@ const BusServiceManager = ({
                     <label className={labelClassName}>Bus Gallery Images</label>
                     <p className="text-xs font-medium text-slate-500">Add extra interior or exterior images for the bus details page.</p>
                   </div>
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-sm">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-sm">
                     <ImagePlus size={14} />
                     Add Gallery Images
                     <input type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesChange} />
@@ -1618,8 +1618,8 @@ const BusServiceManager = ({
                 {(draft.galleryImages || []).length ? (
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {draft.galleryImages.map((image, index) => (
-                      <div key={`bus-gallery-${index}`} className="rounded-[22px] border border-slate-200 bg-slate-50 p-2">
-                        <div className="relative overflow-hidden rounded-[18px]">
+                      <div key={`bus-gallery-${index}`} className="rounded-xl border border-slate-200 bg-slate-50 p-2">
+                        <div className="relative overflow-hidden rounded-xl">
                           <img src={image} alt={`${draft.busName || 'Bus'} gallery ${index + 1}`} className="h-32 w-full object-cover" />
                           <button
                             type="button"
@@ -1633,7 +1633,7 @@ const BusServiceManager = ({
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-[22px] border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm font-semibold text-slate-500">
+                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm font-semibold text-slate-500">
                     No gallery images added yet.
                   </div>
                 )}
@@ -1648,10 +1648,10 @@ const BusServiceManager = ({
                         key={amenity}
                         type="button"
                         onClick={() => toggleAmenity(amenity)}
-                        className={`rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition-all ${
+                        className={`rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition-all ${
                           active
                             ? 'border-slate-900 bg-slate-900 text-white shadow-md'
-                            : 'border-slate-100 bg-white text-slate-400 hover:border-slate-200'
+                            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-200'
                         }`}
                       >
                         {amenity}
@@ -1681,7 +1681,7 @@ const BusServiceManager = ({
                   <button
                     type="button"
                     onClick={addCancellationRule}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-sm"
                   >
                     <Plus size={14} />
                     Add Slab
@@ -1690,17 +1690,17 @@ const BusServiceManager = ({
 
                 <div className="space-y-3">
                   {(draft.cancellationRules || []).map((rule, index) => (
-                    <div key={rule.id} className="rounded-[24px] border border-slate-200 bg-slate-50/70 p-4">
+                    <div key={rule.id} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
                       <div className="mb-4 flex items-center justify-between">
                         <div>
-                          <p className="text-sm font-black text-slate-900">Cancellation Slab {index + 1}</p>
-                          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Refund rule before departure</p>
+                          <p className="text-sm font-bold text-slate-900">Cancellation Slab {index + 1}</p>
+                          <p className="text-xs font-semibold tracking-wide text-slate-400">Refund rule before departure</p>
                         </div>
                         {(draft.cancellationRules || []).length > 1 ? (
                           <button
                             type="button"
                             onClick={() => removeCancellationRule(rule.id)}
-                            className="rounded-2xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50"
+                            className="rounded-xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -1753,13 +1753,13 @@ const BusServiceManager = ({
             </div>
           </section>
 
-          <section className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">Seat Blueprint</h2>
                 <p className="mt-1 text-xs font-medium text-slate-500">Pick a layout and block seats for inventory control.</p>
               </div>
-              <div className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900">
+              <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900">
                 {totalSeats} Seats
               </div>
             </div>
@@ -1772,14 +1772,14 @@ const BusServiceManager = ({
                   key={template.key}
                   type="button"
                   onClick={() => switchBlueprintTemplate(template.key)}
-                  className={`rounded-2xl border px-4 py-3 text-left transition-all ${
+                  className={`rounded-xl border px-4 py-3 text-left transition-all ${
                     active
                       ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
-                      : 'border-slate-100 bg-white text-slate-500 hover:border-slate-200'
+                      : 'border-slate-200 bg-white text-slate-500 hover:border-slate-200'
                   }`}
                 >
                   <p className="text-sm font-bold">{template.label}</p>
-                  <p className={`text-[9px] font-bold uppercase tracking-wider ${active ? 'text-slate-400' : 'text-slate-400'}`}>
+                  <p className={`text-xs font-bold tracking-wide ${active ? 'text-slate-400' : 'text-slate-400'}`}>
                     {template.category}
                   </p>
                 </button>
@@ -1804,7 +1804,7 @@ const BusServiceManager = ({
             </div>
           </section>
 
-          <section className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">Route Assignment</h2>
@@ -1813,18 +1813,18 @@ const BusServiceManager = ({
               <button
                 type="button"
                 onClick={addStop}
-                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-95"
               >
                 <Plus size={16} />
                 Add Stop
               </button>
             </div>
 
-            <div className="mb-6 rounded-[28px] border border-slate-200 bg-slate-50/70 p-5">
+            <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Return Route</p>
-                  <h3 className="mt-1 text-base font-black text-slate-900">Auto-create mirrored return path</h3>
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Return Route</p>
+                  <h3 className="mt-1 text-base font-bold text-slate-900">Auto-create mirrored return path</h3>
                   <p className="mt-1 text-xs font-medium text-slate-500">
                     When enabled, the return path flips origin and destination, reverses stops, and swaps pickup/drop roles automatically.
                   </p>
@@ -1833,7 +1833,7 @@ const BusServiceManager = ({
                 <button
                   type="button"
                   onClick={toggleReturnRoute}
-                  className={`inline-flex items-center gap-3 rounded-full px-4 py-3 text-xs font-black uppercase tracking-[0.18em] transition ${
+                  className={`inline-flex items-center gap-3 rounded-full px-4 py-3 text-xs font-bold tracking-wide transition ${
                     draft.returnRouteEnabled
                       ? 'bg-slate-900 text-white shadow-lg'
                       : 'border border-slate-200 bg-white text-slate-600'
@@ -1872,30 +1872,30 @@ const BusServiceManager = ({
             </div>
 
             {draft.returnRouteEnabled ? (
-              <div className="mt-6 rounded-[28px] border border-emerald-100 bg-emerald-50/70 p-5">
+              <div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/70 p-5">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">Generated Return Route</p>
-                    <h3 className="mt-1 text-base font-black text-slate-900">
+                    <p className="text-xs font-bold tracking-wide text-emerald-600">Generated Return Route</p>
+                    <h3 className="mt-1 text-base font-bold text-slate-900">
                       {draft.returnRoute.originCity || 'Destination'} to {draft.returnRoute.destinationCity || 'Origin'}
                     </h3>
                     <p className="mt-1 text-xs font-medium text-slate-600">
                       {draft.returnRoute.routeName || 'Return route name will be generated automatically.'}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-emerald-100 bg-white/90 px-4 py-3 text-sm font-bold text-slate-900">
+                  <div className="rounded-xl border border-emerald-100 bg-white/90 px-4 py-3 text-sm font-bold text-slate-900">
                     {draft.returnRoute.stops.length} return stops
                   </div>
                 </div>
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-emerald-100 bg-white/90 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Return From</p>
-                    <p className="mt-2 text-sm font-black text-slate-900">{draft.returnRoute.originCity || 'Not generated yet'}</p>
+                  <div className="rounded-xl border border-emerald-100 bg-white/90 p-4">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Return From</p>
+                    <p className="mt-2 text-sm font-bold text-slate-900">{draft.returnRoute.originCity || 'Not generated yet'}</p>
                   </div>
-                  <div className="rounded-2xl border border-emerald-100 bg-white/90 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Return To</p>
-                    <p className="mt-2 text-sm font-black text-slate-900">{draft.returnRoute.destinationCity || 'Not generated yet'}</p>
+                  <div className="rounded-xl border border-emerald-100 bg-white/90 p-4">
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Return To</p>
+                    <p className="mt-2 text-sm font-bold text-slate-900">{draft.returnRoute.destinationCity || 'Not generated yet'}</p>
                   </div>
                 </div>
               </div>
@@ -1903,19 +1903,19 @@ const BusServiceManager = ({
 
             <div className="mt-6 space-y-4">
               {draft.route.stops.map((stop, index) => (
-                <div key={stop.id} className="rounded-[26px] border border-slate-200 bg-slate-50/60 p-4">
+                <div key={stop.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-sm">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
                         <MapPin size={16} />
                       </div>
                       <div>
-                        <p className="text-sm font-black text-slate-900">Stop {index + 1}</p>
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Pickup / drop configuration</p>
+                        <p className="text-sm font-bold text-slate-900">Stop {index + 1}</p>
+                        <p className="text-xs font-semibold tracking-wide text-slate-400">Pickup / drop configuration</p>
                       </div>
                     </div>
                     {draft.route.stops.length > 2 && (
-                      <button type="button" onClick={() => removeStop(stop.id)} className="rounded-2xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50">
+                      <button type="button" onClick={() => removeStop(stop.id)} className="rounded-xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50">
                         <Trash2 size={16} />
                       </button>
                     )}
@@ -1937,7 +1937,7 @@ const BusServiceManager = ({
             </div>
           </section>
 
-          <section className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">Departure Schedules</h2>
@@ -1946,7 +1946,7 @@ const BusServiceManager = ({
               <button
                 type="button"
                 onClick={addSchedule}
-                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-95"
               >
                 <Plus size={16} />
                 Add Schedule
@@ -1955,19 +1955,19 @@ const BusServiceManager = ({
 
             <div className="space-y-4">
               {draft.schedules.map((schedule, index) => (
-                <div key={schedule.id} className="rounded-[26px] border border-slate-200 bg-slate-50/60 p-4">
+                <div key={schedule.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-sm">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
                         <Clock3 size={16} />
                       </div>
                       <div>
-                        <p className="text-sm font-black text-slate-900">Schedule {index + 1}</p>
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Recurring service slot</p>
+                        <p className="text-sm font-bold text-slate-900">Schedule {index + 1}</p>
+                        <p className="text-xs font-semibold tracking-wide text-slate-400">Recurring service slot</p>
                       </div>
                     </div>
                     {draft.schedules.length > 1 && (
-                      <button type="button" onClick={() => removeSchedule(schedule.id)} className="rounded-2xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50">
+                      <button type="button" onClick={() => removeSchedule(schedule.id)} className="rounded-xl border border-rose-200 bg-white p-2 text-rose-500 transition hover:bg-rose-50">
                         <XCircle size={16} />
                       </button>
                     )}
@@ -1992,10 +1992,10 @@ const BusServiceManager = ({
                           key={day}
                           type="button"
                           onClick={() => toggleScheduleDay(schedule.id, day)}
-                          className={`rounded-full border px-3 py-2 text-[10px] font-bold uppercase tracking-wider transition-all ${
+                          className={`rounded-full border px-3 py-2 text-xs font-bold tracking-wide transition-all ${
                             active
                               ? 'border-slate-900 bg-slate-900 text-white shadow-sm'
-                              : 'border-slate-100 bg-white text-slate-400 hover:border-slate-200'
+                              : 'border-slate-200 bg-white text-slate-400 hover:border-slate-200'
                           }`}
                         >
                           {day}
@@ -2008,17 +2008,17 @@ const BusServiceManager = ({
             </div>
           </section>
 
-          <section className="sticky bottom-0 z-20 rounded-3xl border border-slate-100 bg-white/80 p-5 shadow-2xl backdrop-blur-md">
+          <section className="sticky bottom-0 z-20 rounded-xl border border-slate-200 bg-white/80 p-5 shadow-2xl backdrop-blur-md">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap gap-4">
-                <div className="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Route Snapshot</p>
+                <div className="rounded-xl bg-slate-50 px-4 py-3 border border-slate-200">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Route Snapshot</p>
                   <p className="mt-1 text-sm font-bold text-slate-900">
                     {draft.route.originCity || 'Origin'} to {draft.route.destinationCity || 'Destination'}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-3 border border-slate-100">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Inventory</p>
+                <div className="rounded-xl bg-slate-50 px-4 py-3 border border-slate-200">
+                  <p className="text-xs font-bold tracking-wide text-slate-400">Inventory</p>
                   <p className="mt-1 text-sm font-bold text-slate-900">{totalSeats} seats | {draft.schedules.length} schedules</p>
                 </div>
               </div>
@@ -2028,7 +2028,7 @@ const BusServiceManager = ({
                   type="button"
                   onClick={handleDelete}
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-slate-50 px-5 py-3 text-sm font-bold text-rose-500 transition-all hover:bg-rose-50 hover:text-rose-600 active:scale-95 border border-slate-100"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-5 py-3 text-sm font-bold text-rose-500 transition-all hover:bg-rose-50 hover:text-rose-600 active:scale-95 border border-slate-200"
                 >
                   <Trash2 size={16} />
                   Delete
@@ -2037,7 +2037,7 @@ const BusServiceManager = ({
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
+                  className="food-hero inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
                 >
                   <Save size={16} />
                   {isSaving ? 'Saving...' : 'Save Bus Service'}

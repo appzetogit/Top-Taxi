@@ -93,7 +93,7 @@ const FleetDrivers = () => {
   const showingTo = totalEntries === 0 ? 0 : Math.min(showingFrom + pagedDrivers.length - 1, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
       <div className="px-5 pt-3">
         <AdminPageHeader module="Fleet Management" page="Fleet Drivers" title="Fleet Drivers" />
       </div>
@@ -115,7 +115,7 @@ const FleetDrivers = () => {
                   <select
                     value={itemsPerPage}
                     onChange={(event) => setItemsPerPage(Number(event.target.value) || 10)}
-                    className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
                   >
                     {[10, 25, 50, 100].map((value) => (
                       <option key={value} value={value}>
@@ -157,15 +157,15 @@ const FleetDrivers = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Service Locations</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Email</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Mobile Number</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Transport Type</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Document View</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Approved Status</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Rating</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Name</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Service Locations</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Email</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Mobile Number</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Transport Type</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Document View</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Approved Status</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Rating</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -190,11 +190,11 @@ const FleetDrivers = () => {
                   ) : (
                     pagedDrivers.map((driver) => (
                       <tr key={driver._id} className="bg-white transition-colors hover:bg-gray-50">
-                        <td className="px-3 py-5 text-sm text-gray-950">{getDriverName(driver)}</td>
-                        <td className="px-3 py-5 text-sm text-gray-950">{getServiceLocation(driver)}</td>
-                        <td className="px-3 py-5 text-sm text-gray-950">{getEmail(driver)}</td>
-                        <td className="px-3 py-5 text-sm text-gray-950">{getMobile(driver)}</td>
-                        <td className="px-3 py-5 text-sm capitalize text-gray-950">{getTransportType(driver)}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{getDriverName(driver)}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{getServiceLocation(driver)}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{getEmail(driver)}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{getMobile(driver)}</td>
+                        <td className="px-3 py-5 text-sm capitalize text-slate-900">{getTransportType(driver)}</td>
                         <td className="px-3 py-5">
                           <button className="text-indigo-950 transition-colors hover:text-indigo-700">
                             <FileText size={28} fill="currentColor" strokeWidth={1.5} />

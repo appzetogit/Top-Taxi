@@ -184,7 +184,7 @@ const OwnerBookings = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="p-6 lg:p-8">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader module="Owner Management" page="Bookings" title="Owner Bookings" />
 
         <div className="mt-6">
@@ -193,7 +193,7 @@ const OwnerBookings = () => {
               <MotionDiv key="list" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} className="space-y-6">
             <div className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
               <div>
-                <h1 className="text-2xl font-black tracking-tight text-slate-900">Owner Bookings</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900">Owner Bookings</h1>
                 <p className="mt-1 text-sm font-medium text-slate-500">Manage bookings assigned to owners and fleets.</p>
               </div>
               <button
@@ -202,15 +202,15 @@ const OwnerBookings = () => {
                   resetForm();
                   setView('form');
                 }}
-                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800"
               >
                 <Plus size={16} />
                 Add Booking
               </button>
             </div>
 
-            <div className="rounded-[28px] border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-3 border-b border-slate-100 px-6 py-5 md:flex-row md:items-center md:justify-between">
+            <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+              <div className="flex flex-col gap-3 border-b border-slate-200 px-6 py-5 md:flex-row md:items-center md:justify-between">
                 <div className="relative w-full max-w-sm">
                   <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -218,7 +218,7 @@ const OwnerBookings = () => {
                     value={searchTerm}
                     onChange={(event) => setSearchTerm(event.target.value)}
                     placeholder="Search bookings"
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300 focus:bg-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300 focus:bg-white"
                   />
                 </div>
               </div>
@@ -232,16 +232,16 @@ const OwnerBookings = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[1100px] border-collapse">
                       <thead>
-                        <tr className="border-b border-slate-100 text-left">
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Reference</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Owner</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Driver</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Customer</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Trip</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Fare</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Payment</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400">Status</th>
-                           <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-400 text-right">Action</th>
+                        <tr className="border-b border-slate-200 text-left">
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Reference</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Owner</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Driver</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Customer</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Trip</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Fare</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Payment</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400">Status</th>
+                           <th className="px-4 py-3 text-xs font-bold tracking-wide text-slate-400 text-right">Action</th>
                          </tr>
                        </thead>
                        <tbody>
@@ -249,7 +249,7 @@ const OwnerBookings = () => {
                             const isExpanded = expandedId === (booking._id || booking.id);
                             return (
                               <React.Fragment key={booking._id || booking.id}>
-                                <tr className="border-b border-slate-50 last:border-0 hover:bg-slate-50/40 transition-colors">
+                                <tr className="border-b border-slate-200 last:border-0 hover:bg-slate-50/40 transition-colors">
                                   <td className="px-4 py-4 text-sm font-bold text-slate-900">{booking.booking_reference}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.owner_id?.name || '-'}</td>
                                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">{booking.driver_id?.name ? `${booking.driver_id.name} (${booking.driver_id.phone})` : '-'}</td>
@@ -274,11 +274,11 @@ const OwnerBookings = () => {
                                 </tr>
                                 {isExpanded && (
                                   <tr className="bg-slate-50/55">
-                                    <td colSpan={9} className="px-6 py-5 border-b border-slate-100">
+                                    <td colSpan={9} className="px-6 py-5 border-b border-slate-200">
                                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-semibold text-slate-600">
-                                        <div className="space-y-2 border-r border-slate-100 pr-4">
-                                          <p className="text-[10px] font-black uppercase tracking-wider text-indigo-600">Customer Details</p>
-                                          <div className="p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                                        <div className="space-y-2 border-r border-slate-200 pr-4">
+                                          <p className="text-xs font-bold tracking-wide text-indigo-600">Customer Details</p>
+                                          <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm">
                                             <p className="text-sm font-bold text-slate-900">{booking.customer_name}</p>
                                             {booking.customer_phone ? (
                                               <p className="mt-1 text-slate-600 font-bold">{booking.customer_phone}</p>
@@ -287,9 +287,9 @@ const OwnerBookings = () => {
                                             )}
                                           </div>
                                         </div>
-                                        <div className="space-y-2 border-r border-slate-100 pr-4">
-                                          <p className="text-[10px] font-black uppercase tracking-wider text-indigo-600">Route & Vehicle Specs</p>
-                                          <div className="p-3 bg-white rounded-xl border border-slate-100 shadow-sm space-y-1.5">
+                                        <div className="space-y-2 border-r border-slate-200 pr-4">
+                                          <p className="text-xs font-bold tracking-wide text-indigo-600">Route & Vehicle Specs</p>
+                                          <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm space-y-1.5">
                                             <p className="text-slate-700">
                                               <span className="font-bold text-slate-900">Pickup:</span> {booking.pickup_location || <span className="text-slate-400 italic">Not set</span>}
                                             </p>
@@ -302,17 +302,17 @@ const OwnerBookings = () => {
                                           </div>
                                         </div>
                                         <div className="space-y-2">
-                                          <p className="text-[10px] font-black uppercase tracking-wider text-indigo-600">Schedule & Notes</p>
-                                          <div className="p-3 bg-white rounded-xl border border-slate-100 shadow-sm space-y-2">
+                                          <p className="text-xs font-bold tracking-wide text-indigo-600">Schedule & Notes</p>
+                                          <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm space-y-2">
                                             <p className="text-slate-700">
                                               <span className="font-bold text-slate-900">Trip Date:</span> {booking.trip_date ? new Date(booking.trip_date).toLocaleString('en-IN') : <span className="text-slate-400 italic">Not scheduled</span>}
                                             </p>
                                             {booking.notes ? (
-                                              <p className="p-2 bg-slate-50/50 rounded border border-slate-100 italic text-slate-500 font-medium">
+                                              <p className="p-2 bg-slate-50/50 rounded border border-slate-200 italic text-slate-500 font-medium">
                                                 {booking.notes}
                                               </p>
                                             ) : (
-                                              <p className="text-slate-400 italic text-[11px]">No notes added.</p>
+                                              <p className="text-slate-400 italic text-xs">No notes added.</p>
                                             )}
                                           </div>
                                         </div>
@@ -327,8 +327,8 @@ const OwnerBookings = () => {
                     </table>
                   </div>
                 ) : (
-                  <div className="rounded-[28px] border border-dashed border-slate-200 bg-white px-8 py-16 text-center">
-                    <h3 className="text-lg font-black text-slate-900">No Bookings Yet</h3>
+                  <div className="rounded-xl border border-dashed border-slate-200 bg-white px-6 py-16 text-center">
+                    <h3 className="text-lg font-bold text-slate-900">No Bookings Yet</h3>
                     <p className="mx-auto mt-2 max-w-md text-sm font-medium text-slate-500">Create your first owner booking to start tracking assigned trips.</p>
                   </div>
                 )}
@@ -338,17 +338,17 @@ const OwnerBookings = () => {
         ) : (
           <MotionDiv key="form" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} className="space-y-6">
             <div className="flex items-center justify-between">
-              <button type="button" onClick={() => setView('list')} className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 transition hover:text-slate-900">
+              <button type="button" onClick={() => setView('list')} className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-slate-500 transition hover:text-slate-900">
                 <ArrowLeft size={16} />
                 Back
               </button>
-              <h2 className="text-2xl font-black tracking-tight text-slate-900">{editingId ? 'Update Booking' : 'Create Booking'}</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">{editingId ? 'Update Booking' : 'Create Booking'}</h2>
             </div>
 
-            <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <form onSubmit={handleSave} className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Owner</label>
+                  <label className="text-xs font-bold text-slate-600">Owner</label>
                   <select value={formData.owner_id} onChange={handleOwnerChange} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300">
                     <option value="">Select Owner</option>
                     {owners.map((owner) => (
@@ -359,7 +359,7 @@ const OwnerBookings = () => {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Driver (Fleet)</label>
+                  <label className="text-xs font-bold text-slate-600">Driver (Fleet)</label>
                   <select 
                     value={formData.driver_id} 
                     onChange={(event) => setFormData((prev) => ({ ...prev, driver_id: event.target.value }))} 
@@ -375,27 +375,27 @@ const OwnerBookings = () => {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Booking Reference</label>
+                  <label className="text-xs font-bold text-slate-600">Booking Reference</label>
                   <input type="text" required value={formData.booking_reference} onChange={(event) => setFormData((prev) => ({ ...prev, booking_reference: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Customer Name</label>
+                  <label className="text-xs font-bold text-slate-600">Customer Name</label>
                   <input type="text" required value={formData.customer_name} onChange={(event) => setFormData((prev) => ({ ...prev, customer_name: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Customer Phone</label>
+                  <label className="text-xs font-bold text-slate-600">Customer Phone</label>
                   <input type="text" value={formData.customer_phone} onChange={(event) => setFormData((prev) => ({ ...prev, customer_phone: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Pickup Location</label>
+                  <label className="text-xs font-bold text-slate-600">Pickup Location</label>
                   <input type="text" value={formData.pickup_location} onChange={(event) => setFormData((prev) => ({ ...prev, pickup_location: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Dropoff Location</label>
+                  <label className="text-xs font-bold text-slate-600">Dropoff Location</label>
                   <input type="text" value={formData.dropoff_location} onChange={(event) => setFormData((prev) => ({ ...prev, dropoff_location: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Trip Type</label>
+                  <label className="text-xs font-bold text-slate-600">Trip Type</label>
                   <select value={formData.trip_type} onChange={(event) => setFormData((prev) => ({ ...prev, trip_type: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300">
                     <option value="city">City</option>
                     <option value="rental">Rental</option>
@@ -403,19 +403,19 @@ const OwnerBookings = () => {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Vehicle Type</label>
+                  <label className="text-xs font-bold text-slate-600">Vehicle Type</label>
                   <input type="text" value={formData.vehicle_type} onChange={(event) => setFormData((prev) => ({ ...prev, vehicle_type: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Trip Date</label>
+                  <label className="text-xs font-bold text-slate-600">Trip Date</label>
                   <input type="datetime-local" value={formData.trip_date} onChange={(event) => setFormData((prev) => ({ ...prev, trip_date: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Fare Amount</label>
+                  <label className="text-xs font-bold text-slate-600">Fare Amount</label>
                   <input type="number" value={formData.fare_amount} onChange={(event) => setFormData((prev) => ({ ...prev, fare_amount: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Payment Status</label>
+                  <label className="text-xs font-bold text-slate-600">Payment Status</label>
                   <select value={formData.payment_status} onChange={(event) => setFormData((prev) => ({ ...prev, payment_status: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300">
                     <option value="pending">Pending</option>
                     <option value="paid">Paid</option>
@@ -423,7 +423,7 @@ const OwnerBookings = () => {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[12px] font-bold text-slate-600">Booking Status</label>
+                  <label className="text-xs font-bold text-slate-600">Booking Status</label>
                   <select value={formData.booking_status} onChange={(event) => setFormData((prev) => ({ ...prev, booking_status: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300">
                     <option value="pending">Pending</option>
                     <option value="confirmed">Confirmed</option>
@@ -433,11 +433,11 @@ const OwnerBookings = () => {
                   </select>
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-[12px] font-bold text-slate-600">Notes</label>
+                  <label className="text-xs font-bold text-slate-600">Notes</label>
                   <textarea rows="4" value={formData.notes} onChange={(event) => setFormData((prev) => ({ ...prev, notes: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-slate-300" />
                 </div>
                 <div className="md:col-span-2 flex justify-end">
-                  <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#5468a5] px-5 py-3 text-sm font-black text-white transition hover:bg-[#475993] disabled:cursor-not-allowed disabled:opacity-70">
+                  <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#5468a5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#475993] disabled:cursor-not-allowed disabled:opacity-70">
                     {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                     Save
                   </button>

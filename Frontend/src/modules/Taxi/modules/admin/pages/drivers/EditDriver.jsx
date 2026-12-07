@@ -391,7 +391,7 @@ const EditDriver = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       {/* Breadcrumb & Header */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
@@ -419,7 +419,7 @@ const EditDriver = () => {
 
           {/* Identity Section */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="flex items-center gap-4">
                 <button onClick={() => navigate(-1)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                   <ArrowLeft size={20} className="text-gray-600" />
@@ -541,7 +541,7 @@ const EditDriver = () => {
 
           {/* Vehicle Section */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
                 <Car size={18} />
               </div>
@@ -685,7 +685,7 @@ const EditDriver = () => {
 
           {/* Company Section */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600">
                 <Globe size={18} />
               </div>
@@ -784,7 +784,7 @@ const EditDriver = () => {
                 className="absolute inset-0 opacity-0 cursor-pointer" 
               />
             </div>
-            <p className="text-[10px] text-gray-400 text-center mt-3">Allowed updates twice every 30 days.</p>
+            <p className="text-xs text-gray-400 text-center mt-3">Allowed updates twice every 30 days.</p>
           </div>
 
           {/* Actions */}
@@ -812,7 +812,7 @@ const EditDriver = () => {
               Cancel
             </button>
 
-            <div className="pt-3 border-t border-gray-100">
+            <div className="pt-3 border-t border-slate-200">
               <button 
                 type="button"
                 className="w-full py-2.5 text-red-500 bg-red-50 border border-red-100 rounded-lg text-xs font-medium hover:bg-red-100 transition-colors flex items-center justify-center gap-1.5"

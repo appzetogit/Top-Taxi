@@ -837,7 +837,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
   }, [editingId, boundaryMode, polygonCoords.length, isLoaded]);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 animate-in fade-in duration-500">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 animate-in fade-in duration-500">
       <AnimatePresence mode="wait">
         {view === 'list' ? (
           <motion.div 
@@ -871,7 +871,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                   </div>
                   <div>
                      <h3 className="text-sm font-semibold text-gray-900">Dynamic Peak Pricing</h3>
-                     <p className="text-[11px] text-gray-400">Toggle surge modifiers across all zones globally</p>
+                     <p className="text-xs text-gray-400">Toggle surge modifiers across all zones globally</p>
                   </div>
                </div>
                <button 
@@ -883,7 +883,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
             </div>
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-              <div className="p-4 border-b border-gray-100 bg-gray-50/50">
+              <div className="p-4 border-b border-slate-200 bg-gray-50/50">
                 <div className="relative w-full max-w-sm">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input 
@@ -905,11 +905,11 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                 ) : filteredZones.length > 0 ? (
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50/50 border-b border-gray-100">
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest">S.No</th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold text-gray-400 uppercase tracking-widest">Market Zone Identity</th>
-                        <th className="px-6 py-3.5 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">Status</th>
-                        <th className="px-6 py-3.5 text-right text-[10px] font-bold text-gray-400 uppercase tracking-widest">Actions</th>
+                      <tr className="bg-gray-50/50 border-b border-slate-200">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold text-gray-400 tracking-wide">S.No</th>
+                        <th className="px-6 py-3.5 text-left text-xs font-bold text-gray-400 tracking-wide">Market Zone Identity</th>
+                        <th className="px-6 py-3.5 text-center text-xs font-bold text-gray-400 tracking-wide">Status</th>
+                        <th className="px-6 py-3.5 text-right text-xs font-bold text-gray-400 tracking-wide">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
@@ -927,7 +927,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                           <td className="px-6 py-4 whitespace-nowrap text-center">
                             <button 
                                onClick={() => handleStatusToggle(zone._id || zone.id, zone.active)} 
-                               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${zone.active ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-gray-50 text-gray-400 border border-gray-200'}`}
+                               className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide ${zone.active ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-gray-50 text-gray-400 border border-gray-200'}`}
                             >
                                {zone.active ? 'Active' : 'Inactive'}
                             </button>
@@ -987,7 +987,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
               {/* Form Section */}
               <div className="xl:col-span-4 space-y-6">
                 <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-                   <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                   <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
                       <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                         <Tag size={18} />
                       </div>
@@ -1021,7 +1021,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         </select>
                       </div>
 
-                      <div className={`rounded-[26px] border p-5 transition-all ${
+                      <div className={`rounded-xl border p-5 transition-all ${
                         formData.ride_surge_enabled
                           ? 'border-emerald-200 bg-[linear-gradient(135deg,rgba(236,253,245,0.92),rgba(255,255,255,1))] shadow-[0_12px_30px_rgba(15,118,110,0.08)]'
                           : 'border-slate-200 bg-white'
@@ -1030,7 +1030,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                               <div className="min-w-0 flex-1 pr-1">
-                                <p className="text-[15px] font-semibold leading-6 text-slate-900">
+                                <p className="text-sm font-semibold leading-6 text-slate-900">
                                   Zone Ride Surge
                                 </p>
                                 <p className="mt-1 max-w-[220px] text-xs leading-5 text-slate-500">
@@ -1060,7 +1060,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                       </div>
 
                       <div>
-                        <div className="flex items-center gap-1 border-b border-gray-100 mb-4">
+                        <div className="flex items-center gap-1 border-b border-slate-200 mb-4">
                           {ADMIN_LANGUAGE_OPTIONS.map(lang => (
                             <button
                               key={lang}
@@ -1182,13 +1182,13 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                                   <p className="mt-0.5 truncate text-xs text-gray-400">
                                     {place.address || '\u2014'}
                                   </p>
-                                  <p className="mt-0.5 text-[11px] text-gray-300">
+                                  <p className="mt-0.5 text-xs text-gray-300">
                                     {Number(place.location?.lat).toFixed(5)},{' '}
                                     {Number(place.location?.lng).toFixed(5)}
                                   </p>
 
                                   <div className="mt-2 flex items-center gap-3">
-                                    <label className="cursor-pointer text-[11px] font-semibold uppercase tracking-wide text-indigo-600 hover:text-indigo-700">
+                                    <label className="cursor-pointer text-xs font-semibold tracking-wide text-indigo-600 hover:text-indigo-700">
                                       <input
                                         type="file"
                                         accept="image/*"
@@ -1204,7 +1204,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                                           : 'Add photo'}
                                     </label>
 
-                                    <label className="flex items-center gap-1.5 text-[11px] font-medium text-gray-500">
+                                    <label className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
                                       <input
                                         type="checkbox"
                                         checked={place.active !== false}
@@ -1267,9 +1267,9 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
               {/* Map Section */}
               <div className="xl:col-span-8 space-y-6">
                 <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                   <div className="flex flex-col gap-3 border-b border-gray-100 px-4 py-4 md:flex-row md:items-center md:justify-between">
+                   <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 md:flex-row md:items-center md:justify-between">
                       <div className="w-full md:max-w-md">
-                        <div className="flex h-12 w-full items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 shadow-sm">
+                        <div className="flex h-12 w-full items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 shadow-sm">
                            <Search className="text-gray-400" size={18} />
                            {isLoaded ? (
                              <Autocomplete
@@ -1295,7 +1295,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
-                        <div className="rounded-full bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-500">
+                        <div className="rounded-full bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-500">
                           {isDrawing
                             ? boundaryMode === 'circle'
                               ? "Click anywhere on the map to place the circle center."
@@ -1305,7 +1305,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         <button
                           type="button"
                           onClick={toggleDrawingMode}
-                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-white shadow-sm transition-all active:scale-95 ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-sm transition-all active:scale-95 ${
                             isDrawing
                               ? 'bg-rose-600 hover:bg-rose-700'
                               : 'bg-indigo-600 hover:bg-indigo-700'
@@ -1321,7 +1321,7 @@ const ZoneManagement = ({ mode: initialMode = "list" }) => {
                         <button 
                           type="button"
                           onClick={clearDrawing}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-rose-600 shadow-sm transition-all border border-gray-200 hover:bg-rose-50 active:scale-95"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold tracking-wide text-rose-600 shadow-sm transition-all border border-gray-200 hover:bg-rose-50 active:scale-95"
                         >
                           <X size={14} />
                           Clear Map

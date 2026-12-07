@@ -7,7 +7,7 @@ import { Autocomplete } from '@react-google-maps/api';
 import { useAppGoogleMapsLoader, HAS_VALID_GOOGLE_MAPS_KEY } from '../../utils/googleMaps';
 
 const inputClass = 'w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-teal-500';
-const labelClass = 'mb-2 block text-[13px] font-semibold text-slate-800';
+const labelClass = 'mb-2 block text-sm font-semibold text-slate-800';
 const selectWrapClass = 'relative';
 
 const createVehiclePriceRow = () => ({
@@ -218,27 +218,27 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FD] p-6 lg:p-8 font-sans">
-      <div className="flex flex-col gap-4 border-b border-gray-100 pb-4 mb-8 lg:flex-row lg:items-center lg:justify-between">
+    <div className="min-h-screen bg-slate-50 p-6 lg:p-6 font-sans">
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 mb-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">{isEdit ? 'EDIT PACKAGE PRICING' : 'CREATE PACKAGE PRICING'}</h1>
+          <h1 className="text-sm font-bold text-[#1E293B] tracking-wide">{isEdit ? 'EDIT PACKAGE PRICING' : 'CREATE PACKAGE PRICING'}</h1>
           <p className="mt-2 text-sm text-slate-500">Use a simple package form and set a different price block for each vehicle.</p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium tracking-tight">
+        <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium tracking-tight">
           <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => navigate('/taxi/admin/pricing/package-pricing')}>Package Pricing</span>
           <ChevronRight size={10} className="text-slate-300" />
           <span className="text-slate-800 font-bold">{isEdit ? 'Edit' : 'Create'}</span>
         </div>
       </div>
 
-      <div className="relative rounded-[28px] border border-gray-100 bg-white shadow-sm">
+      <div className="relative rounded-xl border border-slate-200 bg-white shadow-sm">
         {loading && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[28px] bg-white/80">
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-white/80">
             <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="p-5 lg:p-10">
+        <form onSubmit={handleSubmit} className="p-5 lg:p-6">
           <div className="mb-8 flex items-center justify-between">
             <button
               type="button"
@@ -380,10 +380,10 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
             </div>
 
             {formData.package_vehicle_prices.map((row, index) => (
-              <div key={row.id} className="rounded-3xl border border-gray-200 bg-[#FCFCFD] p-5 lg:p-7">
+              <div key={row.id} className="rounded-xl border border-gray-200 bg-slate-50 p-5 lg:p-7">
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">Vehicle Pricing {index + 1}</p>
+                    <p className="text-xs font-bold tracking-wide text-teal-600">Vehicle Pricing {index + 1}</p>
                     <p className="mt-1 text-sm text-slate-500">{vehicleLabelMap[row.vehicle_type] || 'Choose vehicle and fill its package pricing'}</p>
                   </div>
                   {formData.package_vehicle_prices.length > 1 && (
@@ -511,7 +511,7 @@ const CreatePackagePrice = ({ mode = 'create' }) => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F766E] px-8 py-3 text-sm font-bold text-white transition hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : null}
               {isEdit ? 'Update Package Pricing' : 'Save Package Pricing'}

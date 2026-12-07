@@ -82,7 +82,7 @@ const DriverSubscriptions = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       {/* HEADER */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
@@ -123,7 +123,7 @@ const DriverSubscriptions = () => {
       {config.mode !== 'commissionOnly' && (
       <div className="bg-white rounded-xl border border-gray-200 overflow-visible shadow-sm">
         {/* TOOLBAR */}
-        <div className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button className="w-10 h-10 bg-teal-500 text-white rounded-lg flex items-center justify-center shadow-sm">
               <List size={18} />
@@ -147,7 +147,7 @@ const DriverSubscriptions = () => {
           </div>
           
           <div className="flex items-center gap-3">
-            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm uppercase tracking-wide">
+            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm tracking-wide">
               <Filter size={14} /> Filters
             </button>
             <div className="relative">
@@ -173,11 +173,11 @@ const DriverSubscriptions = () => {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehicle Type</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+              <tr className="bg-gray-50 border-b border-slate-200">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wide">Name</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 tracking-wide">Vehicle Type</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 tracking-wide">Status</th>
+                <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 tracking-wide">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -199,7 +199,7 @@ const DriverSubscriptions = () => {
               ) : (
                 filteredPlans.map((item) => (
                   <tr key={item._id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900 uppercase">{item.name}</td>
+                    <td className="px-6 py-4 text-sm font-medium text-gray-900 ">{item.name}</td>
                     <td className="px-4 py-4 text-sm text-gray-500">
                        <div className="flex items-center gap-2">
                           <Car size={14} className="text-gray-400" /> {item.transport_type} ({item.vehicle_type_id?.name || 'N/A'})
@@ -224,7 +224,7 @@ const DriverSubscriptions = () => {
 
         {/* FOOTER */}
         {!isLoading && filteredPlans.length > 0 && (
-          <div className="px-6 py-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+          <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-gray-400">
              <span>Showing 1 to {filteredPlans.length} of {filteredPlans.length} entries</span>
              <div className="flex items-center gap-1">
                 <button className="px-3 py-1.5 border border-gray-200 rounded text-xs text-gray-400" disabled>Prev</button>

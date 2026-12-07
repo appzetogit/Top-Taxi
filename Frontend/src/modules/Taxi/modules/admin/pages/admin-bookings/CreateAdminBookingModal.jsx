@@ -46,14 +46,14 @@ const Field = ({ label, error, hint, children }) => (
   <div>
     <label className={adminLabelClass}>{label}</label>
     {children}
-    {hint ? <p className="mt-1 text-[11px] font-medium text-gray-400">{hint}</p> : null}
+    {hint ? <p className="mt-1 text-xs font-medium text-gray-400">{hint}</p> : null}
     {error ? <p className="mt-1 text-xs font-medium text-rose-600">{error}</p> : null}
   </div>
 );
 
 const Section = ({ title, children }) => (
-  <section className="space-y-3 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-    <h3 className="text-[11px] font-black uppercase tracking-widest text-gray-400">{title}</h3>
+  <section className="space-y-3 rounded-xl border border-slate-200 bg-gray-50/60 p-4">
+    <h3 className="text-xs font-bold tracking-wide text-gray-400">{title}</h3>
     {children}
   </section>
 );
@@ -240,7 +240,7 @@ const RideSection = ({ type, ride, setRide, parcel, setParcel, airports, goodsTy
         {quoteError ? <p className="text-xs font-medium text-rose-600">{quoteError}</p> : null}
         {quote ? (
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold text-gray-500">
+            <p className="text-xs font-semibold text-gray-500">
               {quote.zone ? `Zone: ${quote.zone.name}` : 'No zone covers this pickup'}
               {quote.vehicles?.find((v) => v.available)?.distanceKm != null
                 ? ` · about ${quote.vehicles.find((v) => v.available).distanceKm} km`
@@ -261,11 +261,11 @@ const RideSection = ({ type, ride, setRide, parcel, setParcel, airports, goodsTy
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-bold text-gray-900">{vehicle.name}</span>
-                      <span className="block text-[11px] font-medium text-gray-500">
+                      <span className="block text-xs font-medium text-gray-500">
                         {vehicle.available ? `${vehicle.capacity || '-'} seats` : 'No price set for this trip'}
                       </span>
                     </span>
-                    {vehicle.available ? <span className="shrink-0 text-sm font-black text-gray-900">{money(vehicle.fare)}</span> : null}
+                    {vehicle.available ? <span className="shrink-0 text-sm font-bold text-gray-900">{money(vehicle.fare)}</span> : null}
                     {selected ? <CheckCircle2 size={16} className="shrink-0 text-indigo-600" /> : null}
                   </button>
                 );
@@ -348,9 +348,9 @@ const RentalSection = ({ rental, setRental, vehicles, locations, errors }) => {
       <Section title="Price and advance">
         {preview ? (
           <div className="space-y-1 text-sm">
-            <div className="flex justify-between"><span className="text-gray-500">{preview.hours.toFixed(1)} h{preview.extra ? ` (${preview.extra} extra hour${preview.extra > 1 ? 's' : ''})` : ''}</span><span className="font-black text-gray-900">{money(preview.total)}</span></div>
+            <div className="flex justify-between"><span className="text-gray-500">{preview.hours.toFixed(1)} h{preview.extra ? ` (${preview.extra} extra hour${preview.extra > 1 ? 's' : ''})` : ''}</span><span className="font-bold text-gray-900">{money(preview.total)}</span></div>
             <div className="flex justify-between"><span className="text-gray-500">Advance asked for</span><span className="font-bold text-gray-900">{preview.advance > 0 ? money(preview.advance) : 'None'}</span></div>
-            <p className="text-[11px] text-gray-400">The server prices the booking from the package when you save it.</p>
+            <p className="text-xs text-gray-400">The server prices the booking from the package when you save it.</p>
           </div>
         ) : (
           <p className="text-xs text-gray-500">Choose a vehicle, a package and the pickup and return times.</p>
@@ -410,7 +410,7 @@ const TourSection = ({ tour, setTour, packages, errors }) => {
           <input type="number" min="1" max={departure?.seatsLeft || undefined} value={tour.personCount} onChange={(e) => set({ personCount: e.target.value })} className={adminInputClass} />
         </Field>
         <Field label="Total">
-          <div className="flex h-[42px] items-center rounded-lg border border-gray-200 bg-white px-4 text-sm font-black text-gray-900">{money(total)}</div>
+          <div className="flex h-[42px] items-center rounded-lg border border-gray-200 bg-white px-4 text-sm font-bold text-gray-900">{money(total)}</div>
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -423,7 +423,7 @@ const TourSection = ({ tour, setTour, packages, errors }) => {
           </select>
         </Field>
       </div>
-      <p className="text-[11px] font-medium text-gray-400">The seats are held as soon as you save, so nobody else can take them while you confirm.</p>
+      <p className="text-xs font-medium text-gray-400">The seats are held as soon as you save, so nobody else can take them while you confirm.</p>
     </Section>
   );
 };
@@ -615,7 +615,7 @@ const CreateAdminBookingModal = ({ onClose, onCreated }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/40 p-4">
-      <form onSubmit={submit} className="my-4 w-full max-w-3xl rounded-2xl bg-white p-5 shadow-xl">
+      <form onSubmit={submit} className="my-4 w-full max-w-3xl rounded-xl bg-white p-5 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-base font-bold text-gray-900">Create a booking for a customer</h2>
@@ -642,7 +642,7 @@ const CreateAdminBookingModal = ({ onClose, onCreated }) => {
                 <Icon size={20} className={active ? 'text-indigo-600' : 'text-gray-400'} />
                 <span>
                   <span className="block text-sm font-bold text-gray-900">{item.label}</span>
-                  <span className="block text-[11px] font-medium text-gray-500">{item.hint}</span>
+                  <span className="block text-xs font-medium text-gray-500">{item.hint}</span>
                 </span>
               </button>
             );
@@ -659,7 +659,7 @@ const CreateAdminBookingModal = ({ onClose, onCreated }) => {
                 <input value={customer.phone} inputMode="numeric" maxLength={10} onChange={(e) => setCustomer((c) => ({ ...c, phone: e.target.value.replace(/\D/g, '') }))} className={adminInputClass} placeholder="10 digits" />
               </Field>
             </div>
-            <p className="text-[11px] font-medium text-gray-400">
+            <p className="text-xs font-medium text-gray-400">
               If this number is registered in the app, the booking appears there and the customer is notified. If not, it appears when they register with this number.
             </p>
             {isRide ? (

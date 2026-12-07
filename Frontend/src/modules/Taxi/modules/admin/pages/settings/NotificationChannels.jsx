@@ -69,7 +69,7 @@ const NotificationChannels = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans">
       
       {/* Header Block */}
       <div className="mb-8">
@@ -94,13 +94,13 @@ const NotificationChannels = () => {
         <div className="flex p-1 bg-gray-200/50 rounded-xl w-fit">
            <button 
               onClick={() => setActiveTab('user')}
-              className={`flex items-center gap-2 px-8 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'user' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'user' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
            >
               <User size={16} /> Customers
            </button>
            <button 
               onClick={() => setActiveTab('driver')}
-              className={`flex items-center gap-2 px-8 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'driver' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'driver' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
            >
               <Users size={16} /> Drivers
            </button>
@@ -109,7 +109,7 @@ const NotificationChannels = () => {
         {/* Channels Card */}
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden min-h-[500px] flex flex-col">
            {/* Section Info */}
-           <div className="p-6 border-b border-gray-100 flex items-center gap-3">
+           <div className="p-6 border-b border-slate-200 flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                  <Bell size={20} />
               </div>
@@ -123,7 +123,7 @@ const NotificationChannels = () => {
            <div className="flex-1 overflow-x-auto">
               <div className="min-w-[1000px]">
                  {/* Table Head */}
-                 <div className="grid grid-cols-[1fr,140px,140px,280px] bg-gray-50/50 border-b border-gray-100 px-8 py-3.5 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                 <div className="grid grid-cols-[1fr,140px,140px,280px] bg-gray-50/50 border-b border-slate-200 px-6 py-3.5 text-xs font-bold text-gray-400 tracking-wide">
                     <div>Event Channel Topic</div>
                     <div className="text-center">Push Apps</div>
                     <div className="text-center">Email SMTP</div>
@@ -136,10 +136,10 @@ const NotificationChannels = () => {
                       <div className="p-20 text-center text-gray-400 italic font-medium">No system channels found for this segment</div>
                     ) : (
                       filteredChannels.map((channel) => (
-                         <div key={channel._id} className="grid grid-cols-[1fr,140px,140px,280px] px-8 py-6 items-center hover:bg-gray-50/30 transition-all">
+                         <div key={channel._id} className="grid grid-cols-[1fr,140px,140px,280px] px-6 py-6 items-center hover:bg-gray-50/30 transition-all">
                             <div className="space-y-1 pr-10">
                                <h4 className="text-sm font-bold text-gray-900 tracking-tight">{channel.topic_name || channel.name}</h4>
-                               <p className="text-[11px] font-medium text-gray-400 leading-relaxed italic">
+                               <p className="text-xs font-medium text-gray-400 leading-relaxed italic">
                                   {channel.description || `Automatic notifications sent to ${activeTab}s regarding system updates.`}
                                </p>
                             </div>
@@ -171,13 +171,13 @@ const NotificationChannels = () => {
                             <div className="flex justify-center gap-2">
                                <button 
                                   onClick={() => toast.success('Viewing Email Template')}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[10px] font-extrabold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all uppercase tracking-tighter"
+                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-slate-200 rounded-lg text-xs font-bold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all tracking-tighter"
                                >
                                   <Edit size={12} /> Email
                                </button>
                                <button 
                                   onClick={() => toast.success('Viewing Push Template')}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-lg text-[10px] font-extrabold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all uppercase tracking-tighter"
+                                  className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-slate-200 rounded-lg text-xs font-bold text-gray-500 hover:bg-white hover:border-amber-200 hover:text-amber-600 transition-all tracking-tighter"
                                >
                                   <Edit size={12} /> Push
                                </button>
@@ -190,12 +190,12 @@ const NotificationChannels = () => {
            </div>
 
            {/* Card Footer */}
-           <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+           <div className="p-6 bg-gray-50/50 border-t border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs text-gray-400 font-semibold tracking-wide px-2">
                  <ShieldCheck size={12} className="text-gray-300" />
                  Ready State
               </div>
-              <p className="text-[10px] font-bold text-gray-400 italic">Total of {filteredChannels.length} active event triggers</p>
+              <p className="text-xs font-bold text-gray-400 italic">Total of {filteredChannels.length} active event triggers</p>
            </div>
         </div>
       </div>

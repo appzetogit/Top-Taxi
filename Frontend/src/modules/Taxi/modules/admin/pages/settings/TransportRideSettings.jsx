@@ -12,11 +12,11 @@ import toast from 'react-hot-toast';
 const InputField = ({ label, name, value, onChange, placeholder, type = "text", helpLink }) => (
   <div className="space-y-1.5 w-full">
     <div className="flex items-center justify-between">
-       <label className="text-[13px] font-bold text-slate-700 block ml-0.5">
+       <label className="text-sm font-bold text-slate-700 block ml-0.5">
          {label}
        </label>
        {helpLink && (
-         <button className="text-emerald-500 text-[11px] font-bold hover:underline flex items-center gap-1">
+         <button className="text-emerald-500 text-xs font-bold hover:underline flex items-center gap-1">
             How It Works <Info size={12} />
          </button>
        )}
@@ -27,7 +27,7 @@ const InputField = ({ label, name, value, onChange, placeholder, type = "text", 
       value={value || ''}
       onChange={(e) => onChange(name, e.target.value)}
       placeholder={placeholder}
-      className="w-full bg-white border border-slate-200 rounded-lg py-3 px-4 text-[14px] text-slate-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none"
+      className="w-full bg-white border border-slate-200 rounded-lg py-3 px-4 text-sm text-slate-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none"
     />
   </div>
 );
@@ -76,7 +76,7 @@ const TransportRideSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest italic tracking-wider">Syncing Transport Engine...</p>
+          <p className="text-xs font-bold text-slate-400 tracking-wide italic tracking-wide">Syncing Transport Engine...</p>
         </div>
       </div>
     );
@@ -84,20 +84,20 @@ const TransportRideSettings = () => {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9]">
-      <div className="max-w-[1600px] mx-auto p-4 md:p-8 space-y-8 animate-in fade-in duration-700 pb-32">
+      <div className="max-w-[1600px] mx-auto p-4 md:p-6 space-y-6 animate-in fade-in duration-700 pb-32">
         
         {/* Header Breadcrumb */}
         <div className="flex items-center justify-between mb-2">
            <div></div>
-           <div className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+           <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
              <span>Transport Ride Settings</span>
              <ChevronRight size={14} />
              <span className="text-indigo-600">Transport Ride Settings</span>
            </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 pb-12">
-           <div className="mb-8 rounded-2xl border border-indigo-100 bg-indigo-50/70 px-5 py-4">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 pb-12">
+           <div className="mb-8 rounded-xl border border-indigo-100 bg-indigo-50/70 px-5 py-4">
              <p className="text-sm font-semibold text-slate-700">Regular ride search behavior is controlled from this page.</p>
              <p className="mt-1 text-xs text-slate-500">
                Search radius, driver response window, total regular ride search time, and dispatch mode all feed the live dispatch flow.
@@ -105,13 +105,13 @@ const TransportRideSettings = () => {
            </div>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
               {/* Left Column */}
-              <div className="space-y-8">
+              <div className="space-y-6">
                  <div className="space-y-1.5">
-                    <label className="text-[13px] font-bold text-slate-700 block ml-0.5">Trip Dispatch Type</label>
+                    <label className="text-sm font-bold text-slate-700 block ml-0.5">Trip Dispatch Type</label>
                     <select 
                      value={settings.trip_dispatch_type || '1'} 
                      onChange={(e) => handleChange('trip_dispatch_type', e.target.value)}
-                     className="w-full bg-white border border-slate-200 rounded-lg py-3 px-4 text-[14px] text-slate-700 focus:border-indigo-500 transition-all outline-none appearance-none"
+                     className="w-full bg-white border border-slate-200 rounded-lg py-3 px-4 text-sm text-slate-700 focus:border-indigo-500 transition-all outline-none appearance-none"
                     >
                        <option value="1">One By One</option>
                        <option value="2">Broadcast</option>
@@ -137,7 +137,7 @@ const TransportRideSettings = () => {
               </div>
 
               {/* Right Column */}
-              <div className="space-y-8">
+              <div className="space-y-6">
                  <InputField 
                     label="Driver Search Radius in Kilometer" 
                     name="driver_search_radius" 
@@ -163,7 +163,7 @@ const TransportRideSettings = () => {
               <button 
                 onClick={handleUpdate}
                 disabled={saving}
-                className="bg-[#405189] text-white px-8 py-3 rounded-lg text-[13px] font-bold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
+                className="bg-[#405189] text-white px-6 py-3 rounded-lg text-sm font-bold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 Update

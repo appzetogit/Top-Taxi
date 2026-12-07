@@ -56,8 +56,8 @@ const OwnerPasswordUpdate = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
-      <div className="p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader module="Owner Management" page="Owners" title="Update Owner Password" backto="/taxi/admin/owners" />
 
         <div className="mt-6">
@@ -67,7 +67,7 @@ const OwnerPasswordUpdate = () => {
           >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-950">
+              <label className="mb-2 block text-sm font-semibold text-slate-900">
                 Password <span className="text-red-500">*</span>
               </label>
               <input
@@ -75,13 +75,13 @@ const OwnerPasswordUpdate = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                className="h-10 w-full rounded border border-gray-300 bg-white px-4 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="h-10 w-full rounded border border-gray-300 bg-white px-4 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
                 autoComplete="new-password"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-950">
+              <label className="mb-2 block text-sm font-semibold text-slate-900">
                 Confirm Password <span className="text-red-500">*</span>
               </label>
               <input
@@ -89,7 +89,7 @@ const OwnerPasswordUpdate = () => {
                 name="password_confirmation"
                 value={formData.password_confirmation}
                 onChange={handleChange}
-                className="h-10 w-full rounded border border-gray-300 bg-white px-4 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="h-10 w-full rounded border border-gray-300 bg-white px-4 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
                 autoComplete="new-password"
               />
             </div>

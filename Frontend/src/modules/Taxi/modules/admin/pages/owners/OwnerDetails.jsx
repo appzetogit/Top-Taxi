@@ -46,8 +46,8 @@ const InfoLine = ({ icon, children }) => {
   const IconComponent = icon;
 
   return (
-    <div className="flex items-center gap-2 text-[15px] font-medium text-gray-900">
-      <IconComponent size={16} strokeWidth={1.8} className="text-gray-950" />
+    <div className="flex items-center gap-2 text-sm font-medium text-gray-900">
+      <IconComponent size={16} strokeWidth={1.8} className="text-slate-900" />
       <span>{children || '-'}</span>
     </div>
   );
@@ -65,7 +65,7 @@ const StatCard = ({ label, value, tone = 'teal' }) => {
         <Car size={19} strokeWidth={2.1} />
       </div>
       <p className="text-lg font-semibold leading-none text-slate-700">{value}</p>
-      <p className="mt-2 text-[15px] font-semibold text-slate-400">{label}</p>
+      <p className="mt-2 text-sm font-semibold text-slate-400">{label}</p>
     </div>
   );
 };
@@ -156,8 +156,8 @@ const OwnerDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
-      <div className="p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader module="Owner Management" page="Owner Details" title="Owner Details" backto="/taxi/admin/owners" />
 
         <div className="mt-6">
@@ -192,7 +192,7 @@ const OwnerDetails = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-100 px-4">
+        <div className="border-t border-slate-200 px-4">
           <div className="flex flex-wrap gap-0">
             {tabs.map((tab) => (
               <button
@@ -201,8 +201,8 @@ const OwnerDetails = () => {
                 onClick={() => setActiveTab(tab)}
                 className={`border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
                   activeTab === tab
-                    ? 'border-teal-500 bg-slate-50 text-gray-950'
-                    : 'border-transparent text-gray-950 hover:bg-slate-50'
+                    ? 'border-teal-500 bg-slate-50 text-slate-900'
+                    : 'border-transparent text-slate-900 hover:bg-slate-50'
                 }`}
               >
                 {tab}

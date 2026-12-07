@@ -23,7 +23,7 @@ const OwnerFormPanel = ({
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <div className="p-6 lg:p-8">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader
           module="Owner Management"
           page={backLabel}
@@ -41,7 +41,7 @@ const OwnerFormPanel = ({
 
         <div className="mt-6">
           <div className={adminCardClass}>
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
           <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
             <User size={18} />
           </div>

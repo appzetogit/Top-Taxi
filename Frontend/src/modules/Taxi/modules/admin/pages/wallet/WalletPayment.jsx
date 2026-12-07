@@ -115,7 +115,7 @@ const WalletPayment = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-1.5 text-xs text-gray-400">
           <span>Wallet</span>
@@ -135,7 +135,7 @@ const WalletPayment = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-xl border border-gray-200 bg-white p-6">
-            <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
+            <div className="mb-6 flex items-center gap-3 border-b border-slate-200 pb-4">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                 <Search size={18} />
               </div>
@@ -199,7 +199,7 @@ const WalletPayment = () => {
                         setHistory([]);
                         setBalance(0);
                       }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-gray-200 bg-white px-2 py-1 text-[11px] font-medium text-gray-500 hover:bg-gray-50"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-50"
                     >
                       Clear
                     </button>
@@ -234,7 +234,7 @@ const WalletPayment = () => {
               </div>
 
               {selectedEntity && (
-                <form onSubmit={handleSubmit} className="space-y-4 border-t border-gray-100 pt-5">
+                <form onSubmit={handleSubmit} className="space-y-4 border-t border-slate-200 pt-5">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Amount (INR)</label>
@@ -291,7 +291,7 @@ const WalletPayment = () => {
             <div className="rounded-xl border border-gray-200 bg-white p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <p className="text-xs font-semibold tracking-wide text-gray-500">
                     Current Balance
                   </p>
                   <h3 className="mt-2 text-3xl font-semibold text-gray-900">
@@ -320,7 +320,7 @@ const WalletPayment = () => {
           )}
 
           <div className="min-h-[420px] rounded-xl border border-gray-200 bg-white p-6">
-            <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-4">
+            <div className="mb-5 flex items-center justify-between border-b border-slate-200 pb-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                 <Clock size={16} className="text-gray-400" /> Transaction History
               </h2>
@@ -350,7 +350,7 @@ const WalletPayment = () => {
                 {history.map((tx) => (
                   <div
                     key={tx._id}
-                    className="flex items-center justify-between rounded-lg border border-gray-100 px-4 py-3 transition-colors hover:bg-gray-50"
+                    className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 transition-colors hover:bg-gray-50"
                   >
                     <div className="flex items-center gap-4">
                       <div
@@ -383,7 +383,7 @@ const WalletPayment = () => {
                       >
                         {tx.type === 'credit' ? '+' : '-'} INR {Number(tx.amount || 0).toLocaleString('en-IN')}
                       </p>
-                      <p className="mt-0.5 text-[11px] uppercase text-gray-400">{tx.type}</p>
+                      <p className="mt-0.5 text-xs text-gray-400">{tx.type}</p>
                     </div>
                   </div>
                 ))}

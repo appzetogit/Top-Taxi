@@ -105,7 +105,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-xs tracking-wide text-gray-500">
               <tr>
                 <th className="text-left px-4 py-3">Plan</th>
                 <th className="text-left px-4 py-3">Premium</th>
@@ -151,8 +151,8 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
       {form && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
           <form onSubmit={save} className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <h2 className="text-sm font-black text-gray-800 uppercase tracking-widest">{form.id ? 'Edit' : 'New'} Insurance Plan</h2>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+              <h2 className="text-sm font-bold text-gray-800 tracking-wide">{form.id ? 'Edit' : 'New'} Insurance Plan</h2>
               <button type="button" onClick={() => setForm(null)} className="text-gray-400 hover:text-gray-700"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-5">
@@ -219,7 +219,7 @@ const PlansTab = ({ plans, zones, vehicles, reload }) => {
                 </div>
               </div>
             </div>
-            <div className="flex justify-end gap-2 px-6 py-4 border-t border-gray-100 bg-gray-50">
+            <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-200 bg-gray-50">
               <button type="button" onClick={() => setForm(null)} className="px-4 py-2 text-sm font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg">Cancel</button>
               <button type="submit" disabled={saving} className="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-2">
                 {saving && <Loader2 size={14} className="animate-spin" />} Save
@@ -267,8 +267,8 @@ const InsuredRidesTab = ({ plans }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         {(data.totals || []).map((t) => (
           <div key={t.plan_id} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-            <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">{t.name}</div>
-            <div className="text-2xl font-black text-gray-900 mt-1">{rupees(t.premium_collected)}</div>
+            <div className="text-xs font-bold text-gray-500 tracking-wide">{t.name}</div>
+            <div className="text-2xl font-bold text-gray-900 mt-1">{rupees(t.premium_collected)}</div>
             <div className="text-xs text-gray-500 mt-1">{t.completed} completed of {t.insured} insured</div>
           </div>
         ))}
@@ -281,7 +281,7 @@ const InsuredRidesTab = ({ plans }) => {
           <p className="py-12 text-center text-sm font-bold text-gray-400">No insured rides</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-xs tracking-wide text-gray-500">
               <tr>
                 <th className="text-left px-4 py-3">Booked</th>
                 <th className="text-left px-4 py-3">Rider</th>
@@ -351,14 +351,14 @@ const RideInsurance = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8 font-sans">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-6 font-sans">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Price Management</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700 font-semibold tracking-tight uppercase">Ride Insurance</span>
+          <span className="text-gray-700 font-semibold tracking-tight ">Ride Insurance</span>
         </div>
-        <h1 className="text-xl font-bold text-gray-900 tracking-tight">RIDE INSURANCE</h1>
+        <h1 className="text-xl font-bold text-gray-900 tracking-tight">Ride Insurance</h1>
         <p className="text-xs text-gray-500 mt-1">
           Plans riders can add when booking. Charged only if the ride completes; never part of the driver&apos;s commission or earnings.
         </p>

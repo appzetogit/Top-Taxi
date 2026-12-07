@@ -43,7 +43,7 @@ const DriverRatings = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Drivers</span>
@@ -56,7 +56,7 @@ const DriverRatings = () => {
       </div>
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="p-4 border-b border-gray-100 flex items-center justify-between">
+        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-gray-500">
             <span>Show</span>
             <select className="border border-gray-200 rounded px-2 py-1 text-xs bg-white">
@@ -79,7 +79,7 @@ const DriverRatings = () => {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+              <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
                 <th className="px-6 py-3 text-left">Name</th>
                 <th className="px-4 py-3 text-left">Transport Type</th>
                 <th className="px-4 py-3 text-left">Mobile Number</th>

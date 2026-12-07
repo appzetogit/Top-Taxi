@@ -37,7 +37,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useTaxiTransportTypes } from '../../../../shared/hooks/useTaxiTransportTypes';
 
 const inputClass = "w-full border border-gray-200 rounded-md px-4 py-3 text-sm text-gray-800 bg-white focus:border-indigo-500 transition-all outline-none";
-const labelClass = "block text-[13px] font-semibold text-gray-700 mb-2.5";
+const labelClass = "block text-sm font-semibold text-gray-700 mb-2.5";
 const paymentTypeOptions = [
    { value: 'cash', label: 'Cash' },
    { value: 'online', label: 'Online' },
@@ -366,29 +366,29 @@ const SetPrices = ({ mode }) => {
    });
 
    return (
-      <div className="min-h-screen bg-[#F8F9FD] flex flex-col font-sans">
+      <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
          <AnimatePresence mode="wait">
             {view === 'list' ? (
                <motion.div
                   key="list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                  className="p-6 lg:p-8 space-y-4"
+                  className="p-6 lg:p-6 space-y-4"
                >
                   {/* Header */}
-                  <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-6">
-                     <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">SET PRICES</h1>
-                     <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium tracking-tight">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
+                     <h1 className="text-sm font-bold text-[#1E293B] tracking-wide">Set Prices</h1>
+                     <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium tracking-tight">
                         <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => fetchInitialData()}>Set Prices</span>
                         <ChevronRight size={10} className="text-slate-300" />
                         <span className="text-slate-800 font-bold">Listing</span>
                      </div>
                   </div>
 
-                  <div className="bg-white rounded-md border border-gray-100 shadow-sm overflow-hidden">
-                     <div className="p-5 flex items-center justify-between border-b border-gray-50 bg-white px-8">
+                  <div className="bg-white rounded-md border border-slate-200 shadow-sm overflow-hidden">
+                     <div className="p-5 flex items-center justify-between border-b border-slate-200 bg-white px-6">
                         <div className="flex items-center gap-2 text-sm text-slate-400 font-medium">
                            <span>show</span>
                            <div className="relative">
-                              <select className="appearance-none bg-white border border-gray-200 rounded px-4 py-1.5 pr-8 focus:outline-none focus:border-indigo-500 cursor-pointer text-slate-700 font-bold text-[13px]">
+                              <select className="appearance-none bg-white border border-gray-200 rounded px-4 py-1.5 pr-8 focus:outline-none focus:border-indigo-500 cursor-pointer text-slate-700 font-bold text-sm">
                                  <option>10</option>
                               </select>
                               <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
@@ -410,29 +410,29 @@ const SetPrices = ({ mode }) => {
 
                      <div className="overflow-x-auto">
                         <table className="w-full text-left">
-                           <thead className="bg-[#FBFCFF]">
-                              <tr className="border-b border-gray-100 text-[11px] text-slate-800 uppercase font-black tracking-[0.1em]">
-                                 <th className="px-8 py-5">Zone</th>
-                                 <th className="px-8 py-5">Transport Type</th>
-                                 <th className="px-8 py-5">Vehicle Type</th>
-                                 <th className="px-8 py-5">Status</th>
-                                 <th className="px-8 py-5 text-right pr-12">Action</th>
+                           <thead className="bg-slate-50">
+                              <tr className="border-b border-slate-200 text-xs text-slate-800 font-bold tracking-wide">
+                                 <th className="px-6 py-5">Zone</th>
+                                 <th className="px-6 py-5">Transport Type</th>
+                                 <th className="px-6 py-5">Vehicle Type</th>
+                                 <th className="px-6 py-5">Status</th>
+                                 <th className="px-6 py-5 text-right pr-12">Action</th>
                               </tr>
                            </thead>
                            <tbody className="divide-y divide-gray-50">
                               {loading && prizes.length === 0 ? (
-                                 <tr><td colSpan="5" className="py-24 text-center text-slate-300 font-bold uppercase tracking-widest text-xs animate-pulse">Syncing Price Matrix...</td></tr>
+                                 <tr><td colSpan="5" className="py-24 text-center text-slate-300 font-bold tracking-wide text-xs animate-pulse">Syncing Price Matrix...</td></tr>
                               ) : filteredPrizes.length === 0 ? (
                                  <tr><td colSpan="5" className="py-24 text-center text-slate-400 italic">No price rules configured.</td></tr>
                               ) : (
                                  filteredPrizes.map((prize) => (
                                     <tr key={prize.id || prize._id} className="hover:bg-slate-50/50 transition-colors">
-                                       <td className="px-8 py-6 text-sm font-semibold text-slate-700">{prize.zone_name || 'India'}</td>
-                                       <td className="px-8 py-6 text-sm text-slate-600 font-medium">
+                                       <td className="px-6 py-6 text-sm font-semibold text-slate-700">{prize.zone_name || 'India'}</td>
+                                       <td className="px-6 py-6 text-sm text-slate-600 font-medium">
                                           {prize.transport_type === 'both' ? 'All' : (prize.transport_type === 'taxi' ? 'Ride Hailing' : (prize.transport_type || 'All'))}
                                        </td>
-                                       <td className="px-8 py-6 text-sm text-slate-800 font-bold">{prize.vehicle_type_name || 'Premium Car'}</td>
-                                       <td className="px-8 py-6">
+                                       <td className="px-6 py-6 text-sm text-slate-800 font-bold">{prize.vehicle_type_name || 'Premium Car'}</td>
+                                       <td className="px-6 py-6">
                                           <StatusToggle active={Number(prize.active) === 1} onToggle={async () => {
                                              try {
                                                 await fetch(`${baseUrl}/types/set-prices/${prize.id || prize._id}`, {
@@ -444,7 +444,7 @@ const SetPrices = ({ mode }) => {
                                              } catch (e) { }
                                           }} />
                                        </td>
-                                       <td className="px-8 py-6 text-right pr-12">
+                                       <td className="px-6 py-6 text-right pr-12">
                                           <div className="flex items-center justify-end gap-2">
                                              <button onClick={() => navigate(`/taxi/admin/pricing/set-price/edit/${prize.id || prize._id}`)} className="w-8 h-8 flex items-center justify-center bg-[#FFF7ED] text-[#F97316] rounded transition-colors hover:bg-primary-orange/10"><Edit2 size={14} /></button>
                                              <button
@@ -457,7 +457,7 @@ const SetPrices = ({ mode }) => {
                                              <button
                                                 title="Surge"
                                                 onClick={() => navigate(`/taxi/admin/pricing/set-price/surge/${prize.id || prize._id}`)}
-                                                className="w-8 h-8 flex items-center justify-center bg-[#FEF2F2] text-[#EF4444] rounded transition-colors hover:bg-red-100"
+                                                className="w-8 h-8 flex items-center justify-center bg-slate-50 text-[#EF4444] rounded transition-colors hover:bg-red-100"
                                              >
                                                 <Zap size={14} />
                                              </button>
@@ -481,31 +481,31 @@ const SetPrices = ({ mode }) => {
             ) : (
                <motion.div
                   key="create" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                  className="p-6 lg:p-8 space-y-6"
+                  className="p-6 lg:p-6 space-y-6"
                >
                   {/* Form Header */}
-                  <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-8">
-                     <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">{mode === 'edit' ? 'EDIT' : 'CREATE'}</h1>
-                     <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-8">
+                     <h1 className="text-sm font-bold text-[#1E293B] tracking-wide">{mode === 'edit' ? 'EDIT' : 'CREATE'}</h1>
+                     <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => navigate('/taxi/admin/pricing/set-price')}>Set Prices</span>
                         <ChevronRight size={10} className="text-slate-300" />
                         <span className="text-slate-800 font-bold">{mode === 'edit' ? 'Edit' : 'Create'}</span>
                      </div>
                   </div>
 
-                  <div className="bg-white rounded-md border border-gray-100 shadow-sm p-4 lg:p-10 relative">
+                  <div className="bg-white rounded-md border border-slate-200 shadow-sm p-4 lg:p-6 relative">
                      {loading && mode === 'edit' && (
                         <div className="absolute inset-0 bg-white/80 z-20 flex flex-col items-center justify-center gap-4">
                            <Loader2 className="animate-spin text-indigo-600" size={40} />
-                           <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Hydrating Form State...</p>
+                           <p className="text-xs font-bold text-slate-400 tracking-wide">Hydrating Form State...</p>
                         </div>
                      )}
 
                      <div className="flex justify-end mb-4">
-                        <button className="text-[11px] font-bold text-[#00BFA5] underline decoration-dotted underline-offset-4">How It Works</button>
+                        <button className="text-xs font-bold text-[#00BFA5] underline decoration-dotted underline-offset-4">How It Works</button>
                      </div>
 
-                     <form onSubmit={handleSave} className="space-y-10">
+                     <form onSubmit={handleSave} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                            {/* Column System */}
                            <div>
@@ -563,7 +563,7 @@ const SetPrices = ({ mode }) => {
                                           >
                                              <div className="flex items-center gap-3">
                                                 <div
-                                                   className={`flex h-5 w-5 items-center justify-center rounded border text-[11px] font-black ${isSelected
+                                                   className={`flex h-5 w-5 items-center justify-center rounded border text-xs font-bold ${isSelected
                                                          ? 'border-emerald-500 bg-emerald-500 text-white'
                                                          : 'border-slate-300 bg-white text-transparent'
                                                       }`}
@@ -571,8 +571,8 @@ const SetPrices = ({ mode }) => {
                                                    ?
                                                 </div>
                                                 <div>
-                                                   <p className="text-[13px] font-bold text-slate-800">{option.label}</p>
-                                                   <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                                                   <p className="text-sm font-bold text-slate-800">{option.label}</p>
+                                                   <p className="text-xs font-medium tracking-wide text-slate-400">
                                                       {option.value}
                                                    </p>
                                                 </div>
@@ -587,19 +587,19 @@ const SetPrices = ({ mode }) => {
                                     value={normalizePaymentTypes(formData.payment_type).join(',')}
                                     onChange={() => { }}
                                  />
-                                 <p className="text-[11px] font-medium text-slate-400">Tap as many payment types as you want to allow for this pricing rule.</p>
+                                 <p className="text-xs font-medium text-slate-400">Tap as many payment types as you want to allow for this pricing rule.</p>
                                  <div className="flex flex-wrap gap-2">
                                     {normalizePaymentTypes(formData.payment_type).length ? (
                                        normalizePaymentTypes(formData.payment_type).map((type) => (
                                           <span
                                              key={type}
-                                             className="rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-emerald-700"
+                                             className="rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-bold tracking-wide text-emerald-700"
                                           >
                                              {paymentTypeOptions.find((option) => option.value === type)?.label || type}
                                           </span>
                                        ))
                                     ) : (
-                                       <span className="text-[11px] font-medium text-rose-500">Select at least one payment type.</span>
+                                       <span className="text-xs font-medium text-rose-500">Select at least one payment type.</span>
                                     )}
                                  </div>
                               </div>
@@ -699,13 +699,13 @@ const SetPrices = ({ mode }) => {
                            <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-12 pt-4">
                               <div className="flex items-center gap-2 pt-2 ml-1">
                                  <input type="checkbox" className="w-4 h-4 rounded border-gray-300 pointer-events-auto" checked={formData.enable_airport_ride} onChange={e => setFormData(p => ({ ...p, enable_airport_ride: e.target.checked }))} />
-                                 <span className="text-[13px] font-semibold text-gray-700">Enable Airport Ride</span>
+                                 <span className="text-sm font-semibold text-gray-700">Enable Airport Ride</span>
                               </div>
                            </div>
 
                            {formData.enable_airport_ride && (
-                              <div className="md:col-span-2 space-y-6 pt-6 border-t border-gray-100 mt-4">
-                                 <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Airport Ride</h2>
+                              <div className="md:col-span-2 space-y-6 pt-6 border-t border-slate-200 mt-4">
+                                 <h2 className="text-base font-bold text-[#1E293B] tracking-wide">Airport Ride</h2>
                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                                     <div>
                                        <label className={labelClass}>Airport Surge Fee <span className="text-rose-500">*</span></label>
@@ -738,13 +738,13 @@ const SetPrices = ({ mode }) => {
                            <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-12">
                               <div className="flex items-center gap-2 pt-2 ml-1">
                                  <input type="checkbox" className="w-4 h-4 rounded border-gray-300 pointer-events-auto" checked={formData.enable_outstation_ride} onChange={e => setFormData(p => ({ ...p, enable_outstation_ride: e.target.checked }))} />
-                                 <span className="text-[13px] font-semibold text-gray-700">Enable Outstation Ride</span>
+                                 <span className="text-sm font-semibold text-gray-700">Enable Outstation Ride</span>
                               </div>
                            </div>
 
                            {formData.enable_outstation_ride && (
-                              <div className="md:col-span-2 space-y-6 pt-6 border-t border-gray-100 mt-4">
-                                 <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Outstation</h2>
+                              <div className="md:col-span-2 space-y-6 pt-6 border-t border-slate-200 mt-4">
+                                 <h2 className="text-base font-bold text-[#1E293B] tracking-wide">Outstation</h2>
                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                                     <div>
                                        <label className={labelClass}>Base Price <span className="text-rose-500">*</span></label>
@@ -780,8 +780,8 @@ const SetPrices = ({ mode }) => {
                         </div>
 
                         {/* Section: Cancellation Fee */}
-                        <div className="space-y-6 pt-6 border-t border-gray-100">
-                           <h2 className="text-base font-bold text-[#1E293B] uppercase tracking-wider">Cancellation Fee Settings</h2>
+                        <div className="space-y-6 pt-6 border-t border-slate-200">
+                           <h2 className="text-base font-bold text-[#1E293B] tracking-wide">Cancellation Fee Settings</h2>
 
                            <div className="flex items-center gap-2">
                               <input
@@ -904,7 +904,7 @@ const SetPrices = ({ mode }) => {
                               </div>
                            )}
 
-                           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-4 border-t border-dashed border-gray-100">
+                           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-4 border-t border-dashed border-slate-200">
                               <div>
                                  <label className={labelClass}>Cancellation Fee Destination <span className="text-rose-500">*</span></label>
                                  <div className="relative">
@@ -920,7 +920,7 @@ const SetPrices = ({ mode }) => {
 
                         {/* Footer Action */}
                         <div className="pt-8 flex justify-end">
-                           <button type="submit" disabled={saving} className="px-12 py-3.5 bg-[#00BFA5] text-white rounded text-[13px] font-bold shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
+                           <button type="submit" disabled={saving} className="px-12 py-3.5 bg-[#00BFA5] text-white rounded text-sm font-bold shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
                               {saving && <Loader2 size={16} className="animate-spin" />}
                               {saving ? 'Saving Changes...' : 'Save'}
                            </button>

@@ -41,7 +41,7 @@ const HeaderFooter = () => {
   const cardClass = "bg-white rounded-xl border border-gray-200 p-6";
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans pb-20">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans pb-20">
       
       {/* Header Area */}
       <div className="mb-6">
@@ -55,11 +55,11 @@ const HeaderFooter = () => {
         </div>
       </div>
 
-      <div className="space-y-8 max-w-6xl mx-auto">
+      <div className="space-y-6 max-w-6xl mx-auto">
         
         {/* Colors Selection Card */}
         <div className={cardClass}>
-           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                  <Layout size={18} />
               </div>
@@ -69,12 +69,12 @@ const HeaderFooter = () => {
               </div>
            </div>
            
-           <div className="flex items-center gap-4 mb-4 bg-gray-50 p-4 rounded-lg border border-gray-100 border-dashed">
+           <div className="flex items-center gap-4 mb-4 bg-gray-50 p-4 rounded-lg border border-slate-200 border-dashed">
               <div className="w-8 h-8 rounded-md shadow-sm border border-white" style={{ backgroundColor: '#0ab39c' }}></div>
               <input 
                 value="#0ab39c" 
                 readOnly
-                className="w-24 border border-gray-200 rounded-md px-2 py-1.5 text-xs font-black text-gray-400 text-center bg-white outline-none" 
+                className="w-24 border border-gray-200 rounded-md px-2 py-1.5 text-xs font-bold text-gray-400 text-center bg-white outline-none" 
               />
               <span className="text-xs font-semibold text-gray-400 italic">
                 (You can choose and copy color code from here and paste to below input fields)
@@ -104,7 +104,7 @@ const HeaderFooter = () => {
               </div>
            </div>
 
-           <div className="flex justify-end mt-8 border-t border-gray-50 pt-6">
+           <div className="flex justify-end mt-8 border-t border-slate-200 pt-6">
               <button 
                 onClick={handleUpdate}
                 disabled={loading}
@@ -131,24 +131,24 @@ const HeaderFooter = () => {
            </div>
 
            {/* Preview Mockup */}
-           <div className="mb-10 bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-inner">
+           <div className="mb-10 bg-gray-50 rounded-xl p-6 border border-slate-200 shadow-inner">
               <div className="w-full bg-white rounded-lg p-5 border border-gray-200 shadow-sm flex items-center justify-between">
                  {appLogo ? (
                    <img src={appLogo} alt={`${appName} logo`} className="h-5 opacity-80" />
                  ) : (
-                   <span className="text-sm font-black tracking-tight text-slate-900">{appName}</span>
+                   <span className="text-sm font-bold tracking-tight text-slate-900">{appName}</span>
                  )}
-                 <nav className="flex gap-8">
-                    <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest underline decoration-2 underline-offset-8 cursor-pointer">Home</span>
-                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer hover:text-gray-600 transition-colors">About Us</span>
-                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer hover:text-gray-600 transition-colors">Driver</span>
-                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer hover:text-gray-600 transition-colors">User</span>
+                 <nav className="flex gap-6">
+                    <span className="text-xs font-bold text-indigo-600 tracking-wide underline decoration-2 underline-offset-8 cursor-pointer">Home</span>
+                    <span className="text-xs font-bold text-gray-400 tracking-wide cursor-pointer hover:text-gray-600 transition-colors">About Us</span>
+                    <span className="text-xs font-bold text-gray-400 tracking-wide cursor-pointer hover:text-gray-600 transition-colors">Driver</span>
+                    <span className="text-xs font-bold text-gray-400 tracking-wide cursor-pointer hover:text-gray-600 transition-colors">User</span>
                  </nav>
                  <div className="flex items-center gap-4">
                     <div className="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center border border-indigo-100">
                        <Loader2 size={12} className="text-indigo-600 animate-spin-slow" />
                     </div>
-                    <button className="bg-indigo-600 text-white text-[10px] font-bold px-5 py-2 rounded-lg uppercase tracking-widest shadow-sm">Reserve Your Ride</button>
+                    <button className="bg-indigo-600 text-white text-xs font-bold px-5 py-2 rounded-lg tracking-wide shadow-sm">Reserve Your Ride</button>
                  </div>
               </div>
               <div className="h-1 bg-gray-900/5 mt-4 rounded-full w-full"></div>
@@ -165,13 +165,13 @@ const HeaderFooter = () => {
               <div className="w-[100px]"></div>
            </div>
 
-           <div className="overflow-hidden border border-gray-100 rounded-xl shadow-sm">
+           <div className="overflow-hidden border border-slate-200 rounded-xl shadow-sm">
               <table className="w-full text-left border-collapse">
-                 <thead className="bg-[#F9FAFB] border-b border-gray-100">
+                 <thead className="bg-slate-50 border-b border-slate-200">
                     <tr>
-                       <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Title</th>
-                       <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-center">Language</th>
-                       <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-right">Actions</th>
+                       <th className="px-6 py-4 text-xs font-bold text-gray-400 tracking-wide">Title</th>
+                       <th className="px-6 py-4 text-xs font-bold text-gray-400 tracking-wide text-center">Language</th>
+                       <th className="px-6 py-4 text-xs font-bold text-gray-400 tracking-wide text-right">Actions</th>
                     </tr>
                  </thead>
                  <tbody className="divide-y divide-gray-100">
@@ -179,13 +179,13 @@ const HeaderFooter = () => {
                        <tr key={idx} className="hover:bg-gray-50/50 transition-all group">
                           <td className="px-6 py-5 text-sm font-semibold text-gray-700">{row.title}</td>
                           <td className="px-6 py-5 text-sm font-medium text-gray-500 text-center">
-                             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[11px] font-bold text-gray-500 border border-gray-200">
+                             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-500 border border-gray-200">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 {row.language}
                              </span>
                           </td>
                           <td className="px-6 py-5 text-right">
-                             <button className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-100 bg-white text-gray-400 hover:text-indigo-600 hover:border-indigo-100 hover:bg-indigo-50 transition-all shadow-sm">
+                             <button className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-gray-400 hover:text-indigo-600 hover:border-indigo-100 hover:bg-indigo-50 transition-all shadow-sm">
                                 <MoreVertical size={16} />
                              </button>
                           </td>

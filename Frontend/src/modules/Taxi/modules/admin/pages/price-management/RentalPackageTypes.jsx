@@ -144,26 +144,26 @@ const RentalPackageTypes = ({ mode: propMode }) => {
 
   if (isList) {
     return (
-      <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
+      <div className="min-h-screen bg-slate-50 animate-in fade-in duration-500 font-sans flex flex-col">
         {/* Header Section */}
-        <div className="bg-white border-b border-gray-100 px-8 py-5 flex items-center justify-between shrink-0 shadow-sm relative z-10">
-          <h1 className="text-[14px] font-black text-slate-800 uppercase tracking-tight">RENTAL PACKAGES</h1>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+        <div className="bg-white border-b border-slate-200 px-6 py-5 flex items-center justify-between shrink-0 shadow-sm relative z-10">
+          <h1 className="text-sm font-bold text-slate-800 tracking-tight">Rental Packages</h1>
+          <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
             <span>Pricing</span>
             <ChevronRight size={12} className="opacity-30" />
             <span className="text-gray-500">Rental Packages</span>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-8 lg:p-10">
+        <div className="flex-1 overflow-y-auto p-6 lg:p-6">
           <motion.div 
             key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
             className="max-w-7xl mx-auto"
           >
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden min-h-[500px]">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden min-h-[500px]">
               {/* Toolbar */}
-              <div className="p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="flex items-center gap-3 text-[13px] text-gray-400 font-medium">
+              <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="flex items-center gap-3 text-sm text-gray-400 font-medium">
                   <span>show</span>
                   <select 
                     value={entriesPerPage} onChange={(e) => setEntriesPerPage(Number(e.target.value))}
@@ -185,12 +185,12 @@ const RentalPackageTypes = ({ mode: propMode }) => {
                       className="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 outline-none transition-all w-64"
                     />
                   </div>
-                  <button className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#D95B3D] transition-colors">
+                  <button className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#D95B3D] transition-colors">
                     <Filter size={16} /> Filters
                   </button>
                   <button 
                     onClick={() => navigate("create")}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#2D3870] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#2D3870] transition-colors"
                   >
                     <Plus size={18} /> Add Package
                   </button>
@@ -198,15 +198,15 @@ const RentalPackageTypes = ({ mode: propMode }) => {
               </div>
 
               {/* Table */}
-              <div className="px-8 pb-8">
+              <div className="px-6 pb-8">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
                     <thead>
                       <tr className="bg-[#E9E9E9]">
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Name</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Transport Type</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Status</th>
-                        <th className="px-6 py-4 text-right text-[13px] font-bold text-slate-700">Action</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Name</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Transport Type</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Status</th>
+                        <th className="px-6 py-4 text-right text-sm font-bold text-slate-700">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
@@ -222,11 +222,11 @@ const RentalPackageTypes = ({ mode: propMode }) => {
                             <td className="px-6 py-5">
                               <div className="flex items-center gap-3">
                                 <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><Clock size={16} /></div>
-                                <span className="text-[14px] font-bold text-slate-700">{p.name}</span>
+                                <span className="text-sm font-bold text-slate-700">{p.name}</span>
                               </div>
                             </td>
                             <td className="px-6 py-5">
-                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${p.transport_type === 'taxi' ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'bg-primary-orange/5 text-accent-orange border border-primary-orange/10'}`}>
+                              <span className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide ${p.transport_type === 'taxi' ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'bg-primary-orange/5 text-accent-orange border border-primary-orange/10'}`}>
                                 {p.transport_type || 'Taxi'}
                               </span>
                             </td>
@@ -268,24 +268,24 @@ const RentalPackageTypes = ({ mode: propMode }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
+    <div className="min-h-screen bg-slate-50 animate-in fade-in duration-500 font-sans flex flex-col">
       {/* Create/Edit Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between shrink-0 shadow-sm relative z-10">
-        <h1 className="text-[14px] font-black text-slate-900 uppercase tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
-        <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0 shadow-sm relative z-10">
+        <h1 className="text-sm font-bold text-slate-900 tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
+        <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
           <span className="hover:text-indigo-600 cursor-pointer" onClick={() => navigate("/admin/pricing/rental-packages")}>Rental Package Types</span>
           <ChevronRight size={12} className="opacity-50" />
-          <span className="text-gray-700 uppercase">{isEdit ? 'Edit' : 'Create'}</span>
+          <span className="text-gray-700 ">{isEdit ? 'Edit' : 'Create'}</span>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-8 lg:p-10 shrink-0">
+      <div className="flex-1 overflow-y-auto p-6 lg:p-6 shrink-0">
         <motion.div 
           key="form" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
-          className="max-w-[1400px] mx-auto bg-white rounded shadow-sm border border-gray-100 mb-20 relative"
+          className="max-w-[1400px] mx-auto bg-white rounded shadow-sm border border-slate-200 mb-20 relative"
         >
           {/* Main Content Area */}
-          <div className="p-8 lg:px-12 lg:py-10 border-b border-gray-100 border-dashed">
+          <div className="p-6 lg:px-12 lg:py-10 border-b border-slate-200 border-dashed">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
               <div className="space-y-1.5 font-sans">
                 <label className={labelClass}>Transport Type *</label>
@@ -320,7 +320,7 @@ const RentalPackageTypes = ({ mode: propMode }) => {
             </div>
           </div>
 
-          <div className="p-8 flex justify-end items-center gap-4">
+          <div className="p-6 flex justify-end items-center gap-4">
              <button 
                 onClick={() => navigate('/taxi/admin/pricing/rental-packages')}
                 className="px-6 py-2.5 bg-gray-50 text-gray-500 rounded text-sm font-semibold hover:bg-gray-100 transition-all active:scale-95 border border-gray-200"
@@ -329,7 +329,7 @@ const RentalPackageTypes = ({ mode: propMode }) => {
              </button>
              <button 
                 onClick={handleSubmit} disabled={submitting}
-                className="px-10 py-2.5 bg-[#3B488C] text-white rounded text-sm font-bold hover:bg-[#2D3870] transition-all shadow-md active:scale-95 flex items-center gap-2 group"
+                className="px-6 py-2.5 bg-[#3B488C] text-white rounded text-sm font-bold hover:bg-[#2D3870] transition-all shadow-md active:scale-95 flex items-center gap-2 group"
               >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} className="group-hover:scale-110 transition-transform" />}
                 {isEdit ? 'Update' : 'Save'}

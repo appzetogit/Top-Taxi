@@ -83,7 +83,7 @@ const MailSettings = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans">
       <ManagedInMasterNotice what="The mail server" />
       
       {/* Header Block */}
@@ -107,7 +107,7 @@ const MailSettings = () => {
         {/* Main Card */}
         <form onSubmit={handleUpdate} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           {/* Card Header */}
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-white">
+          <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-white">
              <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                    <Server size={20} />
@@ -121,13 +121,13 @@ const MailSettings = () => {
                 type="button"
                 onClick={handleTestMail}
                 disabled={testing}
-                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors uppercase tracking-wider"
+                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors tracking-wide"
              >
                 {testing ? <Loader2 size={12} className="animate-spin" /> : <><Send size={12} /> Send Test Mail</>}
              </button>
           </div>
 
-          <div className="p-8 space-y-8">
+          <div className="p-6 space-y-6">
              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 <div className="md:col-span-1">
@@ -203,8 +203,8 @@ const MailSettings = () => {
                    </div>
                 </div>
 
-                <div className="md:col-span-2 pt-4 border-t border-gray-50">
-                   <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Sender Information</h4>
+                <div className="md:col-span-2 pt-4 border-t border-slate-200">
+                   <h4 className="text-xs font-bold text-gray-400 tracking-wide mb-4">Sender Information</h4>
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                          <label className={labelClass}>"From" Email Address</label>
@@ -234,15 +234,15 @@ const MailSettings = () => {
           </div>
 
           {/* Card Footer */}
-          <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[10px] text-gray-400 font-semibold uppercase tracking-widest px-2">
+          <div className="p-6 bg-gray-50/50 border-t border-slate-200 flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs text-gray-400 font-semibold tracking-wide px-2">
               <ShieldCheck size={12} className="text-gray-300" />
               Verified Connection
             </div>
             <button 
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 px-8 py-3 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-sm active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-sm active:scale-95 disabled:opacity-50"
             >
               {submitting ? (
                 <><Loader2 size={16} className="animate-spin" /> Saving Configuration...</>

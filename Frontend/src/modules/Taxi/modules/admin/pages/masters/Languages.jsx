@@ -63,7 +63,7 @@ const Languages = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
         <span>Masters</span>
@@ -82,7 +82,7 @@ const Languages = () => {
       {/* Table Card */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {/* Toolbar */}
-        <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-4">
+        <div className="p-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-gray-500">
             <span>Show</span>
             <select className="border border-gray-200 rounded px-2 py-1 text-xs bg-white">
@@ -118,7 +118,7 @@ const Languages = () => {
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
+              <tr className="bg-gray-50 border-b border-slate-200">
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Name</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Code</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Default</th>
@@ -173,7 +173,7 @@ const Languages = () => {
 
         {/* Footer */}
         {!isLoading && filtered.length > 0 && (
-          <div className="px-6 py-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+          <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-gray-400">
             <span>Showing 1 to {filtered.length} of {filtered.length} entries</span>
             <div className="flex items-center gap-1">
               <button className="px-3 py-1.5 hover:text-gray-600 transition-colors">Prev</button>

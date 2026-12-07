@@ -61,7 +61,7 @@ const HeaderBlock = ({ isCreateRoute, onBack }) => (
 
 const SectionCard = ({ icon: Icon, title, description, children }) => (
   <div className="bg-white rounded-xl border border-gray-200 p-6">
-    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
       <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
         <Icon size={18} />
       </div>
@@ -283,7 +283,7 @@ const SendNotification = () => {
               </div>
 
               {isFilterOpen ? (
-                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-200 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
                   <div>
                     <FieldLabel>Service Location</FieldLabel>
                     <select

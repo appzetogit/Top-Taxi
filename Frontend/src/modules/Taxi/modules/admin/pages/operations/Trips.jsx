@@ -32,7 +32,7 @@ const deleteQuestion = (row) =>
 
 const Trips = () => (
   <RideOperationsPage
-    title="RIDE REQUESTS"
+    title="Ride Requests"
     breadcrumb={['Operations', 'Ride Requests']}
     tabs={TABS}
     loadRows={adminService.getRideRequests}

@@ -172,11 +172,11 @@ const ServiceLocation = ({ mode }) => {
 
   if (isList) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6 lg:p-8 animate-in fade-in duration-500 font-sans">
+      <div className="min-h-screen bg-gray-50 p-6 lg:p-6 animate-in fade-in duration-500 font-sans">
         <div className="max-w-7xl mx-auto space-y-6">
           {/* Header */}
           <div>
-            <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2 font-medium uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2 font-medium tracking-wide">
               <span>Pricing</span>
               <ChevronRight size={12} />
               <span className="text-gray-700">Service Locations</span>
@@ -202,21 +202,21 @@ const ServiceLocation = ({ mode }) => {
               { label: 'Operational Hubs', value: Array.isArray(locations) ? locations.length : 0, icon: MapPin, color: 'emerald' },
               { label: 'Active Currencies', value: Array.isArray(locations) ? [...new Set(locations.map(l => l.currency_code))].filter(Boolean).length : 0, icon: DollarSign, color: 'blue' }
             ].map((stat, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 group hover:border-indigo-100 transition-colors">
+              <div key={i} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4 group hover:border-indigo-100 transition-colors">
                 <div className={`w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 border border-indigo-100 shadow-sm group-hover:scale-110 transition-transform`}>
                   <stat.icon size={24} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{stat.label}</p>
-                  <h3 className="text-2xl font-black text-gray-900 mt-1">{stat.value}</h3>
+                  <p className="text-xs font-bold text-gray-400 tracking-wide">{stat.label}</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</h3>
                 </div>
               </div>
             ))}
           </div>
 
           {/* List Table */}
-          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-            <div className="p-4 bg-gray-50/50 border-b border-gray-100">
+          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <div className="p-4 bg-gray-50/50 border-b border-slate-200">
               <div className="relative w-full max-w-sm">
                 <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input 
@@ -231,12 +231,12 @@ const ServiceLocation = ({ mode }) => {
               {loading ? (
                  <div className="flex flex-col items-center justify-center py-24 gap-3">
                     <Loader2 className="animate-spin text-indigo-600" size={32} />
-                    <p className="text-[10px] uppercase font-black text-gray-400 tracking-widest">Validating Market Access</p>
+                    <p className="text-xs font-bold text-gray-400 tracking-wide">Validating Market Access</p>
                  </div>
               ) : filteredLocations.length > 0 ? (
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-gray-50/50 border-b border-gray-100 text-[10px] uppercase font-bold text-gray-400 tracking-widest">
+                    <tr className="bg-gray-50/50 border-b border-slate-200 text-xs font-bold text-gray-400 tracking-wide">
                       <th className="px-6 py-4">Sector Name</th>
                       <th className="px-6 py-4">Jurisdiction</th>
                       <th className="px-6 py-4 text-center">Settlement</th>
@@ -254,11 +254,11 @@ const ServiceLocation = ({ mode }) => {
                            </div>
                         </td>
                         <td className="px-6 py-4">
-                           <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">{typeof l.country === 'object' ? l.country?.name : l.country || '-'}</span>
+                           <span className="text-xs font-bold text-gray-600 tracking-wide">{typeof l.country === 'object' ? l.country?.name : l.country || '-'}</span>
                         </td>
                         <td className="px-6 py-4 text-center">
-                           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-50 border border-gray-100 rounded-lg">
-                              <span className="text-[10px] font-black text-indigo-600">{l.currency_code}</span>
+                           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-50 border border-slate-200 rounded-lg">
+                              <span className="text-xs font-bold text-indigo-600">{l.currency_code}</span>
                               <span className="text-xs font-bold text-gray-400">{l.currency_symbol}</span>
                            </div>
                         </td>
@@ -279,7 +279,7 @@ const ServiceLocation = ({ mode }) => {
                 </table>
               ) : (
                 <div className="py-24 text-center">
-                  <div className="w-16 h-16 bg-gray-50 rounded-2xl border border-gray-100 flex items-center justify-center text-gray-200 mx-auto mb-4 tracking-tighter"><Globe size={32} /></div>
+                  <div className="w-16 h-16 bg-gray-50 rounded-xl border border-slate-200 flex items-center justify-center text-gray-200 mx-auto mb-4 tracking-tighter"><Globe size={32} /></div>
                   <h3 className="text-sm font-bold text-gray-900 mb-1">No Hubs Discovered</h3>
                   <p className="text-xs text-gray-400 max-w-xs mx-auto">Initialize service locations to define your operational footprint.</p>
                 </div>
@@ -292,12 +292,12 @@ const ServiceLocation = ({ mode }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 animate-in fade-in duration-500 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 animate-in fade-in duration-500 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header - Matching Image */}
         <div className="flex items-center justify-between mb-4">
-            <h1 className="text-lg font-black text-gray-900 uppercase tracking-tight">{isCreate ? 'CREATE' : 'EDIT'}</h1>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+            <h1 className="text-lg font-bold text-gray-900 tracking-tight">{isCreate ? 'CREATE' : 'EDIT'}</h1>
+            <div className="flex items-center gap-1.5 text-xs font-bold text-gray-400 tracking-wide">
               <span>Service Location</span>
               <ChevronRight size={12} className="text-gray-300" />
               <span className="text-gray-900">{isCreate ? 'Create' : 'Edit'}</span>
@@ -305,14 +305,14 @@ const ServiceLocation = ({ mode }) => {
         </div>
 
         {/* Form Card - Matching Image */}
-        <div className="bg-white rounded-[32px] border border-gray-100 shadow-xl shadow-gray-200/20 overflow-hidden p-10">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-xl shadow-gray-200/20 overflow-hidden p-6">
            {/* Language Tabs */}
-           <div className="flex items-center gap-8 border-b border-gray-100 mb-10">
+           <div className="flex items-center gap-6 border-b border-slate-200 mb-10">
               {ADMIN_LANGUAGE_OPTIONS.map(lang => (
                 <button 
                   key={lang}
                   onClick={() => setActiveLangTab(lang)}
-                  className={`pb-4 text-[13px] font-bold transition-all relative ${activeLangTab === lang ? 'text-emerald-500' : 'text-gray-400 hover:text-gray-600'}`}
+                  className={`pb-4 text-sm font-bold transition-all relative ${activeLangTab === lang ? 'text-emerald-500' : 'text-gray-400 hover:text-gray-600'}`}
                 >
                   {lang}
                   {activeLangTab === lang && (
@@ -322,7 +322,7 @@ const ServiceLocation = ({ mode }) => {
               ))}
            </div>
 
-           <form onSubmit={handleSave} className="space-y-8">
+           <form onSubmit={handleSave} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                  <div className="md:col-span-1 space-y-2">
                     <label className={labelClass}>Name <span className="text-rose-400">*</span></label>
@@ -395,7 +395,7 @@ const ServiceLocation = ({ mode }) => {
               <div className="pt-10 flex justify-end">
                  <button 
                     type="submit" disabled={saving}
-                    className="px-10 py-3 bg-[#38467F] text-white rounded-lg text-sm font-bold hover:bg-[#2D3866] transition-all shadow-lg active:scale-95 flex items-center gap-2"
+                    className="px-6 py-3 bg-[#38467F] text-white rounded-lg text-sm font-bold hover:bg-[#2D3866] transition-all shadow-lg active:scale-95 flex items-center gap-2"
                  >
                     {saving ? <Loader2 size={16} className="animate-spin" /> : null}
                     {isEdit ? 'Update' : 'Save'}

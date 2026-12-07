@@ -399,23 +399,23 @@ const BusBookingManager = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-3xl bg-slate-900 p-8 text-white shadow-xl shadow-slate-200">
+    <div className="space-y-6">
+      <section className="food-hero rounded-xl bg-slate-900 p-6 text-white shadow-xl shadow-slate-200">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold tracking-wide text-slate-300">
               <Ticket size={14} />
               Bus Booking Control
             </div>
-            <h1 className="text-3xl font-black tracking-tight">Manage Bus Bookings Setwise</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Manage Bus Bookings Setwise</h1>
             <p className="mt-4 text-sm font-medium leading-relaxed text-slate-400">
               Pick a bus, click seats to book them with passenger info, and unbook occupied seats directly from the admin panel.
             </p>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-white/5 px-5 py-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400">Selected Bus</p>
-            <p className="mt-2 text-lg font-black text-white">{selectedBus?.busName || 'Choose a bus'}</p>
+          <div className="rounded-xl border border-white/10 bg-white/5 px-5 py-4">
+            <p className="text-xs font-bold tracking-wide text-slate-400">Selected Bus</p>
+            <p className="mt-2 text-lg font-bold text-white">{selectedBus?.busName || 'Choose a bus'}</p>
             <p className="mt-1 text-xs font-semibold text-slate-300">
               {selectedBus?.route?.originCity || 'Origin'} to {selectedBus?.route?.destinationCity || 'Destination'}
             </p>
@@ -424,14 +424,14 @@ const BusBookingManager = () => {
       </section>
 
       <section className="grid gap-4 xl:grid-cols-5">
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm xl:col-span-2">
-          <label className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Bus</label>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2">
+          <label className="mb-2 block text-xs font-bold tracking-wide text-slate-400">Bus</label>
           <select
             value={filters.busServiceId}
             onChange={(event) =>
               setFilters((current) => ({ ...current, busServiceId: event.target.value, scheduleId: '' }))
             }
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
           >
             <option value="">Select bus</option>
             {buses.map((bus) => (
@@ -442,8 +442,8 @@ const BusBookingManager = () => {
           </select>
         </div>
 
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
-          <label className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Travel Date</label>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <label className="mb-2 block text-xs font-bold tracking-wide text-slate-400">Travel Date</label>
           <input
             type="date"
             value={filters.travelDate}
@@ -452,16 +452,16 @@ const BusBookingManager = () => {
               setFilters((current) => ({ ...current, travelDate: nextDate }));
               setMonth(getMonthValue(nextDate));
             }}
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
           />
         </div>
 
-            <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
-          <label className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Schedule</label>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <label className="mb-2 block text-xs font-bold tracking-wide text-slate-400">Schedule</label>
           <select
             value={filters.scheduleId}
             onChange={(event) => setFilters((current) => ({ ...current, scheduleId: event.target.value }))}
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
           >
             <option value="">Select schedule</option>
             {schedules.map((schedule) => (
@@ -472,12 +472,12 @@ const BusBookingManager = () => {
           </select>
         </div>
 
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
-          <label className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Status</label>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <label className="mb-2 block text-xs font-bold tracking-wide text-slate-400">Status</label>
           <select
             value={filters.status}
             onChange={(event) => setFilters((current) => ({ ...current, status: event.target.value }))}
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
           >
             <option value="all">All bookings</option>
             <option value="confirmed">Confirmed</option>
@@ -490,47 +490,47 @@ const BusBookingManager = () => {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-4">
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
               <Ticket size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Bookings</p>
-              <p className="mt-1 text-2xl font-black text-slate-900">{summary.totalBookings || 0}</p>
+              <p className="text-xs font-bold tracking-wide text-slate-400">Bookings</p>
+              <p className="mt-1 text-2xl font-bold text-slate-900">{summary.totalBookings || 0}</p>
             </div>
           </div>
         </div>
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
               <Users size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Booked Seats</p>
-              <p className="mt-1 text-2xl font-black text-slate-900">{summary.totalSeats || 0}</p>
+              <p className="text-xs font-bold tracking-wide text-slate-400">Booked Seats</p>
+              <p className="mt-1 text-2xl font-bold text-slate-900">{summary.totalSeats || 0}</p>
             </div>
           </div>
         </div>
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
               <CalendarDays size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Selected Date</p>
-              <p className="mt-1 text-base font-black text-slate-900">{formatDateLabel(filters.travelDate)}</p>
+              <p className="text-xs font-bold tracking-wide text-slate-400">Selected Date</p>
+              <p className="mt-1 text-base font-bold text-slate-900">{formatDateLabel(filters.travelDate)}</p>
             </div>
           </div>
         </div>
-        <div className="rounded-[28px] border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
               <IndianRupee size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Revenue</p>
-              <p className="mt-1 text-base font-black text-slate-900">
+              <p className="text-xs font-bold tracking-wide text-slate-400">Revenue</p>
+              <p className="mt-1 text-base font-bold text-slate-900">
                 {formatCurrency(summary.totalAmount || 0, selectedBus?.fareCurrency || 'INR')}
               </p>
             </div>
@@ -539,21 +539,21 @@ const BusBookingManager = () => {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-        <div className="rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Calendar View</p>
-              <h2 className="mt-2 text-2xl font-black text-slate-900">{formatMonthLabel(month)}</h2>
+              <p className="text-xs font-bold tracking-wide text-slate-400">Calendar View</p>
+              <h2 className="mt-2 text-2xl font-bold text-slate-900">{formatMonthLabel(month)}</h2>
             </div>
             <input
               type="month"
               value={month}
               onChange={(event) => setMonth(event.target.value)}
-              className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
             />
           </div>
 
-          <div className="mb-3 grid grid-cols-7 gap-3 text-center text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+          <div className="mb-3 grid grid-cols-7 gap-3 text-center text-xs font-bold tracking-wide text-slate-400">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label) => (
               <div key={label}>{label}</div>
             ))}
@@ -562,7 +562,7 @@ const BusBookingManager = () => {
           <div className="grid grid-cols-7 gap-3">
             {calendarLoading
               ? Array.from({ length: 35 }, (_, index) => (
-                  <div key={`loading-${index}`} className="h-28 rounded-[24px] bg-slate-100 animate-pulse" />
+                  <div key={`loading-${index}`} className="h-28 rounded-xl bg-slate-100 animate-pulse" />
                 ))
               : calendarCells.map((cell) =>
                   cell.isCurrentMonth ? (
@@ -570,44 +570,44 @@ const BusBookingManager = () => {
                       key={cell.id}
                       type="button"
                       onClick={() => setFilters((current) => ({ ...current, travelDate: cell.date }))}
-                      className={`h-28 rounded-[24px] border p-3 text-left transition-all ${
+                      className={`h-28 rounded-xl border p-3 text-left transition-all ${
                         filters.travelDate === cell.date
                           ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
-                          : 'border-slate-100 bg-slate-50/70 text-slate-900 hover:border-slate-200'
+                          : 'border-slate-200 bg-slate-50/70 text-slate-900 hover:border-slate-200'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-black">{Number(cell.date.slice(-2))}</span>
-                        <span className="text-[10px] font-black uppercase tracking-wide">
+                        <span className="text-sm font-bold">{Number(cell.date.slice(-2))}</span>
+                        <span className="text-xs font-bold tracking-wide">
                           {cell.metrics?.totalBookings || 0} bk
                         </span>
                       </div>
-                      <div className="mt-4 space-y-1 text-[11px] font-bold">
+                      <div className="mt-4 space-y-1 text-xs font-bold">
                         <p>{cell.metrics?.confirmedBookings || 0} confirmed</p>
                         <p>{cell.metrics?.pendingBookings || 0} pending</p>
                         <p>{cell.metrics?.totalSeats || 0} seats</p>
                       </div>
                     </button>
                   ) : (
-                    <div key={cell.id} className="h-28 rounded-[24px] border border-dashed border-slate-100 bg-white/70" />
+                    <div key={cell.id} className="h-28 rounded-xl border border-dashed border-slate-200 bg-white/70" />
                   ),
                 )}
           </div>
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Seat Snapshot</p>
-                <h2 className="mt-2 text-xl font-black text-slate-900">Setwise Occupancy</h2>
+                <p className="text-xs font-bold tracking-wide text-slate-400">Seat Snapshot</p>
+                <h2 className="mt-2 text-xl font-bold text-slate-900">Setwise Occupancy</h2>
                 <p className="mt-1 text-xs font-semibold text-slate-500">
                   {selectedSchedule
                     ? `${formatDateLabel(filters.travelDate)} | ${selectedSchedule.label || selectedSchedule.id} | ${formatScheduleTime(selectedSchedule)}`
                     : `${formatDateLabel(filters.travelDate)} | Pick a schedule to inspect seats`}
                 </p>
               </div>
-              <div className="rounded-full bg-slate-50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-slate-500">
+              <div className="rounded-full bg-slate-50 px-3 py-2 text-xs font-bold tracking-wide text-slate-500">
                 {seatLayout.length} seats
               </div>
             </div>
@@ -615,12 +615,12 @@ const BusBookingManager = () => {
             {loading ? (
               <div className="grid grid-cols-4 gap-3">
                 {Array.from({ length: 16 }, (_, index) => (
-                  <div key={`seat-loading-${index}`} className="h-16 rounded-2xl bg-slate-100 animate-pulse" />
+                  <div key={`seat-loading-${index}`} className="h-16 rounded-xl bg-slate-100 animate-pulse" />
                 ))}
               </div>
             ) : seatLayout.length === 0 ? (
-              <div className="rounded-[24px] border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center">
-                <p className="text-sm font-black text-slate-900">No seat map found</p>
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center">
+                <p className="text-sm font-bold text-slate-900">No seat map found</p>
                 <p className="mt-1 text-xs font-semibold text-slate-500">Select a bus to inspect live occupancy.</p>
               </div>
             ) : (
@@ -637,11 +637,11 @@ const BusBookingManager = () => {
                         type="button"
                         onClick={() => handleSeatClick(seat)}
                         disabled={actionLoading}
-                        className={`rounded-2xl border p-3 text-left transition-all ${seatTone[toneKey] || seatTone.available}`}
+                        className={`rounded-xl border p-3 text-left transition-all ${seatTone[toneKey] || seatTone.available}`}
                       >
-                        <p className="text-sm font-black">{seat.seatLabel}</p>
+                        <p className="text-sm font-bold">{seat.seatLabel}</p>
                         <div className="mt-2">
-                          <span className={`inline-flex rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-wide ${
+                          <span className={`inline-flex rounded-full border px-2 py-1 text-xs font-bold tracking-wide ${
                             isSelected
                               ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
                               : seat.liveStatus === 'booked'
@@ -653,7 +653,7 @@ const BusBookingManager = () => {
                             {isSelected ? 'selected' : seat.liveStatus}
                           </span>
                         </div>
-                        <p className="mt-1 truncate text-[10px] font-semibold">
+                        <p className="mt-1 truncate text-xs font-semibold">
                           {seat.booking?.passengerName || seat.booking?.bookingCode || '--'}
                         </p>
                       </button>
@@ -661,7 +661,7 @@ const BusBookingManager = () => {
                   })}
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold text-slate-500">
+                <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-500">
                   <span className="rounded-full border border-slate-200 bg-white px-3 py-2">Available</span>
                   <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-2 text-indigo-700">Selected</span>
                   <span className="rounded-full border border-slate-200 bg-slate-200 px-3 py-2">Blocked</span>
@@ -671,18 +671,18 @@ const BusBookingManager = () => {
             )}
           </div>
 
-          <div className="rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm">
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold tracking-wide text-slate-400">
               {activeSeat?.liveStatus === 'booked' ? 'Unbook Seat' : activeSeat?.liveStatus === 'blocked' ? 'Unblock Seat' : 'Book Seats'}
             </p>
             {activeSeat?.liveStatus === 'booked' ? (
               <div className="mt-4 space-y-4">
-                <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
-                  <p className="text-lg font-black text-slate-900">{activeSeat.seatLabel}</p>
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4">
+                  <p className="text-lg font-bold text-slate-900">{activeSeat.seatLabel}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-600">
                     {activeSeat.booking?.passengerName || activeSeat.booking?.bookingCode || 'Booked seat'}
                   </p>
-                  <p className="mt-2 text-[11px] font-semibold text-slate-500">
+                  <p className="mt-2 text-xs font-semibold text-slate-500">
                     Booking {activeSeat.booking?.bookingCode || '--'}
                   </p>
                 </div>
@@ -690,19 +690,19 @@ const BusBookingManager = () => {
                   type="button"
                   disabled={actionLoading || !activeSeat.booking?.bookingId}
                   onClick={() => handleUnbookSeat(activeSeat.booking?.bookingId, activeSeat.seatId)}
-                  className="w-full rounded-2xl bg-rose-600 px-4 py-3 text-sm font-black text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {actionLoading ? 'Unbooking...' : `Unbook ${activeSeat.seatLabel}`}
                 </button>
               </div>
             ) : activeSeat?.liveStatus === 'blocked' ? (
               <div className="mt-4 space-y-4">
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-                  <p className="text-lg font-black text-slate-900">{activeSeat.seatLabel}</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <p className="text-lg font-bold text-slate-900">{activeSeat.seatLabel}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-600">
                     This seat is blocked in the bus inventory and is currently not sellable.
                   </p>
-                  <p className="mt-2 text-[11px] font-semibold text-slate-500">
+                  <p className="mt-2 text-xs font-semibold text-slate-500">
                     Unblocking it will reopen the seat for this bus service.
                   </p>
                 </div>
@@ -710,18 +710,18 @@ const BusBookingManager = () => {
                   type="button"
                   disabled={actionLoading}
                   onClick={() => handleUnblockSeat(activeSeat)}
-                  className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-sm font-black text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {actionLoading ? 'Updating Seat...' : `Unblock ${activeSeat.seatLabel}`}
                 </button>
               </div>
             ) : (
               <div className="mt-4 space-y-4">
-                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-                  <p className="text-sm font-black text-slate-900">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <p className="text-sm font-bold text-slate-900">
                     Selected Seats: {selectedSeats.length > 0 ? selectedSeats.map((seat) => seat.seatLabel).join(', ') : 'None'}
                   </p>
-                  <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                  <p className="mt-1 text-xs font-semibold text-slate-500">
                     {selectedSeats.length > 0
                       ? `Estimated fare ${formatCurrency(selectedSeatFare, selectedBus?.fareCurrency || 'INR')}`
                       : 'Click available seats to start a manual booking.'}
@@ -733,31 +733,31 @@ const BusBookingManager = () => {
                     value={bookingForm.name}
                     onChange={(event) => setBookingForm((current) => ({ ...current, name: event.target.value }))}
                     placeholder="Passenger name"
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                   />
                   <input
                     value={bookingForm.phone}
                     onChange={(event) => setBookingForm((current) => ({ ...current, phone: event.target.value }))}
                     placeholder="Passenger phone"
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                   />
                   <input
                     value={bookingForm.email}
                     onChange={(event) => setBookingForm((current) => ({ ...current, email: event.target.value }))}
                     placeholder="Passenger email"
-                    className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       value={bookingForm.age}
                       onChange={(event) => setBookingForm((current) => ({ ...current, age: event.target.value }))}
                       placeholder="Age"
-                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                     />
                     <select
                       value={bookingForm.gender}
                       onChange={(event) => setBookingForm((current) => ({ ...current, gender: event.target.value }))}
-                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                     >
                       <option value="male">Male</option>
                       <option value="female">Female</option>
@@ -768,7 +768,7 @@ const BusBookingManager = () => {
                     value={bookingForm.notes}
                     onChange={(event) => setBookingForm((current) => ({ ...current, notes: event.target.value }))}
                     placeholder="Admin note"
-                    className="min-h-[88px] w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
+                    className="min-h-[88px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 outline-none"
                   />
                 </div>
 
@@ -776,7 +776,7 @@ const BusBookingManager = () => {
                   type="button"
                   disabled={actionLoading || selectedSeatIds.length === 0}
                   onClick={handleCreateBooking}
-                  className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-sm font-black text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {actionLoading ? 'Booking...' : `Book ${selectedSeatIds.length || ''} Seat${selectedSeatIds.length === 1 ? '' : 's'}`}
                 </button>
@@ -784,17 +784,17 @@ const BusBookingManager = () => {
             )}
           </div>
 
-          <div className="rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm">
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Date Summary</p>
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold tracking-wide text-slate-400">Date Summary</p>
             <div className="mt-5 space-y-3">
               {[
                 ['Confirmed', summary.confirmedBookings || 0, 'text-emerald-700 bg-emerald-50'],
                 ['Pending', summary.pendingBookings || 0, 'text-amber-700 bg-amber-50'],
                 ['Cancelled', summary.cancelledBookings || 0, 'text-rose-700 bg-rose-50'],
               ].map(([label, value, tone]) => (
-                <div key={label} className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/70 px-4 py-3">
-                  <span className="text-sm font-black text-slate-900">{label}</span>
-                  <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide ${tone}`}>
+                <div key={label} className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+                  <span className="text-sm font-bold text-slate-900">{label}</span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide ${tone}`}>
                     {value}
                   </span>
                 </div>
@@ -804,11 +804,11 @@ const BusBookingManager = () => {
         </div>
       </section>
 
-      <section className="rounded-[32px] border border-slate-100 bg-white p-6 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">Booking Register</p>
-            <h2 className="mt-2 text-2xl font-black text-slate-900">Passenger Bookings</h2>
+            <p className="text-xs font-bold tracking-wide text-slate-400">Booking Register</p>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900">Passenger Bookings</h2>
           </div>
           <div className="relative w-full max-w-md">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -816,7 +816,7 @@ const BusBookingManager = () => {
               value={filters.search}
               onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))}
               placeholder="Search booking code, passenger, phone..."
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm font-medium outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm font-medium outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
             />
           </div>
         </div>
@@ -824,87 +824,87 @@ const BusBookingManager = () => {
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 5 }, (_, index) => (
-              <div key={`row-${index}`} className="h-20 rounded-[24px] bg-slate-100 animate-pulse" />
+              <div key={`row-${index}`} className="h-20 rounded-xl bg-slate-100 animate-pulse" />
             ))}
           </div>
         ) : bookings.length === 0 ? (
-          <div className="rounded-[24px] border border-dashed border-slate-200 bg-slate-50 px-4 py-16 text-center">
+          <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-16 text-center">
             <Bus size={36} className="mx-auto text-slate-300" />
-            <p className="mt-4 text-sm font-black text-slate-900">No bookings for this view</p>
+            <p className="mt-4 text-sm font-bold text-slate-900">No bookings for this view</p>
             <p className="mt-1 text-xs font-semibold text-slate-500">Try another date, schedule, or bus.</p>
           </div>
         ) : (
           <div className="space-y-3">
             {bookings.map((booking) => (
-              <div key={booking.id} className="rounded-[26px] border border-slate-100 bg-slate-50/60 p-5">
+              <div key={booking.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-5">
                 <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-lg font-black text-slate-900">{booking.bookingCode || booking.id}</p>
-                      <span className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wide ${statusTone[booking.status] || statusTone.pending}`}>
+                      <p className="text-lg font-bold text-slate-900">{booking.bookingCode || booking.id}</p>
+                      <span className={`rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${statusTone[booking.status] || statusTone.pending}`}>
                         {booking.status}
                       </span>
-                      <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-wide text-slate-500">
+                      <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold tracking-wide text-slate-500">
                         {booking.bookingSource}
                       </span>
                     </div>
 
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-                      <div className="rounded-2xl bg-white px-4 py-3">
-                        <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Passenger</p>
-                        <p className="mt-1 text-sm font-black text-slate-900">
+                      <div className="rounded-xl bg-white px-4 py-3">
+                        <p className="text-xs font-bold tracking-wide text-slate-400">Passenger</p>
+                        <p className="mt-1 text-sm font-bold text-slate-900">
                           {booking.passenger?.name || booking.user?.name || 'Unknown'}
                         </p>
-                        <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
                           {booking.passenger?.phone || booking.user?.phone || 'No phone'}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl bg-white px-4 py-3">
-                        <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Route</p>
-                        <p className="mt-1 text-sm font-black text-slate-900">
+                      <div className="rounded-xl bg-white px-4 py-3">
+                        <p className="text-xs font-bold tracking-wide text-slate-400">Route</p>
+                        <p className="mt-1 text-sm font-bold text-slate-900">
                           {booking.routeSnapshot?.originCity || 'Origin'} to {booking.routeSnapshot?.destinationCity || 'Destination'}
                         </p>
-                        <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
                           {formatDateLabel(booking.travelDate)}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl bg-white px-4 py-3">
-                        <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Schedule & Seats</p>
-                        <p className="mt-1 text-sm font-black text-slate-900">{getScheduleMeta(booking.scheduleId, booking.routeSnapshot).label}</p>
-                        <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                      <div className="rounded-xl bg-white px-4 py-3">
+                        <p className="text-xs font-bold tracking-wide text-slate-400">Schedule & Seats</p>
+                        <p className="mt-1 text-sm font-bold text-slate-900">{getScheduleMeta(booking.scheduleId, booking.routeSnapshot).label}</p>
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
                           {formatDateLabel(booking.travelDate)} | {getScheduleMeta(booking.scheduleId, booking.routeSnapshot).time}
                         </p>
-                        <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
                           {(booking.activeSeats || []).map((seat) => seat.seatLabel).join(', ') || 'No active seats'}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl bg-white px-4 py-3">
-                        <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Fare</p>
-                        <p className="mt-1 text-sm font-black text-slate-900">
+                      <div className="rounded-xl bg-white px-4 py-3">
+                        <p className="text-xs font-bold tracking-wide text-slate-400">Fare</p>
+                        <p className="mt-1 text-sm font-bold text-slate-900">
                           {formatCurrency(booking.amount, booking.currency)}
                         </p>
-                        <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
                           Payment {booking.payment?.status || 'pending'}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="w-full max-w-xs rounded-[24px] border border-slate-100 bg-white p-4">
+                  <div className="w-full max-w-xs rounded-xl border border-slate-200 bg-white p-4">
                     <div className="flex items-center gap-2 text-slate-500">
                       <MapPin size={15} />
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em]">Booking Snapshot</p>
+                      <p className="text-xs font-bold tracking-wide">Booking Snapshot</p>
                     </div>
-                    <p className="mt-3 text-sm font-black text-slate-900">
+                    <p className="mt-3 text-sm font-bold text-slate-900">
                       {booking.busService?.busName || booking.routeSnapshot?.busName || 'Bus'}
                     </p>
-                    <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                    <p className="mt-1 text-xs font-semibold text-slate-500">
                       {booking.busService?.operatorName || booking.routeSnapshot?.operatorName || 'Operator'}
                     </p>
-                    <p className="mt-3 text-[11px] font-semibold text-slate-500">
+                    <p className="mt-3 text-xs font-semibold text-slate-500">
                       Seats booked: {booking.seatSummary?.active || 0} active / {booking.seatSummary?.total || 0} total
                     </p>
                     {(booking.activeSeats || []).length > 0 ? (
@@ -915,7 +915,7 @@ const BusBookingManager = () => {
                             type="button"
                             disabled={actionLoading}
                             onClick={() => handleUnbookSeat(booking.id, seat.seatId)}
-                            className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+                            className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold tracking-wide text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
                           >
                             Unbook {seat.seatLabel}
                           </button>

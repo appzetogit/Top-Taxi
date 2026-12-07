@@ -355,7 +355,7 @@ const UserBulkUpload = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Users</span>
@@ -377,7 +377,7 @@ const UserBulkUpload = () => {
       <div>
         <div>
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex flex-col gap-4 mb-6 pb-4 border-b border-gray-100 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 mb-6 pb-4 border-b border-slate-200 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                   <UploadCloud size={18} />
@@ -413,7 +413,7 @@ const UserBulkUpload = () => {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left">
                   <thead>
-                    <tr className="border-b border-gray-100 bg-gray-50">
+                    <tr className="border-b border-slate-200 bg-gray-50">
                       <th className="px-4 py-3 text-xs font-semibold text-gray-900">
                         File
                       </th>
@@ -500,7 +500,7 @@ const UserBulkUpload = () => {
                 </table>
               </div>
 
-              <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-500">
+              <div className="border-t border-slate-200 bg-gray-50 px-4 py-3 text-sm text-gray-500">
                 Existing import files will appear here with download and
                 re-upload actions.
               </div>

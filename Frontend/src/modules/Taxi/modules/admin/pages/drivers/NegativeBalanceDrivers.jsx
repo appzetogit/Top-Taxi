@@ -73,7 +73,7 @@ const NegativeBalanceDrivers = () => {
   const showingTo = totalEntries === 0 ? 0 : Math.min(startIndex + rows.length, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Driver Wallet</span>
@@ -205,7 +205,7 @@ const NegativeBalanceDrivers = () => {
           </table>
         </div>
 
-        <div className="p-4 border-t border-gray-100 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-gray-500">
+        <div className="p-4 border-t border-slate-200 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-gray-500">
           <div>
             Showing {showingFrom} to {showingTo} of {totalEntries} entries
           </div>

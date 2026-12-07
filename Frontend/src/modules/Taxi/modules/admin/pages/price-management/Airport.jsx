@@ -300,7 +300,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
   const clearFilters = () => setFilters({ service_location_id: '', status: '' });
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 animate-in fade-in duration-500 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 animate-in fade-in duration-500 font-sans">
       <AnimatePresence mode="wait">
         {view === 'list' ? (
           <motion.div 
@@ -325,7 +325,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
             </div>
 
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/30">
+              <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-gray-50/30">
                 <div className="flex items-center gap-3 text-sm text-gray-500">
                   <span>Show</span>
                   <select 
@@ -365,7 +365,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
               </div>
 
               {isFilterOpen ? (
-                <div className="grid grid-cols-1 gap-4 border-b border-gray-100 bg-white px-4 py-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-white px-4 py-4 md:grid-cols-3">
                   <div>
                     <label className={labelClass}>Service Location</label>
                     <select
@@ -445,7 +445,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
                             <select
                               value={String(airport.status || 'active').toLowerCase()}
                               onChange={(event) => handleStatusUpdate(airport, event.target.value)}
-                              className="rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-700 outline-none transition-colors hover:border-indigo-200 focus:border-indigo-500"
+                              className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-bold tracking-wide text-slate-700 outline-none transition-colors hover:border-indigo-200 focus:border-indigo-500"
                             >
                               {AIRPORT_FORM_STATUS_OPTIONS.map((option) => (
                                 <option key={option.value} value={option.value}>
@@ -503,7 +503,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
               <div className="xl:col-span-12 lg:xl:col-span-5 space-y-6">
                 <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-                   <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                   <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
                       <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                         <Plane size={18} />
                       </div>
@@ -627,7 +627,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
                     <div className="w-full h-full rounded-lg overflow-hidden relative">
                            <div className="absolute inset-x-4 top-4 z-10 flex flex-wrap gap-3 items-center justify-between">
                               <div className="w-full md:max-w-md">
-                                 <div className="flex h-12 w-full items-center gap-3 rounded-2xl border border-gray-100 bg-white/95 px-4 shadow-xl backdrop-blur-sm">
+                                 <div className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-200 bg-white/95 px-4 shadow-xl backdrop-blur-sm">
                                <button 
                                  type="button" 
                                  onClick={triggerManualSearch}
@@ -660,7 +660,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
                                 <button
                                   type="button"
                                   onClick={() => setIsDrawingBoundary(!isDrawingBoundary)}
-                                  className={`rounded-xl px-4 py-2.5 text-[11px] font-black uppercase tracking-widest shadow-xl transition-all border border-gray-100 active:scale-95 ${
+                                  className={`rounded-xl px-4 py-2.5 text-xs font-bold tracking-wide shadow-xl transition-all border border-slate-200 active:scale-95 ${
                                     isDrawingBoundary 
                                       ? 'bg-indigo-600 text-white hover:bg-indigo-700' 
                                       : 'bg-white text-indigo-600 hover:bg-indigo-50'
@@ -672,7 +672,7 @@ const Airport = ({ mode: initialMode = "list" }) => {
                                   <button
                                     type="button"
                                     onClick={clearBoundary}
-                                    className="rounded-xl bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-rose-600 shadow-xl transition-all border border-gray-100 hover:bg-rose-50 active:scale-95"
+                                    className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold tracking-wide text-rose-600 shadow-xl transition-all border border-slate-200 hover:bg-rose-50 active:scale-95"
                                   >
                                     Clear Boundary
                                   </button>

@@ -23,7 +23,7 @@ const TYPE_FILTER = {
 
 const Ongoing = () => (
   <RideOperationsPage
-    title="ONGOING REQUESTS"
+    title="Ongoing Requests"
     breadcrumb={['Operations', 'Ongoing Requests']}
     tabs={TABS}
     loadRows={adminService.getOngoingRides}

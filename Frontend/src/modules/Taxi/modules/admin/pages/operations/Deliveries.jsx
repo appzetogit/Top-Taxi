@@ -27,7 +27,7 @@ const EXTRA_COLUMNS = [
       row.parcel?.receiverName ? (
         <div className="min-w-[120px]">
           <p className="font-bold text-slate-800">{row.parcel.receiverName}</p>
-          {row.parcel.receiverMobile && <p className="text-[12px] text-slate-500">{row.parcel.receiverMobile}</p>}
+          {row.parcel.receiverMobile && <p className="text-xs text-slate-500">{row.parcel.receiverMobile}</p>}
         </div>
       ) : (
         '--'
@@ -38,7 +38,7 @@ const EXTRA_COLUMNS = [
     render: (row) => (
       <div className="min-w-[100px]">
         <p className="font-semibold text-slate-700">{row.parcel?.category || '--'}</p>
-        {row.parcel?.weight && <p className="text-[12px] text-slate-500">{row.parcel.weight}</p>}
+        {row.parcel?.weight && <p className="text-xs text-slate-500">{row.parcel.weight}</p>}
       </div>
     ),
   },
@@ -46,7 +46,7 @@ const EXTRA_COLUMNS = [
 
 const Deliveries = () => (
   <RideOperationsPage
-    title="DELIVERY REQUESTS"
+    title="Delivery Requests"
     breadcrumb={['Operations', 'Delivery Requests']}
     tabs={TABS}
     loadRows={adminService.getDeliveries}

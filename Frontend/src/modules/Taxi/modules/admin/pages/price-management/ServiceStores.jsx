@@ -417,7 +417,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
   };
 
   return (
-    <div className="min-h-screen animate-in fade-in duration-500 bg-gray-50 p-6 font-sans lg:p-8">
+    <div className="min-h-screen animate-in fade-in duration-500 bg-gray-50 p-6 font-sans lg:p-6">
       <AnimatePresence mode="wait">
         {view === 'list' ? (
           <motion.div
@@ -451,32 +451,32 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-bold tracking-wide text-gray-400">
                   Total Stores
                 </p>
-                <p className="mt-2 text-3xl font-black text-gray-900">{stores.length}</p>
+                <p className="mt-2 text-3xl font-bold text-gray-900">{stores.length}</p>
               </div>
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-bold tracking-wide text-gray-400">
                   Covered Zones
                 </p>
-                <p className="mt-2 text-3xl font-black text-gray-900">
+                <p className="mt-2 text-3xl font-bold text-gray-900">
                   {new Set(stores.map((store) => String(store.zone_id?._id || store.zone_id || ''))).size}
                 </p>
               </div>
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-bold tracking-wide text-gray-400">
                   Active Stores
                 </p>
-                <p className="mt-2 text-3xl font-black text-gray-900">
+                <p className="mt-2 text-3xl font-bold text-gray-900">
                   {stores.filter((store) => store.active !== false).length}
                 </p>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-              <div className="border-b border-gray-100 bg-gray-50/60 p-4">
+            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <div className="border-b border-slate-200 bg-gray-50/60 p-4">
                 <div className="relative w-full max-w-sm">
                   <Search
                     size={16}
@@ -501,23 +501,23 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                 ) : filteredStores.length > 0 ? (
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-100 bg-gray-50/60">
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                      <tr className="border-b border-slate-200 bg-gray-50/60">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold tracking-wide text-gray-400">
                           Store
                         </th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold tracking-wide text-gray-400">
                           Zone
                         </th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold tracking-wide text-gray-400">
                           Service Location
                         </th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold tracking-wide text-gray-400">
                           Owner
                         </th>
-                        <th className="px-6 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <th className="px-6 py-3.5 text-left text-xs font-bold tracking-wide text-gray-400">
                           Coordinates
                         </th>
-                        <th className="px-6 py-3.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <th className="px-6 py-3.5 text-right text-xs font-bold tracking-wide text-gray-400">
                           Actions
                         </th>
                       </tr>
@@ -631,20 +631,20 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
               <div className="space-y-5">
                 {selectedStoreId ? (
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+                    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                      <p className="text-xs font-bold tracking-wide text-gray-400">
                         Staff
                       </p>
-                      <p className="mt-2 text-2xl font-black text-gray-900">{selectedStoreStaff.length}</p>
+                      <p className="mt-2 text-2xl font-bold text-gray-900">{selectedStoreStaff.length}</p>
                     </div>
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+                    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                      <p className="text-xs font-bold tracking-wide text-gray-400">
                         Cars
                       </p>
-                      <p className="mt-2 text-2xl font-black text-gray-900">{selectedStoreVehicles.length}</p>
+                      <p className="mt-2 text-2xl font-bold text-gray-900">{selectedStoreVehicles.length}</p>
                     </div>
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+                    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                      <p className="text-xs font-bold tracking-wide text-gray-400">
                         Status
                       </p>
                       <p className="mt-2 text-sm font-bold capitalize text-gray-900">{formData.status || 'active'}</p>
@@ -652,8 +652,8 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                   </div>
                 ) : null}
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                  <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
+                <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                  <div className="mb-6 flex items-center gap-3 border-b border-slate-200 pb-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                       <Building2 size={18} />
                     </div>
@@ -704,7 +704,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         rows={3}
                         className={`${inputClass} resize-none`}
                       />
-                      <p className="mt-2 text-[11px] font-medium text-gray-400">
+                      <p className="mt-2 text-xs font-medium text-gray-400">
                         {isResolvingAddress
                           ? 'Fetching address from the pinned location...'
                           : 'Address auto-fills from the map pin, and you can still edit it manually.'}
@@ -798,7 +798,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
                   <button
                     type="button"
                     onClick={handleSave}
@@ -811,8 +811,8 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                 </div>
 
                 {selectedStoreId ? (
-                  <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <div className="mb-5 flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
+                  <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                    <div className="mb-5 flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                           <Users size={18} />
@@ -824,7 +824,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                           </p>
                         </div>
                       </div>
-                      <div className="rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600">
+                      <div className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
                         {selectedStoreStaff.length} staff
                       </div>
                     </div>
@@ -834,7 +834,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         {selectedStoreStaff.map((member) => (
                           <div
                             key={member._id || member.id}
-                            className="rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3"
+                            className="rounded-xl border border-slate-200 bg-gray-50 px-4 py-3"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div>
@@ -846,7 +846,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                                 </p>
                               </div>
                               <span
-                                className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                                className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-wide ${
                                   member.active !== false && member.status !== 'inactive'
                                     ? 'bg-emerald-100 text-emerald-700'
                                     : 'bg-rose-100 text-rose-700'
@@ -859,7 +859,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-4 py-6 text-center">
+                      <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-6 text-center">
                         <p className="text-sm font-semibold text-gray-700">No staff assigned yet</p>
                         <p className="mt-1 text-xs text-gray-400">
                           Staff will appear here once they are added for this service center.
@@ -870,8 +870,8 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                 ) : null}
 
                 {selectedStoreId ? (
-                  <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <div className="mb-5 flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
+                  <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                    <div className="mb-5 flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
                           <Car size={18} />
@@ -883,7 +883,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                           </p>
                         </div>
                       </div>
-                      <div className="rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600">
+                      <div className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
                         {selectedStoreVehicles.length} vehicles
                       </div>
                     </div>
@@ -893,7 +893,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         {selectedStoreVehicles.map((vehicle) => (
                           <div
                             key={vehicle._id || vehicle.id}
-                            className="rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3"
+                            className="rounded-xl border border-slate-200 bg-gray-50 px-4 py-3"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
@@ -905,7 +905,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                                 </p>
                               </div>
                               <span
-                                className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                                className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-wide ${
                                   vehicle.active !== false && vehicle.status !== 'inactive'
                                     ? 'bg-emerald-100 text-emerald-700'
                                     : 'bg-rose-100 text-rose-700'
@@ -918,7 +918,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-4 py-6 text-center">
+                      <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-6 text-center">
                         <p className="text-sm font-semibold text-gray-700">No cars assigned yet</p>
                         <p className="mt-1 text-xs text-gray-400">
                           Vehicles linked from rental vehicle types will show here.
@@ -930,10 +930,10 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
               </div>
 
               <div className="space-y-6">
-                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                  <div className="flex flex-col gap-3 border-b border-gray-100 px-4 py-4 md:flex-row md:items-center md:justify-between">
+                <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                  <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 md:flex-row md:items-center md:justify-between">
                     <div className="w-full md:max-w-md">
-                      <div className="flex h-12 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 shadow-sm">
+                      <div className="flex h-12 items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 shadow-sm">
                         <Search size={18} className="text-gray-400" />
                         <Autocomplete onLoad={setAutocomplete} onPlaceChanged={handlePlaceChanged}>
                           <input
@@ -945,7 +945,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                       </div>
                     </div>
 
-                    <div className="rounded-full bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-500">
+                    <div className="rounded-full bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-500">
                       Click the map or drag the marker to set the exact store location.
                     </div>
                   </div>
@@ -1007,7 +1007,7 @@ const ServiceStores = ({ mode: initialMode = 'list' }) => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-sm font-medium text-amber-800 shadow-sm">
+                <div className="rounded-xl border border-amber-100 bg-amber-50 p-4 text-sm font-medium text-amber-800 shadow-sm">
                   Pick a zone first, then pin the store inside that boundary so the admin team knows exactly where the service point lives.
                 </div>
               </div>

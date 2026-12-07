@@ -144,7 +144,7 @@ const CancelModal = ({ booking, onClose, onDone }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4">
-      <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
+      <form onSubmit={submit} className="w-full max-w-md rounded-xl bg-white p-5 shadow-xl">
         <div className="mb-3 flex items-start justify-between">
           <div>
             <h2 className="text-base font-bold text-gray-900">Cancel this booking</h2>
@@ -184,9 +184,9 @@ const BookingDrawer = ({ booking, onClose, onConfirm, onCancel, onAssign, busy }
     <aside className="h-full w-full max-w-[520px] overflow-y-auto bg-gray-50 shadow-2xl" onClick={(event) => event.stopPropagation()}>
       <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-5 py-4">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{booking.bookingTypeLabel}</p>
-          <h2 className="text-lg font-black text-gray-900">{booking.code}</h2>
-          <span className={`mt-1 inline-block rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${CONFIRMATION_STYLE[booking.confirmation] || CONFIRMATION_STYLE.awaiting}`}>
+          <p className="text-xs font-bold tracking-wide text-gray-400">{booking.bookingTypeLabel}</p>
+          <h2 className="text-lg font-bold text-gray-900">{booking.code}</h2>
+          <span className={`mt-1 inline-block rounded-full px-2.5 py-1 text-xs font-bold ${CONFIRMATION_STYLE[booking.confirmation] || CONFIRMATION_STYLE.awaiting}`}>
             {CONFIRMATION_LABEL[booking.confirmation] || booking.confirmation}
           </span>
         </div>
@@ -195,27 +195,27 @@ const BookingDrawer = ({ booking, onClose, onConfirm, onCancel, onAssign, busy }
 
       <div className="space-y-4 p-5">
         <section className="rounded-xl border border-gray-200 bg-white p-4">
-          <h3 className="mb-3 text-[11px] font-black uppercase tracking-wider text-gray-400">Customer</h3>
+          <h3 className="mb-3 text-xs font-bold tracking-wide text-gray-400">Customer</h3>
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-base font-black text-indigo-700">{initials(booking.customer.name)}</div>
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-base font-bold text-indigo-700">{initials(booking.customer.name)}</div>
             <div>
-              <p className="text-base font-black text-gray-900">{booking.customer.name || '--'}</p>
+              <p className="text-base font-bold text-gray-900">{booking.customer.name || '--'}</p>
               <p className="text-sm text-gray-600">{booking.customer.phone}</p>
             </div>
-            <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${booking.customer.registered ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
+            <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-bold ${booking.customer.registered ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
               {booking.customer.registered ? 'Has the app' : 'Not registered yet'}
             </span>
           </div>
           <div className="mt-3"><ContactButtons booking={booking} large /></div>
-          <p className="mt-2 text-[11px] text-gray-400">WhatsApp opens a ready message asking them to reply YES to confirm or NO to cancel.</p>
+          <p className="mt-2 text-xs text-gray-400">WhatsApp opens a ready message asking them to reply YES to confirm or NO to cancel.</p>
         </section>
 
         {(booking.sections || []).map((section) => (
           <section key={section.title} className="rounded-xl border border-gray-200 bg-white p-4">
-            <h3 className="mb-2 text-[11px] font-black uppercase tracking-wider text-gray-400">{section.title}</h3>
+            <h3 className="mb-2 text-xs font-bold tracking-wide text-gray-400">{section.title}</h3>
             <dl className="divide-y divide-gray-50">
               {section.rows.map(([label, value]) => (
-                <div key={label} className="flex items-start justify-between gap-4 py-1.5 text-[13px]">
+                <div key={label} className="flex items-start justify-between gap-4 py-1.5 text-sm">
                   <dt className="shrink-0 text-gray-500">{label}</dt>
                   <dd className="text-right font-semibold text-gray-900">{String(value)}</dd>
                 </div>
@@ -256,20 +256,20 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
   return (
     <article
       onClick={onOpen}
-      className="cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-indigo-200 hover:shadow-md"
+      className="cursor-pointer overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:border-indigo-200 hover:shadow-md"
     >
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-5 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-gray-50/70 px-5 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${look.badge}`}><Icon size={18} /></span>
           <div>
-            <p className="text-sm font-black text-indigo-700">{booking.code}</p>
-            <p className="text-[11px] font-semibold text-gray-500">{booking.bookingTypeLabel}</p>
+            <p className="text-sm font-bold text-indigo-700">{booking.code}</p>
+            <p className="text-xs font-semibold text-gray-500">{booking.bookingTypeLabel}</p>
           </div>
-          <span className={`rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-wide ${CONFIRMATION_STYLE[booking.confirmation] || CONFIRMATION_STYLE.awaiting}`}>
+          <span className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide ${CONFIRMATION_STYLE[booking.confirmation] || CONFIRMATION_STYLE.awaiting}`}>
             {CONFIRMATION_LABEL[booking.confirmation] || booking.confirmation}
           </span>
         </div>
-        <p className="text-[11px] font-medium text-gray-400">
+        <p className="text-xs font-medium text-gray-400">
           Made {formatWhen(booking.createdAt)}{booking.createdByName ? ` by ${booking.createdByName}` : ''}
         </p>
       </header>
@@ -277,36 +277,36 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
       <div className="grid gap-5 px-5 py-4 md:grid-cols-12">
         {/* customer */}
         <div className="md:col-span-3">
-          <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Customer</p>
+          <p className="mb-2 text-xs font-bold tracking-wide text-gray-400">Customer</p>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-black text-indigo-700">{initials(booking.customer.name)}</div>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">{initials(booking.customer.name)}</div>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-gray-900">{booking.customer.name || '--'}</p>
               <p className="text-xs text-gray-600">{booking.customer.phone}</p>
             </div>
           </div>
-          <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${booking.customer.registered ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
+          <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${booking.customer.registered ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
             {booking.customer.registered ? 'Has the app' : 'Not registered yet'}
           </span>
         </div>
 
         {/* trip */}
         <div className="md:col-span-5">
-          <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">{booking.title}</p>
+          <p className="mb-2 text-xs font-bold tracking-wide text-gray-400">{booking.title}</p>
           {route ? (
             <div className="space-y-2">
               <div className="flex items-start gap-2.5">
                 <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
-                <p className="line-clamp-2 text-[13px] font-medium text-gray-800">{route[0]}</p>
+                <p className="line-clamp-2 text-sm font-medium text-gray-800">{route[0]}</p>
               </div>
               <div className="ml-[4px] h-3 border-l-2 border-dashed border-gray-200" />
               <div className="flex items-start gap-2.5">
                 <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
-                <p className="line-clamp-2 text-[13px] font-medium text-gray-800">{route[1] || '--'}</p>
+                <p className="line-clamp-2 text-sm font-medium text-gray-800">{route[1] || '--'}</p>
               </div>
             </div>
           ) : (
-            <p className="flex items-start gap-2 text-[13px] font-medium text-gray-800"><MapPin size={14} className="mt-0.5 shrink-0 text-gray-400" />{booking.subtitle || '--'}</p>
+            <p className="flex items-start gap-2 text-sm font-medium text-gray-800"><MapPin size={14} className="mt-0.5 shrink-0 text-gray-400" />{booking.subtitle || '--'}</p>
           )}
           {booking.detail ? <p className="mt-2 text-xs capitalize text-gray-500">{booking.detail}</p> : null}
           {booking.notes ? <p className="mt-2 rounded-lg bg-gray-50 px-3 py-1.5 text-xs italic text-gray-500">&ldquo;{booking.notes}&rdquo;</p> : null}
@@ -314,17 +314,17 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
 
         {/* when and money */}
         <div className="md:col-span-2">
-          <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">When</p>
+          <p className="mb-2 text-xs font-bold tracking-wide text-gray-400">When</p>
           <p className="flex items-center gap-1.5 text-sm font-bold text-gray-900"><CalendarClock size={14} className="text-gray-400" />{formatDay(booking.when)}</p>
           <p className="ml-[22px] text-xs font-semibold text-gray-500">{formatTime(booking.when)}</p>
-          <p className="mt-3 text-xl font-black text-gray-900">{money(booking.amount)}</p>
-          <p className="text-[11px] font-semibold uppercase text-gray-400">{[booking.payment?.method, booking.payment?.status].filter(Boolean).join(' · ') || '--'}</p>
-          {booking.payment?.due > 0 ? <p className="text-[11px] font-bold text-rose-600">Due {money(booking.payment.due)}</p> : null}
+          <p className="mt-3 text-xl font-bold text-gray-900">{money(booking.amount)}</p>
+          <p className="text-xs font-semibold text-gray-400">{[booking.payment?.method, booking.payment?.status].filter(Boolean).join(' · ') || '--'}</p>
+          {booking.payment?.due > 0 ? <p className="text-xs font-bold text-rose-600">Due {money(booking.payment.due)}</p> : null}
         </div>
 
         {/* driver */}
         <div className="md:col-span-2">
-          <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Driver</p>
+          <p className="mb-2 text-xs font-bold tracking-wide text-gray-400">Driver</p>
           {booking.kind !== 'ride' ? (
             <p className="text-xs text-gray-300">Not needed</p>
           ) : driver ? (
@@ -332,7 +332,7 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
               <p className="text-sm font-bold text-gray-900">{driver.name}</p>
               <p className="text-xs text-gray-500">{driver.phone}</p>
               <p className="text-xs text-gray-500">{driver.vehicleNumber}</p>
-              {!booking.driver ? <p className="mt-1 text-[10px] font-bold text-amber-600">Picked, assigned once confirmed</p> : null}
+              {!booking.driver ? <p className="mt-1 text-xs font-bold text-amber-600">Picked, assigned once confirmed</p> : null}
             </>
           ) : (
             <p className="text-xs font-semibold text-gray-400">No driver yet</p>
@@ -348,7 +348,7 @@ const BookingCard = ({ booking, busy, onOpen, onConfirm, onCancel, onAssign, onB
         </div>
       ) : null}
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/70 px-5 py-3" onClick={(event) => event.stopPropagation()}>
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-gray-50/70 px-5 py-3" onClick={(event) => event.stopPropagation()}>
         <ContactButtons booking={booking} />
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={onOpen} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 hover:bg-gray-50">
@@ -498,14 +498,14 @@ const AdminBookings = () => {
               key={stage.key}
               type="button"
               onClick={() => setTab(stage.key)}
-              className={`rounded-2xl border bg-white p-4 text-left transition ${active ? `ring-2 ${tone.ring} border-transparent` : 'border-gray-200 hover:border-gray-300'}`}
+              className={`rounded-xl border bg-white p-4 text-left transition ${active ? `ring-2 ${tone.ring} border-transparent` : 'border-gray-200 hover:border-gray-300'}`}
             >
               <div className="flex items-center gap-2">
                 <span className={`h-2 w-2 rounded-full ${tone.dot}`} />
-                <span className="text-[11px] font-black uppercase tracking-wider text-gray-500">{stage.label}</span>
+                <span className="text-xs font-bold tracking-wide text-gray-500">{stage.label}</span>
               </div>
-              <p className={`mt-2 text-3xl font-black ${tone.num}`}>{stage.key === 'all' ? counts.all ?? 0 : counts[stage.key] ?? 0}</p>
-              <p className="text-[11px] font-medium text-gray-400">{stage.hint}</p>
+              <p className={`mt-2 text-3xl font-bold ${tone.num}`}>{stage.key === 'all' ? counts.all ?? 0 : counts[stage.key] ?? 0}</p>
+              <p className="text-xs font-medium text-gray-400">{stage.hint}</p>
             </button>
           );
         })}
@@ -520,22 +520,22 @@ const AdminBookings = () => {
       {error ? <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">{error}</div> : null}
 
       {/* filters */}
-      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-gray-200 bg-white p-4">
+      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-gray-200 bg-white p-4">
         <div className="relative min-w-[240px] flex-1">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search phone, name, booking id or address" className={`${adminInputClass} pl-9`} />
         </div>
-        <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <label className="text-xs font-bold tracking-wide text-gray-400">
           Type
           <select value={type} onChange={(e) => setType(e.target.value)} className={`${adminInputClass} mt-1 min-w-[160px]`}>
             {TYPES.map((item) => <option key={item.value || 'all'} value={item.value}>{item.label}</option>)}
           </select>
         </label>
-        <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <label className="text-xs font-bold tracking-wide text-gray-400">
           Made from
           <input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className={`${adminInputClass} mt-1`} />
         </label>
-        <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <label className="text-xs font-bold tracking-wide text-gray-400">
           Made to
           <input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className={`${adminInputClass} mt-1`} />
         </label>
@@ -548,9 +548,9 @@ const AdminBookings = () => {
 
       {/* bookings */}
       {loading && data.results.length === 0 ? (
-        <div className="flex justify-center rounded-2xl border border-gray-200 bg-white py-20"><Loader2 className="animate-spin text-gray-300" size={30} /></div>
+        <div className="flex justify-center rounded-xl border border-gray-200 bg-white py-20"><Loader2 className="animate-spin text-gray-300" size={30} /></div>
       ) : data.results.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-16 text-center">
+        <div className="rounded-xl border border-dashed border-gray-300 bg-white py-16 text-center">
           <ClipboardList size={36} className="mx-auto text-gray-300" />
           <p className="mt-3 text-sm font-bold text-gray-500">
             {filtered ? 'No bookings match these filters.' : tab === 'awaiting' ? 'Nothing is waiting for confirmation.' : 'No bookings here yet.'}

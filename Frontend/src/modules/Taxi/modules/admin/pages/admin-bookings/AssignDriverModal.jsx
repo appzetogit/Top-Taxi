@@ -79,7 +79,7 @@ const AssignDriverModal = ({ booking, onClose, onChanged }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:items-center">
-      <div className="w-full max-w-xl rounded-2xl bg-white p-5 shadow-xl">
+      <div className="w-full max-w-xl rounded-xl bg-white p-5 shadow-xl">
         <div className="mb-3 flex items-start justify-between">
           <div>
             <h2 className="text-base font-bold text-gray-900">Assign a driver</h2>
@@ -132,14 +132,14 @@ const AssignDriverModal = ({ booking, onClose, onChanged }) => {
             <p className="py-8 text-center text-sm font-medium text-gray-400">No drivers of this zone are available for this vehicle.</p>
           ) : (
             data.results.map((driver) => (
-              <div key={driver.id} className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 px-3 py-2.5">
+              <div key={driver.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2.5">
                 <div className="min-w-0 text-sm">
                   <p className="flex items-center gap-2 font-bold text-gray-900">
                     <span className="truncate">{driver.name}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${driver.isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${driver.isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
                       {driver.isOnline ? 'Online' : 'Offline'}
                     </span>
-                    {driver.isOnRide ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700">On a trip</span> : null}
+                    {driver.isOnRide ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">On a trip</span> : null}
                   </p>
                   <p className="flex flex-wrap items-center gap-x-3 text-xs text-gray-500">
                     <span className="inline-flex items-center gap-1"><Phone size={11} />{driver.phone}</span>
@@ -148,7 +148,7 @@ const AssignDriverModal = ({ booking, onClose, onChanged }) => {
                     {driver.distanceKm != null ? <span>{driver.distanceKm} km from pickup</span> : null}
                   </p>
                   {driver.hasScheduleConflict ? (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-amber-600">
+                    <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-amber-600">
                       <AlertTriangle size={11} /> Has another trip around this time
                     </p>
                   ) : null}

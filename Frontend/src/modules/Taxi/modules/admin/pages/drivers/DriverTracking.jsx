@@ -204,7 +204,7 @@ const DriverTracking = () => {
     <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black uppercase tracking-tight text-gray-900">Driver Tracking</h1>
+          <h1 className="text-xl font-bold tracking-tight text-gray-900">Driver Tracking</h1>
           <p className="text-xs font-semibold text-gray-500">
             Live positions refresh every {REFRESH_MS / 1000}s
             {refreshedAt ? ` · updated ${refreshedAt.toLocaleTimeString('en-IN')}` : ''}
@@ -234,7 +234,7 @@ const DriverTracking = () => {
             >
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: active ? '#fff' : item.color }} />
               {item.label}
-              <span className={`rounded-full px-2 py-0.5 text-[11px] ${active ? 'bg-white/25' : 'bg-gray-100'}`}>
+              <span className={`rounded-full px-2 py-0.5 text-xs ${active ? 'bg-white/25' : 'bg-gray-100'}`}>
                 {data.counts?.[item.key] ?? 0}
               </span>
             </button>
@@ -244,7 +244,7 @@ const DriverTracking = () => {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(320px,2fr)_3fr]">
         <div className="flex h-[640px] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <div className="flex items-center gap-2 border-b border-gray-100 p-3">
+          <div className="flex items-center gap-2 border-b border-slate-200 p-3">
             <div className="relative flex-1">
               <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
@@ -267,7 +267,7 @@ const DriverTracking = () => {
             )}
           </div>
 
-          <div className="border-b border-gray-100 bg-gray-50 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-gray-500">
+          <div className="border-b border-slate-200 bg-gray-50 px-3 py-2 text-xs font-bold tracking-wide text-gray-500">
             {total} {isHistory ? 'trips' : 'drivers'} found
             {rows.length < total ? ` · showing ${rows.length}` : ''}
           </div>
@@ -286,13 +286,13 @@ const DriverTracking = () => {
                   key={row.id}
                   type="button"
                   onClick={() => selectRow(row)}
-                  className={`block w-full border-b border-gray-100 px-4 py-3 text-left transition-colors hover:bg-gray-50 ${
+                  className={`block w-full border-b border-slate-200 px-4 py-3 text-left transition-colors hover:bg-gray-50 ${
                     isSelected ? 'bg-indigo-50' : ''
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-extrabold text-gray-900">{title}</p>
+                      <p className="truncate text-sm font-bold text-gray-900">{title}</p>
                       <p className="truncate text-xs font-semibold text-gray-500">
                         {isHistory
                           ? `${row.requestId} · ${row.driver?.vehicleNumber || row.driver?.vehicleType || ''}`
@@ -301,13 +301,13 @@ const DriverTracking = () => {
                     </div>
                     {isHistory ? (
                       <span
-                        className="shrink-0 rounded px-2 py-0.5 text-[10px] font-black uppercase text-white"
+                        className="shrink-0 rounded px-2 py-0.5 text-xs font-bold text-white"
                         style={{ backgroundColor: row.status === 'cancelled' ? CANCELLED_COLOR : '#10B981' }}
                       >
                         {row.status}
                       </span>
                     ) : row.locationStale ? (
-                      <span className="shrink-0 rounded bg-slate-200 px-2 py-0.5 text-[10px] font-black uppercase text-slate-600">
+                      <span className="shrink-0 rounded bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-600">
                         Signal lost
                       </span>
                     ) : null}
@@ -328,7 +328,7 @@ const DriverTracking = () => {
                     </div>
                   )}
 
-                  <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-gray-400">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-gray-400">
                     <Clock size={11} />
                     {isHistory
                       ? `${formatDateTime(row.completedAt || row.createdAt)}${row.fare ? ` · ₹${row.fare}` : ''}`
@@ -344,7 +344,7 @@ const DriverTracking = () => {
 
         <div className="relative h-[640px] overflow-hidden rounded-xl border border-gray-200 bg-white">
           {loadError ? (
-            <div className="flex h-full items-center justify-center font-semibold uppercase text-rose-500">Maps load failed</div>
+            <div className="flex h-full items-center justify-center font-semibold text-rose-500">Maps load failed</div>
           ) : !HAS_VALID_GOOGLE_MAPS_KEY ? (
             <div className="flex h-full items-center justify-center p-6 text-center text-sm font-semibold text-gray-500">
               Google Maps key is not configured. Add it under Settings → Integration → Map to see drivers on the map.
@@ -385,22 +385,22 @@ const DriverTracking = () => {
               {selected && selectedPosition && (
                 <InfoWindow position={selectedPosition} onCloseClick={() => setSelectedId(null)}>
                   <div className="min-w-[190px] p-1">
-                    <p className="text-sm font-black text-gray-900">
+                    <p className="text-sm font-bold text-gray-900">
                       {isHistory ? selected.driver?.name || 'Unassigned' : selected.name}
                     </p>
-                    <p className="text-[11px] text-gray-500">
+                    <p className="text-xs text-gray-500">
                       {isHistory
                         ? `${selected.requestId} · ${selected.status}`
                         : [selected.vehicleNumber, selected.vehicleType].filter(Boolean).join(' · ')}
                     </p>
                     {!isHistory && (
-                      <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-gray-500">
+                      <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-gray-500">
                         <MapPin size={11} /> {selected.locationStale ? 'Last seen ' : 'Updated '}
                         {timeAgo(selected.locationUpdatedAt)}
                       </p>
                     )}
                     {(isHistory ? selected : selected.trip) && (
-                      <p className="mt-1 text-[11px] text-gray-600">
+                      <p className="mt-1 text-xs text-gray-600">
                         {(isHistory ? selected : selected.trip).pickup?.address || '-'} →{' '}
                         {(isHistory ? selected : selected.trip).drop?.address || '-'}
                       </p>

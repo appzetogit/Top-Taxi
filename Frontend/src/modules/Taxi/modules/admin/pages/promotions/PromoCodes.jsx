@@ -243,7 +243,7 @@ const HeaderBlock = ({ isCreateRoute, isEditRoute, onBack }) => {
 
 const SectionCard = ({ icon: Icon, title, description, children }) => (
   <div className="bg-white rounded-xl border border-gray-200 p-6">
-    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
       <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
         <Icon size={18} />
       </div>
@@ -669,7 +669,7 @@ const PromoCodes = () => {
               </div>
 
               {isFilterOpen ? (
-                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-200 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
                   <div>
                     <label className={labelClass}>Service Location</label>
                     <select
@@ -845,7 +845,7 @@ const PromoCodes = () => {
                       Service Locations
                     </FieldLabel>
                     <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-                      <div className="flex flex-col gap-2 border-b border-gray-100 bg-gray-50 px-3 py-2">
+                      <div className="flex flex-col gap-2 border-b border-slate-200 bg-gray-50 px-3 py-2">
                         <div className="relative">
                           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                           <input
@@ -904,7 +904,7 @@ const PromoCodes = () => {
                                 className={`mb-2 flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left transition-colors last:mb-0 ${
                                   isSelected
                                     ? 'border-indigo-200 bg-indigo-50 text-indigo-900'
-                                    : 'border-gray-100 bg-white text-gray-700 hover:border-gray-200 hover:bg-gray-50'
+                                    : 'border-slate-200 bg-white text-gray-700 hover:border-gray-200 hover:bg-gray-50'
                                 }`}
                               >
                                 <span

@@ -119,7 +119,7 @@ const DeleteRequestUsers = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Users</span>
@@ -148,7 +148,7 @@ const DeleteRequestUsers = () => {
       <div>
         <div>
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex flex-col gap-4 border-b border-gray-100 pb-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                   <Trash2 size={18} />
@@ -174,7 +174,7 @@ const DeleteRequestUsers = () => {
             <div className="mt-5 overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-100">
+                  <tr className="bg-gray-50 border-b border-slate-200">
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">User</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">Reason</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-900">Requested Date</th>
@@ -259,7 +259,7 @@ const DeleteRequestUsers = () => {
               </table>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-4 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
+            <div className="mt-5 flex flex-col gap-3 border-t border-slate-200 pt-4 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
               <span>
                 Showing {filteredUsers.length ? 1 : 0} to {filteredUsers.length} of {filteredUsers.length} entries
               </span>

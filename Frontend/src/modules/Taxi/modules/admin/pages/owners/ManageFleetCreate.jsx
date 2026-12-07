@@ -144,16 +144,16 @@ const ManageFleetCreate = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
       <div className="px-5 pt-3">
         <AdminPageHeader module="Fleet Management" page="Manage Fleet" title="Create Fleet" backto="/taxi/admin/fleet/manage" />
       </div>
 
       <div className="px-5 pb-10">
         <div className="rounded border border-gray-200 bg-white shadow-sm">
-          <div className="border-b border-gray-100 px-8 py-6" />
+          <div className="border-b border-slate-200 px-6 py-6" />
 
-          <form onSubmit={handleSubmit} className="p-8">
+          <form onSubmit={handleSubmit} className="p-6">
             <div className="grid grid-cols-1 gap-x-10 gap-y-7 md:grid-cols-2">
               <div>
                 <label className={labelClass}>
@@ -279,7 +279,7 @@ const ManageFleetCreate = () => {
               <button
                 type="submit"
                 disabled={submitting || isBootLoading}
-                className="inline-flex h-12 items-center gap-2 rounded bg-indigo-950 px-8 text-sm font-semibold text-white transition-colors hover:bg-indigo-900 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-12 items-center gap-2 rounded bg-indigo-950 px-6 text-sm font-semibold text-white transition-colors hover:bg-indigo-900 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 Save

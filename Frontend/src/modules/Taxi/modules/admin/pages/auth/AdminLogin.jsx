@@ -102,9 +102,9 @@ const AdminLogin = () => {
 
   const renderLoginForm = () => (
     <form onSubmit={handleLogin} className="space-y-2.5 md:space-y-4">
-      <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-left">
-        <p className="text-[11px] font-black uppercase tracking-[1.5px] text-emerald-700">Database-backed Access</p>
-        <p className="mt-1 text-[12px] sm:text-[13px] font-semibold leading-relaxed text-emerald-900">
+      <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-left">
+        <p className="text-xs font-bold tracking-wide text-emerald-700">Database-backed Access</p>
+        <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-emerald-900">
           Sign in with your superadmin or subadmin email and password. Admin accounts are loaded from the database.
         </p>
       </div>
@@ -122,7 +122,7 @@ const AdminLogin = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="username"
-            className="w-full pl-14 sm:pl-16 pr-5 sm:pr-6 py-3 md:py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-[15px] md:text-[16px] transition-all font-semibold placeholder:text-gray-300 outline-none"
+            className="w-full pl-14 sm:pl-16 pr-5 sm:pr-6 py-3 md:py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-sm md:text-[16px] transition-all font-semibold placeholder:text-gray-300 outline-none"
           />
         </div>
         <div className="relative group">
@@ -137,7 +137,7 @@ const AdminLogin = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
-            className="w-full pl-14 sm:pl-16 pr-5 sm:pr-6 py-3 md:py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-[15px] md:text-[16px] transition-all font-semibold placeholder:text-gray-300 outline-none"
+            className="w-full pl-14 sm:pl-16 pr-5 sm:pr-6 py-3 md:py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-sm md:text-[16px] transition-all font-semibold placeholder:text-gray-300 outline-none"
           />
         </div>
       </div>
@@ -146,7 +146,7 @@ const AdminLogin = () => {
         <button
           type="button"
           onClick={() => { setView('forgot-email'); resetMessages(); }}
-          className="text-[12px] sm:text-[13px] font-black text-primary hover:text-primary/80 transition-colors uppercase tracking-wider"
+          className="text-xs sm:text-sm font-bold text-primary hover:text-primary/80 transition-colors tracking-wide"
         >
           Forgot Password?
         </button>
@@ -155,7 +155,7 @@ const AdminLogin = () => {
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full ${isLoading ? 'bg-primary/80' : 'bg-primary'} py-3 md:py-4 rounded-[24px] text-white font-black text-[16px] md:text-[18px] shadow-2xl shadow-primary/30 hover:translate-y-[-2px] hover:shadow-primary/40 active:translate-y-[1px] transition-all flex items-center justify-center gap-3 mt-1 md:mt-3`}
+        className={`w-full ${isLoading ? 'bg-primary/80' : 'bg-primary'} py-3 md:py-4 rounded-xl text-white font-bold text-[16px] md:text-[18px] shadow-2xl shadow-primary/30 hover:translate-y-[-2px] hover:shadow-primary/40 active:translate-y-[1px] transition-all flex items-center justify-center gap-3 mt-1 md:mt-3`}
       >
         {isLoading ? (
           <Loader2 className="animate-spin" size={22} />
@@ -184,14 +184,14 @@ const AdminLogin = () => {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-[16px] transition-all font-semibold outline-none"
+          className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-[16px] transition-all font-semibold outline-none"
         />
       </div>
       <div className="flex flex-col gap-3">
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-primary py-4 rounded-[24px] text-white font-black text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
+          className="w-full bg-primary py-4 rounded-xl text-white font-bold text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
         >
           {isLoading ? <Loader2 className="animate-spin" size={22} /> : <>Send OTP <ArrowRight size={20} /></>}
         </button>
@@ -223,13 +223,13 @@ const AdminLogin = () => {
           maxLength={6}
           value={otp}
           onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-          className={`w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-center text-2xl ${otp ? 'tracking-[10px]' : 'tracking-normal'} transition-all font-bold outline-none`}
+          className={`w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-center text-2xl ${otp ? 'tracking-wide' : 'tracking-normal'} transition-all font-bold outline-none`}
         />
       </div>
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-primary py-4 rounded-[24px] text-white font-black text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
+        className="w-full bg-primary py-4 rounded-xl text-white font-bold text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
       >
         {isLoading ? <Loader2 className="animate-spin" size={22} /> : <>Verify OTP <ArrowRight size={20} /></>}
       </button>
@@ -258,7 +258,7 @@ const AdminLogin = () => {
             minLength={5}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-[16px] font-semibold outline-none"
+            className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-[16px] font-semibold outline-none"
           />
         </div>
         <div className="relative group">
@@ -271,14 +271,14 @@ const AdminLogin = () => {
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-3xl text-[16px] font-semibold outline-none"
+            className="w-full pl-14 pr-6 py-4 bg-gray-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-xl text-[16px] font-semibold outline-none"
           />
         </div>
       </div>
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-primary py-4 rounded-[24px] text-white font-black text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
+        className="w-full bg-primary py-4 rounded-xl text-white font-bold text-[16px] shadow-xl hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2"
       >
         {isLoading ? <Loader2 className="animate-spin" size={22} /> : <>Reset Password <CheckCircle2 size={20} /></>}
       </button>
@@ -286,7 +286,7 @@ const AdminLogin = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center px-3 py-2 sm:py-3 md:py-4 font-sans overflow-hidden relative">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center px-3 py-2 sm:py-3 md:py-4 font-sans overflow-hidden relative">
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full blur-[120px] animate-pulse" style={{ backgroundColor: `${brandAccent}1A` }} />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px] animate-pulse delay-700" />
 
@@ -294,7 +294,7 @@ const AdminLogin = () => {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[390px] md:max-w-[420px] bg-white rounded-[32px] md:rounded-[48px] shadow-[0_40px_100px_rgba(0,0,0,0.08)] border border-gray-100 px-4 py-3 sm:px-5 sm:py-4 md:px-14 md:py-8 relative z-10 overflow-hidden"
+        className="w-full max-w-[390px] md:max-w-[420px] bg-white rounded-xl md:rounded-xl shadow-[0_40px_100px_rgba(0,0,0,0.08)] border border-slate-200 px-4 py-3 sm:px-5 sm:py-4 md:px-14 md:py-8 relative z-10 overflow-hidden"
       >
         {isLoading && (
           <motion.div
@@ -313,15 +313,15 @@ const AdminLogin = () => {
               onClick={() => navigate('/taxi')}
             />
           ) : (
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mb-4 shadow-xl">
+            <div className="w-16 h-16 bg-primary rounded-xl flex items-center justify-center text-white mb-4 shadow-xl">
               <ShieldCheck size={32} />
             </div>
           )}
-          <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-full border border-gray-100">
+          <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-full border border-slate-200">
             <ShieldCheck size={16} className="text-primary" />
-            <span className="text-gray-500 font-bold text-[11px] uppercase tracking-[2px]">{appName} Access Terminal</span>
+            <span className="text-gray-500 font-bold text-xs tracking-wide">{appName} Access Terminal</span>
           </div>
-          <p className="mt-3 max-w-xs text-center text-[12px] font-semibold leading-relaxed text-slate-400">
+          <p className="mt-3 max-w-xs text-center text-xs font-semibold leading-relaxed text-slate-400">
             Dynamic admin login for superadmin and scoped subadmin accounts.
           </p>
         </div>
@@ -333,10 +333,10 @@ const AdminLogin = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-3 p-3 bg-red-50 border border-red-100 rounded-2xl flex items-start gap-3 text-red-600"
+              className="mb-3 p-3 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3 text-red-600"
             >
               <AlertCircle size={20} className="shrink-0 mt-0.5" />
-              <p className="text-[13px] font-bold leading-relaxed">{error}</p>
+              <p className="text-sm font-bold leading-relaxed">{error}</p>
             </motion.div>
           )}
           {success && (
@@ -345,10 +345,10 @@ const AdminLogin = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-3 p-3 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-start gap-3 text-emerald-600"
+              className="mb-3 p-3 bg-emerald-50 border border-emerald-100 rounded-xl flex items-start gap-3 text-emerald-600"
             >
               <CheckCircle2 size={20} className="shrink-0 mt-0.5" />
-              <p className="text-[13px] font-bold leading-relaxed">{success}</p>
+              <p className="text-sm font-bold leading-relaxed">{success}</p>
             </motion.div>
           )}
         </AnimatePresence>

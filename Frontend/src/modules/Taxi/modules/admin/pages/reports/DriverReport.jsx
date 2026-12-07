@@ -61,10 +61,10 @@ const DriverReport = () => {
   const isFormValid = filters.approval_status && filters.date_option && filters.file_format && (filters.date_option !== 'range' || (filters.from_date && filters.to_date));
 
   const inputClass = "w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors appearance-none shadow-sm";
-  const labelClass = "block text-[13px] font-bold text-gray-600 mb-2";
+  const labelClass = "block text-sm font-bold text-gray-600 mb-2";
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] p-6 lg:p-8">
+    <div className="min-h-screen bg-slate-50 p-6 lg:p-6">
       {/* Breadcrumbs & Header */}
       <div className="mb-8">
         <div className="flex items-center gap-2 text-xs text-gray-400 mb-3 font-medium">
@@ -72,8 +72,8 @@ const DriverReport = () => {
           <ChevronRight size={14} className="opacity-50" />
           <span className="text-gray-600 font-semibold italic">Driver Report</span>
         </div>
-        <div className="flex items-center justify-between border-b border-gray-100 pb-5">
-          <h1 className="text-2xl font-bold text-[#334155] tracking-tight uppercase">Driver Report</h1>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-5">
+          <h1 className="text-2xl font-bold text-[#334155] tracking-tight ">Driver Report</h1>
           <button 
             onClick={() => window.history.back()}
             className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm active:scale-95"
@@ -88,9 +88,9 @@ const DriverReport = () => {
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl border border-gray-100 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden"
+          className="bg-white rounded-xl border border-slate-200 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             {/* Select Transport Type */}
             <div className="space-y-1">
               <label className={labelClass}>
@@ -221,7 +221,7 @@ const DriverReport = () => {
             <button 
               onClick={handleDownload}
               disabled={!isFormValid || isDownloading}
-              className={`flex items-center gap-3 px-8 py-3.5 rounded-xl text-[15px] font-bold tracking-wide transition-all active:scale-95 shadow-lg ${
+              className={`flex items-center gap-3 px-6 py-3.5 rounded-xl text-sm font-bold tracking-wide transition-all active:scale-95 shadow-lg ${
                 (!isFormValid || isDownloading)
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
                 : 'bg-[#4338CA] text-white hover:bg-[#3730A3] shadow-indigo-200'

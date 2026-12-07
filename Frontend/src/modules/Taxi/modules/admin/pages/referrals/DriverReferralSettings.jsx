@@ -17,7 +17,7 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { adminService } from '../../services/adminService';
 
-const labelClass = 'block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider';
+const labelClass = 'block text-xs font-semibold text-gray-500 mb-1.5 tracking-wide';
 const inputClass = 'w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-colors';
 
 const defaultMilestone = (index = 1) => ({
@@ -273,7 +273,7 @@ const DriverReferralSettings = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Driver Referral Settings</span>
@@ -281,7 +281,7 @@ const DriverReferralSettings = () => {
           <span className="text-gray-700">Driver Incentives & Milestones</span>
         </div>
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold text-gray-900 uppercase tracking-tight">Driver Incentives & Milestones</h1>
+          <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Driver Incentives & Milestones</h1>
           <button
             onClick={() => navigate(-1)}
             className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
@@ -293,13 +293,13 @@ const DriverReferralSettings = () => {
 
       <div className="max-w-6xl space-y-6">
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+          <div className="p-6 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                 <Gift size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-900 uppercase">Driver Referral Earnings Setup</h3>
+                <h3 className="text-sm font-bold text-gray-900 ">Driver Referral Earnings Setup</h3>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">Configure referral rewards plus long-term milestone programs for drivers.</p>
               </div>
             </div>
@@ -311,7 +311,7 @@ const DriverReferralSettings = () => {
             </button>
           </div>
 
-          <div className="p-8 space-y-8">
+          <div className="p-6 space-y-6">
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div className="space-y-5">
                 <div className="max-w-xl space-y-2">
@@ -345,7 +345,7 @@ const DriverReferralSettings = () => {
                       className={inputClass}
                       placeholder="5"
                     />
-                    <p className="text-[11px] text-gray-400 font-medium">Number of rides required before referral rewards unlock.</p>
+                    <p className="text-xs text-gray-400 font-medium">Number of rides required before referral rewards unlock.</p>
                   </div>
                 )}
 
@@ -358,13 +358,13 @@ const DriverReferralSettings = () => {
                     className={inputClass}
                     placeholder="100"
                   />
-                  <p className="text-[11px] text-gray-400 font-medium">Wallet amount credited for each successful driver referral.</p>
+                  <p className="text-xs text-gray-400 font-medium">Wallet amount credited for each successful driver referral.</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-6">
+              <div className="rounded-xl border border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-indigo-600 border border-indigo-100 flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-white text-indigo-600 border border-indigo-100 flex items-center justify-center shadow-sm">
                     <Share2 size={22} />
                   </div>
                   <div>
@@ -378,25 +378,25 @@ const DriverReferralSettings = () => {
 
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <div className="rounded-xl bg-white border border-indigo-100 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Milestones</p>
-                    <p className="mt-2 text-2xl font-black text-slate-900">{settings.milestone_programs.length}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Milestones</p>
+                    <p className="mt-2 text-2xl font-bold text-slate-900">{settings.milestone_programs.length}</p>
                   </div>
                   <div className="rounded-xl bg-white border border-indigo-100 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active features</p>
-                    <p className="mt-2 text-2xl font-black text-slate-900">{enabledFeatureCount}</p>
+                    <p className="text-xs font-bold tracking-wide text-slate-400">Active features</p>
+                    <p className="mt-2 text-2xl font-bold text-slate-900">{enabledFeatureCount}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 overflow-hidden">
+            <div className="rounded-xl border border-gray-200 overflow-hidden">
               <div className="px-6 py-5 bg-slate-50 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <Trophy size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900 uppercase">Driver Milestone Program</h3>
+                    <h3 className="text-sm font-bold text-gray-900 ">Driver Milestone Program</h3>
                     <p className="text-xs text-gray-500">Create milestone payout slabs based on daily active time and sustained weekly performance.</p>
                   </div>
                 </div>
@@ -410,14 +410,14 @@ const DriverReferralSettings = () => {
 
               <div className="p-6 space-y-5">
                 {settings.milestone_programs.map((item, index) => (
-                  <div key={item.id} className="rounded-2xl border border-gray-200 p-5 bg-white space-y-4">
+                  <div key={item.id} className="rounded-xl border border-gray-200 p-5 bg-white space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                           <Clock3 size={18} />
                         </div>
                         <div>
-                          <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">Milestone {index + 1}</p>
+                          <p className="text-xs font-bold tracking-wide text-slate-400">Milestone {index + 1}</p>
                           <p className="text-sm font-bold text-slate-900">{item.name || 'Untitled milestone'}</p>
                         </div>
                       </div>
@@ -506,7 +506,7 @@ const DriverReferralSettings = () => {
                 <button
                   type="button"
                   onClick={addMilestone}
-                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-indigo-700 hover:bg-indigo-100 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold tracking-wide text-indigo-700 hover:bg-indigo-100 transition-colors"
                 >
                   <Plus size={14} />
                   Add Milestone
@@ -514,20 +514,20 @@ const DriverReferralSettings = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 overflow-hidden">
+            <div className="rounded-xl border border-gray-200 overflow-hidden">
               <div className="px-6 py-5 bg-slate-50 border-b border-gray-200 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                   <Sparkles size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-gray-900 uppercase">Extra Driver Reward Features</h3>
+                  <h3 className="text-sm font-bold text-gray-900 ">Extra Driver Reward Features</h3>
                   <p className="text-xs text-gray-500">Popular incentive mechanics inspired by Ola, Uber, and large fleet growth programs.</p>
                 </div>
               </div>
 
               <div className="p-6 grid grid-cols-1 xl:grid-cols-2 gap-4">
                 {settings.reward_features.map((feature) => (
-                  <div key={feature.key} className="rounded-2xl border border-gray-200 p-5 bg-white space-y-4">
+                  <div key={feature.key} className="rounded-xl border border-gray-200 p-5 bg-white space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">{feature.label}</h4>
@@ -578,11 +578,11 @@ const DriverReferralSettings = () => {
             </div>
           </div>
 
-          <div className="p-6 bg-gray-50 border-t border-gray-100 flex flex-col gap-4">
+          <div className="p-6 bg-gray-50 border-t border-slate-200 flex flex-col gap-4">
             <button
               onClick={handleUpdate}
               disabled={saving}
-              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
+              className="w-fit flex items-center gap-2 px-6 py-2.5 bg-indigo-900 text-white text-xs font-bold tracking-wide rounded-lg hover:bg-indigo-800 transition-colors shadow-sm disabled:opacity-50"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               Update Driver Incentive Settings
@@ -593,7 +593,7 @@ const DriverReferralSettings = () => {
                 <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
                   <ChevronRight size={12} className="rotate-45" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-tight">Driver incentive settings updated successfully</span>
+                <span className="text-xs font-bold tracking-tight">Driver incentive settings updated successfully</span>
                 <button onClick={() => setShowSuccess(false)} className="ml-auto text-emerald-400 hover:text-emerald-600">
                   <span className="text-lg">x</span>
                 </button>

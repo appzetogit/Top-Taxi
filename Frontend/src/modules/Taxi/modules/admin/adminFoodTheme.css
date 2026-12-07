@@ -87,7 +87,7 @@
 .redigo-admin-root main :is(input, select, textarea):focus { border-color: #2563eb; --tw-ring-color: #2563eb; }
 
 /* Page titles: one size and weight everywhere, in sentence case like the Food admin. */
-.redigo-admin-root main h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: #171717; }
+.redigo-admin-root main h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; text-transform: none; letter-spacing: 0; }
 
 /* Dark solid buttons become the Food blue; the sidebar's dark "current" pill is untouched. */
 .redigo-admin-root main button:is(.bg-slate-900, .bg-gray-900, .bg-neutral-900, .bg-black, .bg-slate-800, [class~="bg-[#0f172a]"]):not([role="switch"]),
@@ -156,3 +156,19 @@
 
 /* Food pages have no breadcrumb row: hide the "Module > Page" trail Taxi pages print above their title. */
 .redigo-admin-root main :is(div, nav, ol):has(> svg.lucide-chevron-right):not(:has(> :not(span, svg, a, li))):not(:has(button, input, table)) { display: none; }
+
+/* Food admin font (Taxi's root forced the system sans). */
+.redigo-admin-root, .redigo-admin-root .font-sans { font-family: 'Poppins', system-ui, sans-serif; }
+
+/* What used to be dark banners: plain white Food cards. */
+.redigo-admin-root .food-hero { background: #fff !important; color: #0f172a !important; border: 1px solid #e2e8f0; border-radius: 0.75rem; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+.redigo-admin-root .food-hero :is([class*="text-white"], [class*="text-slate-"], [class*="text-gray-"], [class*="text-blue-1"], [class*="text-blue-2"], [class*="text-indigo-1"], [class*="text-indigo-2"]):not([class*="bg-blue-"], [class*="bg-indigo-"], [class*="bg-emerald-"], [class*="bg-rose-"]) { color: #475569 !important; }
+.redigo-admin-root .food-hero :is(h1, h2, h3, h4, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) { color: #0f172a !important; }
+.redigo-admin-root .food-hero :is([class*="bg-white/"], [class*="bg-slate-8"], [class*="bg-slate-9"], [class*="bg-gray-8"], [class*="bg-gray-9"]) { background: #f8fafc !important; border-color: #e2e8f0 !important; }
+
+/* Pages that set their own font or page tint (Create Driver). */
+.redigo-admin-root main [style*="Plus Jakarta"], .redigo-admin-root main [class*="font-['Outfit']"] { font-family: 'Poppins', system-ui, sans-serif !important; }
+.redigo-admin-root main [class*="bg-[linear-gradient"] { background-image: none; background-color: #f8fafc; }
+.redigo-admin-root main h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+.redigo-admin-root main [class~="bg-rose-950"] { background-color: #fff1f2; border: 1px solid #fecdd3; box-shadow: none; }
+.redigo-admin-root main [class~="bg-rose-950"] * { color: #9f1239; }

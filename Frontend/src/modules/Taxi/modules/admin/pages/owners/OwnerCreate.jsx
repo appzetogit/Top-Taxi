@@ -97,7 +97,7 @@ const OwnerCreate = () => {
       <div className="min-h-[70vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4 text-indigo-950/70">
           <Loader2 size={32} className="animate-spin" />
-          <p className="text-[12px] font-black uppercase tracking-widest">Preparing Owner Form...</p>
+          <p className="text-xs font-bold tracking-wide">Preparing Owner Form...</p>
         </div>
       </div>
     );

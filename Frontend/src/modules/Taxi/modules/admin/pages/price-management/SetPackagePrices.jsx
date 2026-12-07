@@ -67,21 +67,21 @@ const SetPackagePrices = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FD] p-6 lg:p-8 font-sans">
-      <div className="flex flex-col gap-4 border-b border-gray-100 pb-4 mb-6 lg:flex-row lg:items-center lg:justify-between">
+    <div className="min-h-screen bg-slate-50 p-6 lg:p-6 font-sans">
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 mb-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-sm font-bold text-[#1E293B] uppercase tracking-[0.15em]">PACKAGE PRICING</h1>
+          <h1 className="text-sm font-bold text-[#1E293B] tracking-wide">Package Pricing</h1>
           <p className="mt-2 text-sm text-slate-500">Manage package name, destination, availability, and vehicle-wise pricing in one place.</p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium tracking-tight">
+        <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium tracking-tight">
           <span className="hover:text-slate-600 transition-colors cursor-pointer" onClick={() => navigate('/taxi/admin/pricing/package-pricing')}>Package Pricing</span>
           <ChevronRight size={10} className="text-slate-300" />
           <span className="text-slate-800 font-bold">Listing</span>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        <div className="flex flex-col gap-4 border-b border-gray-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="flex flex-col gap-4 border-b border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
             <input
               value={searchTerm}
@@ -101,8 +101,8 @@ const SetPackagePrices = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left">
-            <thead className="bg-[#FBFCFF]">
-              <tr className="border-b border-gray-100 text-[11px] text-slate-800 uppercase font-black tracking-[0.1em]">
+            <thead className="bg-slate-50">
+              <tr className="border-b border-slate-200 text-xs text-slate-800 font-bold tracking-wide">
                 <th className="px-6 py-4">Package</th>
                 <th className="px-6 py-4">Destination</th>
                 <th className="px-6 py-4">Location</th>

@@ -14,18 +14,18 @@ import toast from 'react-hot-toast';
 
 const SectionHeader = ({ title }) => (
   <div className="bg-slate-50 border-l-4 border-indigo-600 p-4 mb-4 rounded-r-lg shadow-sm">
-    <h3 className="text-[14px] font-bold text-slate-700 uppercase tracking-wide">{title}</h3>
+    <h3 className="text-sm font-bold text-slate-700 tracking-wide">{title}</h3>
   </div>
 );
 
 const InputField = ({ label, name, value, onChange, placeholder, type = "text", helpLink, prefix }) => (
   <div className="space-y-1.5 w-full">
     <div className="flex items-center justify-between">
-       <label className="text-[13px] font-bold text-slate-600 block ml-0.5">
+       <label className="text-sm font-bold text-slate-600 block ml-0.5">
          {label} {helpLink && <span className="text-red-500">*</span>}
        </label>
        {helpLink && (
-         <button className="text-emerald-500 text-[11px] font-black hover:underline flex items-center gap-1">
+         <button className="text-emerald-500 text-xs font-bold hover:underline flex items-center gap-1">
             How It Works <Info size={12} />
          </button>
        )}
@@ -42,23 +42,23 @@ const InputField = ({ label, name, value, onChange, placeholder, type = "text", 
          value={value || ''}
          onChange={(e) => onChange(name, e.target.value)}
          placeholder={placeholder}
-         className={`w-full bg-white border border-slate-200 rounded-lg py-3 ${prefix ? 'pl-16' : 'px-4'} text-[14px] text-slate-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none`}
+         className={`w-full bg-white border border-slate-200 rounded-lg py-3 ${prefix ? 'pl-16' : 'px-4'} text-sm text-slate-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none`}
        />
     </div>
   </div>
 );
 
 const PreviewBox = ({ label }) => (
-  <div className="w-full h-full flex items-center justify-center p-6 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200 group overflow-hidden relative">
+  <div className="w-full h-full flex items-center justify-center p-6 bg-slate-50/50 rounded-xl border border-dashed border-slate-200 group overflow-hidden relative">
      <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full shadow-sm">
         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">{label} Preview</span>
+        <span className="text-xs font-bold text-slate-600 tracking-wide">{label} Preview</span>
      </div>
-     <div className="w-[280px] bg-white rounded-[40px] shadow-2xl p-6 border-8 border-slate-900 aspect-[9/16] relative transition-transform group-hover:scale-[1.02] duration-500">
+     <div className="w-[280px] bg-white rounded-xl shadow-2xl p-6 border-8 border-slate-900 aspect-[9/16] relative transition-transform group-hover:scale-[1.02] duration-500">
         <div className="w-20 h-1.5 bg-slate-100 rounded-full mx-auto mb-10"></div>
         
         <div className="mb-6">
-           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">SUV (BID)</p>
+           <p className="text-xs font-bold text-slate-400 tracking-wide mb-1">SUV (BID)</p>
            <div className="flex items-center gap-2 mb-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
               <div className="h-1 bg-slate-100 rounded-full flex-1"></div>
@@ -69,15 +69,15 @@ const PreviewBox = ({ label }) => (
            </div>
         </div>
 
-        <div className="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100 mb-6">
-           <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-widest mb-1">Offer Your Fare</h4>
-           <p className="text-[9px] text-slate-400 mb-4 italic">Recommended fare: $ 150.00</p>
+        <div className="bg-slate-50 rounded-xl p-4 text-center border border-slate-200 mb-6">
+           <h4 className="text-xs font-bold text-slate-800 tracking-wide mb-1">Offer Your Fare</h4>
+           <p className="text-xs text-slate-400 mb-4 italic">Recommended fare: $ 150.00</p>
            <div className="flex items-center justify-between gap-1 mb-8">
               <button className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">-10</button>
-              <div className="flex-1 bg-white border border-slate-200 rounded-xl flex items-center justify-center font-black text-slate-800 py-2.5">150</div>
+              <div className="flex-1 bg-white border border-slate-200 rounded-xl flex items-center justify-center font-bold text-slate-800 py-2.5">150</div>
               <button className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">+10</button>
            </div>
-           <button className="w-full bg-emerald-500 text-white py-3 rounded-xl font-black text-[12px] shadow-lg shadow-emerald-500/30">Create Request</button>
+           <button className="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold text-xs shadow-lg shadow-emerald-500/30">Create Request</button>
         </div>
         
         <div className="absolute bottom-4 left-0 right-0 flex justify-center">
@@ -134,7 +134,7 @@ const BidRideSettings = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-          <p className="text-xs font-black text-slate-400 uppercase tracking-widest italic">Recalibrating Bidding Logic...</p>
+          <p className="text-xs font-bold text-slate-400 tracking-wide italic">Recalibrating Bidding Logic...</p>
         </div>
       </div>
     );
@@ -142,12 +142,12 @@ const BidRideSettings = () => {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9]">
-      <div className="max-w-[1600px] mx-auto p-4 md:p-8 space-y-8 animate-in fade-in duration-700 pb-32">
+      <div className="max-w-[1600px] mx-auto p-4 md:p-6 space-y-6 animate-in fade-in duration-700 pb-32">
         
         {/* Header Breadcrumb */}
         <div className="flex items-center justify-between mb-2">
            <div></div>
-           <div className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+           <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
              <span>Pricing Flow Settings</span>
              <ChevronRight size={14} />
              <span className="text-indigo-600">Bid Ride Settings</span>
@@ -155,8 +155,8 @@ const BidRideSettings = () => {
         </div>
 
         {/* Driver Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+           <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
               <div>
                  <SectionHeader title="Driver" />
                  <div className="space-y-6 mt-6">
@@ -192,7 +192,7 @@ const BidRideSettings = () => {
                  <button 
                   onClick={handleUpdate}
                   disabled={saving}
-                  className="bg-[#405189] text-white px-8 py-3 rounded-lg text-[13px] font-black shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
+                  className="bg-[#405189] text-white px-6 py-3 rounded-lg text-sm font-bold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
                  >
                    {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                    Update
@@ -203,8 +203,8 @@ const BidRideSettings = () => {
         </div>
 
         {/* User Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+           <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
               <div>
                  <SectionHeader title="User" />
                  <div className="space-y-6 mt-6">
@@ -248,7 +248,7 @@ const BidRideSettings = () => {
                  <button 
                   onClick={handleUpdate}
                   disabled={saving}
-                  className="bg-[#405189] text-white px-8 py-3 rounded-lg text-[13px] font-black shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
+                  className="bg-[#405189] text-white px-6 py-3 rounded-lg text-sm font-bold shadow-xl flex items-center gap-3 hover:bg-[#344475] active:scale-95 transition-all disabled:opacity-50"
                  >
                    {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                    Update

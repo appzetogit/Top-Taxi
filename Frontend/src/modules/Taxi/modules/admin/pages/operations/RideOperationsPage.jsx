@@ -76,22 +76,22 @@ const errorText = (err, fallback) => err?.response?.data?.message || err?.messag
 
 const StatusBadge = ({ row }) => (
   <div>
-    <span className={`inline-block rounded px-2.5 py-1 text-[10px] font-bold uppercase ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
+    <span className={`inline-block rounded px-2.5 py-1 text-xs font-bold ${STATUS_STYLES[row.tripStatus] || 'bg-slate-200 text-slate-700'}`}>
       {row.tripStatus || 'UNKNOWN'}
     </span>
     {row.statusLabel && row.statusLabel.toUpperCase() !== row.tripStatus && (
-      <p className="mt-1 text-[11px] font-semibold text-slate-400">{row.statusLabel}</p>
+      <p className="mt-1 text-xs font-semibold text-slate-400">{row.statusLabel}</p>
     )}
   </div>
 );
 
 const PaymentBadge = ({ method, status }) => (
   <div>
-    <span className={`inline-block rounded px-2.5 py-1 text-[10px] font-bold uppercase ${PAYMENT_STYLES[method] || 'bg-slate-100 text-slate-600'}`}>
+    <span className={`inline-block rounded px-2.5 py-1 text-xs font-bold ${PAYMENT_STYLES[method] || 'bg-slate-100 text-slate-600'}`}>
       {method || '--'}
     </span>
     {status && (
-      <p className={`mt-1 text-[11px] font-bold uppercase ${PAYMENT_STATE_STYLES[status] || 'text-slate-400'}`}>{status}</p>
+      <p className={`mt-1 text-xs font-bold ${PAYMENT_STATE_STYLES[status] || 'text-slate-400'}`}>{status}</p>
     )}
   </div>
 );
@@ -100,8 +100,8 @@ const Person = ({ person, fallback, sub }) =>
   person?.name ? (
     <div className="min-w-[130px]">
       <p className="font-bold text-slate-800">{person.name}</p>
-      {person.phone && <p className="text-[12px] text-slate-500">{person.phone}</p>}
-      {sub && <p className="text-[11px] font-semibold text-slate-400">{sub}</p>}
+      {person.phone && <p className="text-xs text-slate-500">{person.phone}</p>}
+      {sub && <p className="text-xs font-semibold text-slate-400">{sub}</p>}
     </div>
   ) : (
     <span className="text-slate-400">{fallback}</span>
@@ -111,14 +111,14 @@ const Avatar = ({ name, image }) =>
   image ? (
     <img src={image} alt="" className="h-12 w-12 rounded-full object-cover" />
   ) : (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200 text-base font-black text-slate-600">
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200 text-base font-bold text-slate-600">
       {(name || '?').trim().charAt(0).toUpperCase()}
     </div>
   );
 
 const Field = ({ label, children }) =>
   children || children === 0 ? (
-    <div className="flex items-start justify-between gap-4 py-1.5 text-[13px]">
+    <div className="flex items-start justify-between gap-4 py-1.5 text-sm">
       <span className="text-slate-500">{label}</span>
       <span className="text-right font-bold text-slate-800">{children}</span>
     </div>
@@ -126,28 +126,28 @@ const Field = ({ label, children }) =>
 
 const Card = ({ title, children, tone = 'text-slate-400' }) => (
   <section className="rounded-xl border border-slate-200 bg-white p-4">
-    <h3 className={`mb-2 text-[11px] font-black uppercase tracking-wider ${tone}`}>{title}</h3>
+    <h3 className={`mb-2 text-xs font-bold tracking-wide ${tone}`}>{title}</h3>
     {children}
   </section>
 );
 
 const SummaryCard = ({ label, value, tone = 'text-slate-900', hint }) => (
   <div className="rounded-xl border border-slate-200 bg-white px-5 py-4">
-    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-    <p className={`mt-1 text-2xl font-black ${tone}`}>{value}</p>
-    {hint && <p className="mt-0.5 text-[11px] font-semibold text-slate-400">{hint}</p>}
+    <p className="text-xs font-bold tracking-wide text-slate-400">{label}</p>
+    <p className={`mt-1 text-2xl font-bold ${tone}`}>{value}</p>
+    {hint && <p className="mt-0.5 text-xs font-semibold text-slate-400">{hint}</p>}
   </div>
 );
 
 const TypeBadge = ({ row }) => (
   <div>
-    <span className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold uppercase ${TYPE_STYLES[row.bookingType] || TYPE_STYLES.daily_cab}`}>
+    <span className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${TYPE_STYLES[row.bookingType] || TYPE_STYLES.daily_cab}`}>
       {row.bookingTypeLabel || row.serviceLabel}
     </span>
     {(row.tags || []).length > 0 && (
       <div className="mt-1 flex flex-wrap gap-1">
         {row.tags.map((tag) => (
-          <span key={tag} className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">{tag}</span>
+          <span key={tag} className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">{tag}</span>
         ))}
       </div>
     )}
@@ -197,8 +197,8 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{ride?.bookingTypeLabel || 'Booking'} details</p>
-            <h2 className="text-lg font-black text-slate-900">{ride?.requestId || '...'}</h2>
+            <p className="text-xs font-bold tracking-wide text-slate-400">{ride?.bookingTypeLabel || 'Booking'} details</p>
+            <h2 className="text-lg font-bold text-slate-900">{ride?.requestId || '...'}</h2>
           </div>
           <div className="flex items-center gap-3">
             {ride && <StatusBadge row={ride} />}
@@ -221,7 +221,7 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
               {ride.tags?.length > 0 && (
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {ride.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">{tag}</span>
+                    <span key={tag} className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">{tag}</span>
                   ))}
                 </div>
               )}
@@ -229,10 +229,10 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                 <div className="flex items-start gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase text-slate-400">Pickup</p>
-                    <p className="text-[13px] font-semibold text-slate-800">{ride.pickup?.address || '--'}</p>
+                    <p className="text-xs font-bold text-slate-400">Pickup</p>
+                    <p className="text-sm font-semibold text-slate-800">{ride.pickup?.address || '--'}</p>
                     {mapsLink(ride.pickup) && (
-                      <a href={mapsLink(ride.pickup)} target="_blank" rel="noreferrer" className="text-[11px] font-bold text-indigo-600">
+                      <a href={mapsLink(ride.pickup)} target="_blank" rel="noreferrer" className="text-xs font-bold text-indigo-600">
                         Open in Maps
                       </a>
                     )}
@@ -241,17 +241,17 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                 <div className="flex items-start gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase text-slate-400">Drop</p>
-                    <p className="text-[13px] font-semibold text-slate-800">{ride.drop?.address || '--'}</p>
+                    <p className="text-xs font-bold text-slate-400">Drop</p>
+                    <p className="text-sm font-semibold text-slate-800">{ride.drop?.address || '--'}</p>
                     {mapsLink(ride.drop) && (
-                      <a href={mapsLink(ride.drop)} target="_blank" rel="noreferrer" className="text-[11px] font-bold text-indigo-600">
+                      <a href={mapsLink(ride.drop)} target="_blank" rel="noreferrer" className="text-xs font-bold text-indigo-600">
                         Open in Maps
                       </a>
                     )}
                   </div>
                 </div>
               </div>
-              <div className="mt-3 border-t border-slate-100 pt-2">
+              <div className="mt-3 border-t border-slate-200 pt-2">
                 <Field label="Vehicle type">{ride.transportType}</Field>
                 <Field label="Est. distance">{ride.distanceKm ? `${ride.distanceKm} km` : ''}</Field>
                 <Field label="Est. duration">{ride.durationMinutes ? `${ride.durationMinutes} min` : ''}</Field>
@@ -275,7 +275,7 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                 <Field label="Cancel reason">{ride.adminBooking.cancelReason}</Field>
                 <Field label="Notes">{ride.adminBooking.notes}</Field>
                 <Field label="Driver note">{ride.adminBooking.activationNote}</Field>
-                <p className="mt-2 text-[11px] font-semibold text-slate-400">Confirm, cancel or give it a driver from Operations &rarr; Admin Bookings.</p>
+                <p className="mt-2 text-xs font-semibold text-slate-400">Confirm, cancel or give it a driver from Operations &rarr; Admin Bookings.</p>
               </Card>
             ) : null}
 
@@ -285,18 +285,18 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                   <div className="flex items-center gap-3">
                     <Avatar name={ride.user.name} image={ride.user.profileImage} />
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-black text-slate-900">{ride.user.name || 'Unknown'}</p>
+                      <p className="truncate text-sm font-bold text-slate-900">{ride.user.name || 'Unknown'}</p>
                       {ride.user.phone && (
-                        <a href={`tel:${ride.user.phone}`} className="flex items-center gap-1 text-[12px] font-semibold text-indigo-600">
+                        <a href={`tel:${ride.user.phone}`} className="flex items-center gap-1 text-xs font-semibold text-indigo-600">
                           <Phone size={12} /> {ride.user.phone}
                         </a>
                       )}
                       {ride.user.email && (
-                        <p className="flex items-center gap-1 truncate text-[12px] text-slate-500"><Mail size={12} /> {ride.user.email}</p>
+                        <p className="flex items-center gap-1 truncate text-xs text-slate-500"><Mail size={12} /> {ride.user.email}</p>
                       )}
                     </div>
                   </div>
-                  <div className="mt-3 border-t border-slate-100 pt-2">
+                  <div className="mt-3 border-t border-slate-200 pt-2">
                     <Field label="Gender">{ride.user.gender}</Field>
                     <Field label="Member since">{ride.user.joinedAt ? formatDateTime(ride.user.joinedAt) : ''}</Field>
                     <Field label="Wallet balance">{money(ride.user.walletBalance)}</Field>
@@ -315,23 +315,23 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                   <div className="flex items-center gap-3">
                     <Avatar name={ride.driver.name} image={ride.driver.profileImage} />
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-black text-slate-900">{ride.driver.name || 'Unknown'}</p>
+                      <p className="truncate text-sm font-bold text-slate-900">{ride.driver.name || 'Unknown'}</p>
                       {ride.driver.phone && (
-                        <a href={`tel:${ride.driver.phone}`} className="flex items-center gap-1 text-[12px] font-semibold text-indigo-600">
+                        <a href={`tel:${ride.driver.phone}`} className="flex items-center gap-1 text-xs font-semibold text-indigo-600">
                           <Phone size={12} /> {ride.driver.phone}
                         </a>
                       )}
                       {ride.driver.email && (
-                        <p className="flex items-center gap-1 truncate text-[12px] text-slate-500"><Mail size={12} /> {ride.driver.email}</p>
+                        <p className="flex items-center gap-1 truncate text-xs text-slate-500"><Mail size={12} /> {ride.driver.email}</p>
                       )}
                     </div>
                     {ride.driver.rating > 0 && (
-                      <span className="ml-auto flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[12px] font-black text-amber-600">
+                      <span className="ml-auto flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-600">
                         <Star size={12} fill="currentColor" /> {Number(ride.driver.rating).toFixed(1)}
                       </span>
                     )}
                   </div>
-                  <div className="mt-3 border-t border-slate-100 pt-2">
+                  <div className="mt-3 border-t border-slate-200 pt-2">
                     <Field label="Vehicle">{[ride.driver.vehicleMake, ride.driver.vehicleModel].filter(Boolean).join(' ')}</Field>
                     <Field label="Vehicle number">{ride.driver.vehicleNumber}</Field>
                     <Field label="Vehicle type / colour">{[ride.driver.vehicleType, ride.driver.vehicleColor].filter(Boolean).join(' · ')}</Field>
@@ -385,7 +385,7 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
               {ride.fareBreakdown.surgePercent > 0 && (
                 <Field label="Surge">{`${ride.fareBreakdown.surgePercent}%${ride.fareBreakdown.surgeName ? ` (${ride.fareBreakdown.surgeName})` : ''}`}</Field>
               )}
-              <div className="mt-2 flex items-center justify-between border-t border-slate-100 pt-2 text-[15px] font-black text-slate-900">
+              <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-sm font-bold text-slate-900">
                 <span>Total</span>
                 <span>{money(ride.fareBreakdown.total)}</span>
               </div>
@@ -434,7 +434,7 @@ const RideDetailsDrawer = ({ rideId, onClose }) => {
                 {ride.timeline.map((entry) => (
                   <li key={entry.key} className="flex items-start gap-3">
                     <Clock size={14} className="mt-0.5 shrink-0 text-slate-400" />
-                    <div className="flex flex-1 items-center justify-between gap-3 text-[13px]">
+                    <div className="flex flex-1 items-center justify-between gap-3 text-sm">
                       <span className="font-semibold text-slate-700">{entry.label}</span>
                       <span className="text-slate-500">{formatDateTime(entry.at)}</span>
                     </div>
@@ -463,8 +463,8 @@ const Pagination = ({ paginator, onPage }) => {
   const pages = pageWindow(current, last);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-6 py-4 sm:flex-row">
-      <p className="text-[13px] font-medium text-slate-500">
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 sm:flex-row">
+      <p className="text-sm font-medium text-slate-500">
         Showing {from} to {to} of {total} entries
       </p>
       <div className="flex items-center gap-1">
@@ -472,7 +472,7 @@ const Pagination = ({ paginator, onPage }) => {
           type="button"
           disabled={current <= 1}
           onClick={() => onPage(current - 1)}
-          className="flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-[13px] font-bold text-slate-600 disabled:opacity-40"
+          className="flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm font-bold text-slate-600 disabled:opacity-40"
         >
           <ChevronLeft size={14} /> Previous
         </button>
@@ -482,7 +482,7 @@ const Pagination = ({ paginator, onPage }) => {
             <button
               type="button"
               onClick={() => onPage(page)}
-              className={`h-9 min-w-[36px] rounded-lg px-3 text-[13px] font-bold ${
+              className={`h-9 min-w-[36px] rounded-lg px-3 text-sm font-bold ${
                 page === current ? 'bg-indigo-600 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -494,7 +494,7 @@ const Pagination = ({ paginator, onPage }) => {
           type="button"
           disabled={current >= last}
           onClick={() => onPage(current + 1)}
-          className="flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-[13px] font-bold text-slate-600 disabled:opacity-40"
+          className="flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm font-bold text-slate-600 disabled:opacity-40"
         >
           Next <ChevronRight size={14} />
         </button>
@@ -605,8 +605,8 @@ const RideOperationsPage = ({
     <div className="flex min-h-screen flex-col bg-gray-50 font-sans">
       <div className="space-y-4 p-4">
         <div className="flex items-center justify-between rounded-t-xl bg-white px-4 py-2">
-          <h1 className="text-[20px] font-black uppercase tracking-tight text-slate-800">{title}</h1>
-          <div className="flex items-center gap-2 text-[12px] font-medium text-slate-400">
+          <h1 className="text-[20px] font-bold tracking-tight text-slate-800">{title}</h1>
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
             <span>{breadcrumb[0]}</span>
             <ChevronRight size={14} className="text-slate-300" />
             <span className="text-slate-500">{breadcrumb[1]}</span>
@@ -631,14 +631,14 @@ const RideOperationsPage = ({
         )}
 
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="space-y-4 border-b border-slate-100 px-6 py-5">
+          <div className="space-y-4 border-b border-slate-200 px-6 py-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-center gap-2 text-[14px] font-medium text-slate-500">
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
                 <span>show</span>
                 <select
                   value={limit}
                   onChange={(event) => setLimit(Number(event.target.value))}
-                  className="h-9 w-16 rounded-md border border-slate-200 bg-white px-2 text-[13px] outline-none"
+                  className="h-9 w-16 rounded-md border border-slate-200 bg-white px-2 text-sm outline-none"
                 >
                   {[10, 25, 50, 100].map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
@@ -653,12 +653,12 @@ const RideOperationsPage = ({
                       key={item.key}
                       type="button"
                       onClick={() => setTab(item.key)}
-                      className={`flex items-center gap-2 border-b-2 pb-1 text-[14px] font-bold transition-colors ${
+                      className={`flex items-center gap-2 border-b-2 pb-1 text-sm font-bold transition-colors ${
                         active ? 'border-indigo-600 text-slate-900' : 'border-transparent text-slate-400 hover:text-slate-600'
                       }`}
                     >
                       {item.label}
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${active ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-xs ${active ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}>
                         {data.counts?.[item.key] ?? 0}
                       </span>
                     </button>
@@ -673,17 +673,17 @@ const RideOperationsPage = ({
                     value={searchInput}
                     onChange={(event) => setSearchInput(event.target.value)}
                     placeholder={searchPlaceholder}
-                    className="h-10 w-64 rounded-full border border-slate-200 bg-white pl-9 pr-4 text-[13px] outline-none focus:border-slate-300"
+                    className="h-10 w-64 rounded-full border border-slate-200 bg-white pl-9 pr-4 text-sm outline-none focus:border-slate-300"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowFilters((value) => !value)}
-                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-sm"
+                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm"
                 >
                   <Filter size={16} /> Filters
                   {activeFilterCount > 0 && (
-                    <span className="rounded-full bg-white px-1.5 text-[11px] font-black text-[#f46b45]">{activeFilterCount}</span>
+                    <span className="rounded-full bg-white px-1.5 text-xs font-bold text-[#f46b45]">{activeFilterCount}</span>
                   )}
                 </button>
                 <button
@@ -700,7 +700,7 @@ const RideOperationsPage = ({
 
             {typeFilter && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">{typeFilter.label}</span>
+                <span className="text-xs font-bold tracking-wide text-slate-400">{typeFilter.label}</span>
                 {typeFilter.options.map((option) => {
                   const active = filters.type === option.value;
                   return (
@@ -708,7 +708,7 @@ const RideOperationsPage = ({
                       key={option.value || 'all'}
                       type="button"
                       onClick={() => setFilter('type', option.value)}
-                      className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
                         active ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -720,27 +720,27 @@ const RideOperationsPage = ({
             )}
 
             {showFilters && (
-              <div className="flex flex-wrap items-end gap-4 rounded-lg border border-slate-100 bg-slate-50 p-4">
-                <label className="text-[12px] font-bold text-slate-500">
+              <div className="flex flex-wrap items-end gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <label className="text-xs font-bold text-slate-500">
                   From date
-                  <input type="date" value={filters.from} max={filters.to || undefined} onChange={(e) => setFilter('from', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-800" />
+                  <input type="date" value={filters.from} max={filters.to || undefined} onChange={(e) => setFilter('from', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800" />
                 </label>
-                <label className="text-[12px] font-bold text-slate-500">
+                <label className="text-xs font-bold text-slate-500">
                   To date
-                  <input type="date" value={filters.to} min={filters.from || undefined} onChange={(e) => setFilter('to', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-800" />
+                  <input type="date" value={filters.to} min={filters.from || undefined} onChange={(e) => setFilter('to', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800" />
                 </label>
-                <label className="text-[12px] font-bold text-slate-500">
+                <label className="text-xs font-bold text-slate-500">
                   Payment
-                  <select value={filters.payment} onChange={(e) => setFilter('payment', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-800">
+                  <select value={filters.payment} onChange={(e) => setFilter('payment', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800">
                     <option value="">All</option>
                     <option value="cash">Cash</option>
                     <option value="online">Online</option>
                   </select>
                 </label>
                 {typeFilter && (
-                  <label className="text-[12px] font-bold text-slate-500">
+                  <label className="text-xs font-bold text-slate-500">
                     {typeFilter.label}
-                    <select value={filters.type} onChange={(e) => setFilter('type', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-800">
+                    <select value={filters.type} onChange={(e) => setFilter('type', e.target.value)} className="mt-1 block h-10 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800">
                       {typeFilter.options.map((option) => (
                         <option key={option.value || 'all'} value={option.value}>{option.label}</option>
                       ))}
@@ -751,7 +751,7 @@ const RideOperationsPage = ({
                   type="button"
                   onClick={() => setFilters(EMPTY_FILTERS)}
                   disabled={activeFilterCount === 0}
-                  className="h-10 rounded-md border border-slate-200 bg-white px-4 text-[13px] font-bold text-slate-600 disabled:opacity-40"
+                  className="h-10 rounded-md border border-slate-200 bg-white px-4 text-sm font-bold text-slate-600 disabled:opacity-40"
                 >
                   Clear filters
                 </button>
@@ -764,7 +764,7 @@ const RideOperationsPage = ({
               <thead>
                 <tr className="bg-slate-50">
                   {headings.map((heading) => (
-                    <th key={heading} className="whitespace-nowrap border-b border-slate-100 px-5 py-4 text-[13px] font-bold text-slate-900">
+                    <th key={heading} className="whitespace-nowrap border-b border-slate-200 px-5 py-4 text-sm font-bold text-slate-900">
                       {heading}
                     </th>
                   ))}
@@ -779,11 +779,11 @@ const RideOperationsPage = ({
                   </tr>
                 ) : error ? (
                   <tr>
-                    <td colSpan={colSpan} className="py-20 text-center text-[14px] font-medium text-red-500">{error}</td>
+                    <td colSpan={colSpan} className="py-20 text-center text-sm font-medium text-red-500">{error}</td>
                   </tr>
                 ) : data.results.length === 0 ? (
                   <tr>
-                    <td colSpan={colSpan} className="py-20 text-center text-[14px] font-medium text-slate-400">
+                    <td colSpan={colSpan} className="py-20 text-center text-sm font-medium text-slate-400">
                       {search || activeFilterCount ? 'No bookings match these filters.' : emptyText}
                     </td>
                   </tr>
@@ -791,25 +791,25 @@ const RideOperationsPage = ({
                   data.results.map((row) => (
                     <tr key={row.id} onClick={() => setSelectedId(row.id)} className="cursor-pointer align-top transition-colors hover:bg-slate-50">
                       <td className="px-5 py-4">
-                        <p className="whitespace-nowrap text-[13px] font-bold text-indigo-700">{row.requestId}</p>
+                        <p className="whitespace-nowrap text-sm font-bold text-indigo-700">{row.requestId}</p>
                         <div className="mt-1"><TypeBadge row={row} /></div>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-[13px] font-medium text-slate-600">
+                      <td className="whitespace-nowrap px-5 py-4 text-sm font-medium text-slate-600">
                         {formatTime(row.date)}
-                        {row.scheduledAt && <p className="text-[11px] font-bold text-amber-600">For {formatTime(row.scheduledAt)}</p>}
+                        {row.scheduledAt && <p className="text-xs font-bold text-amber-600">For {formatTime(row.scheduledAt)}</p>}
                       </td>
-                      <td className="px-5 py-4 text-[13px]"><Person person={row.user} fallback={row.userName} /></td>
-                      <td className="px-5 py-4 text-[13px]">
+                      <td className="px-5 py-4 text-sm"><Person person={row.user} fallback={row.userName} /></td>
+                      <td className="px-5 py-4 text-sm">
                         <Person person={row.driver} fallback="Unassigned" sub={row.driver?.vehicleNumber} />
                       </td>
                       {extraColumns.map((column) => (
-                        <td key={column.header} className="px-5 py-4 text-[13px] text-slate-600">{column.render(row)}</td>
+                        <td key={column.header} className="px-5 py-4 text-sm text-slate-600">{column.render(row)}</td>
                       ))}
-                      <td className="min-w-[220px] max-w-[300px] px-5 py-4 text-[12px] text-slate-600">
+                      <td className="min-w-[220px] max-w-[300px] px-5 py-4 text-xs text-slate-600">
                         <p className="flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-emerald-500" /><span className="line-clamp-2">{row.pickupLabel}</span></p>
                         <p className="mt-1 flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0 text-rose-500" /><span className="line-clamp-2">{row.dropLabel}</span></p>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-[13px] font-black text-slate-800">{money(row.fare)}</td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-slate-800">{money(row.fare)}</td>
                       <td className="px-5 py-4"><PaymentBadge method={row.paymentOption} status={row.paymentStatus} /></td>
                       <td className="px-5 py-4"><StatusBadge row={row} /></td>
                       <td className="px-5 py-4">

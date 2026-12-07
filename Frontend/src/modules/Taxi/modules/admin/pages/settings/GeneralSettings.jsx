@@ -38,11 +38,11 @@ const normalizeHexColor = (value, fallback = '') => {
 const SectionCard = ({ title, children, id }) => (
   <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-8" id={id}>
     {title && (
-      <div className="px-8 py-4 border-b border-gray-100 bg-gray-50/30">
-        <h3 className="text-[13px] font-bold text-gray-700 uppercase tracking-tight">{title}</h3>
+      <div className="px-6 py-4 border-b border-slate-200 bg-gray-50/30">
+        <h3 className="text-sm font-bold text-gray-700 tracking-tight">{title}</h3>
       </div>
     )}
-    <div className="p-8">
+    <div className="p-6">
       {children}
     </div>
   </div>
@@ -64,9 +64,9 @@ const InputField = ({ label, name, value, onChange, placeholder, info }) => {
         className={inputClass}
       />
       {info && (
-        <div className="mt-2 bg-[#FFF8F0] border border-primary-orange/10 rounded-lg px-4 py-2 flex items-center gap-2">
-          <span className="text-[11px] text-gray-500 italic">Example: {info.prefix}</span>
-          <span className="text-[11px] bg-[#00BFA5] text-white px-2 py-0.5 rounded font-bold">{value || info.default}</span>
+        <div className="mt-2 bg-slate-50 border border-primary-orange/10 rounded-lg px-4 py-2 flex items-center gap-2">
+          <span className="text-xs text-gray-500 italic">Example: {info.prefix}</span>
+          <span className="text-xs bg-[#00BFA5] text-white px-2 py-0.5 rounded font-bold">{value || info.default}</span>
         </div>
       )}
     </div>
@@ -102,8 +102,8 @@ const ColorField = ({ label, name, value, onChange, placeholder, defaultValue })
             placeholder={placeholder}
             className={inputClass}
           />
-          <div className="mt-2 flex items-center gap-2 text-[11px] font-semibold text-gray-500">
-            <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-1 uppercase">{normalizedValue}</span>
+          <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-gray-500">
+            <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-1 ">{normalizedValue}</span>
             <span>Pick visually or type a hex color.</span>
           </div>
         </div>
@@ -124,7 +124,7 @@ const ImageUploadBox = ({ title, size, preview, onUpload, onClear }) => {
           <img src={preview} alt={title} className="w-full h-full object-contain p-6" />
         ) : (
           <div className="flex flex-col items-center justify-center gap-2 text-gray-400">
-            <p className="text-[11px] font-bold uppercase tracking-widest">Upload Image</p>
+            <p className="text-xs font-bold tracking-wide">Upload Image</p>
             <Upload size={24} strokeWidth={1.5} />
           </div>
         )}
@@ -134,7 +134,7 @@ const ImageUploadBox = ({ title, size, preview, onUpload, onClear }) => {
             <Upload size={14} />
           </button>
           {preview && (
-            <button onClick={(e) => { e.stopPropagation(); onClear(); }} className="w-8 h-8 rounded-lg bg-[#FFF1F1] text-[#FF4D4D] shadow-sm border border-[#FEDADA] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <button onClick={(e) => { e.stopPropagation(); onClear(); }} className="w-8 h-8 rounded-lg bg-slate-50 text-[#FF4D4D] shadow-sm border border-[#FEDADA] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <X size={14} />
             </button>
           )}
@@ -343,20 +343,20 @@ const GeneralSettings = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-10 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans">
       <ManagedInMasterNotice what="The app name, logo, contact number and currency" />
 
       {/* Header */}
       <div className="mb-10 flex items-center justify-between">
-        <h1 className="text-[15px] font-black text-gray-800 uppercase tracking-widest">GENERAL SETTINGS</h1>
-        <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+        <h1 className="text-sm font-bold text-gray-800 tracking-wide">General Settings</h1>
+        <div className="flex items-center gap-1.5 text-xs font-bold text-gray-400 tracking-wide">
           <span>General Settings</span>
           <ChevronRight size={12} strokeWidth={3} />
           <span className="text-gray-600">General Settings</span>
         </div>
       </div>
 
-      <div className="max-w-[1600px] mx-auto space-y-10 pb-32">
+      <div className="max-w-[1600px] mx-auto space-y-6 pb-32">
 
         {/* Basic Identification */}
         <SectionCard>

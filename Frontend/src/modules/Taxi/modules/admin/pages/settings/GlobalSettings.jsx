@@ -33,26 +33,26 @@ const GlobalSettings = () => {
              <Settings2 size={24} />
            </div>
            <div>
-             <h1 className="text-2xl font-black tracking-tight text-gray-900 leading-none mb-1">System Configuration</h1>
-             <p className="text-gray-400 font-bold text-[11px] uppercase tracking-widest">Global API Keys & Platform Rules</p>
+             <h1 className="text-2xl font-bold tracking-tight text-gray-900 leading-none mb-1">System Configuration</h1>
+             <p className="text-gray-400 font-bold text-xs tracking-wide">Global API Keys & Platform Rules</p>
            </div>
         </div>
-        <button className="bg-black text-white px-8 py-3 rounded-xl text-[13px] font-black hover:opacity-90 transition-all shadow-xl shadow-black/10 flex items-center gap-2">
+        <button className="bg-black text-white px-6 py-3 rounded-xl text-sm font-bold hover:opacity-90 transition-all shadow-xl shadow-black/10 flex items-center gap-2">
            <Save size={18} /> SAVE CONFIGURATION
         </button>
       </div>
 
-      <div className="flex gap-8 mt-10">
+      <div className="flex gap-6 mt-10">
          {/* Left Sidebar Menu */}
          <div className="w-64 shrink-0 space-y-2">
             {tabs.map((tab) => (
                <button
                  key={tab.name}
                  onClick={() => setActiveTab(tab.name)}
-                 className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all font-bold text-[13px] ${
+                 className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all font-bold text-sm ${
                     activeTab === tab.name 
                       ? 'bg-black text-white shadow-lg shadow-black/10' 
-                      : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100'
+                      : 'bg-white text-gray-600 hover:bg-gray-50 border border-slate-200'
                  }`}
                >
                   {tab.icon} {tab.name}
@@ -60,35 +60,35 @@ const GlobalSettings = () => {
             ))}
 
             <div className="mt-8 p-5 bg-red-50 border border-red-100 rounded-xl space-y-3">
-               <div className="flex items-center gap-2 text-red-600 font-black text-[12px] uppercase tracking-widest">
+               <div className="flex items-center gap-2 text-red-600 font-bold text-xs tracking-wide">
                   <ShieldCheck size={18} /> SUPER ADMIN ONLY
                </div>
-               <p className="text-[11px] font-bold text-red-800 leading-relaxed uppercase tracking-tighter">
+               <p className="text-xs font-bold text-red-800 leading-relaxed tracking-tighter">
                   Changes to these core parameters impact the entire live application ecosystem.
                </p>
             </div>
          </div>
 
          {/* Right Settings Content */}
-         <div className="flex-1 bg-white rounded-[32px] border border-gray-100 p-8 shadow-sm">
+         <div className="flex-1 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
             
             {activeTab === 'Payment Gateways' && (
-               <div className="space-y-8 animate-in fade-in duration-500">
-                  <div className="flex items-center justify-between border-b border-gray-50 pb-6">
+               <div className="space-y-6 animate-in fade-in duration-500">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-6">
                      <div>
-                        <h3 className="text-xl font-black text-gray-900 tracking-tight">Fintech Integrations</h3>
-                        <p className="text-[11px] font-bold text-gray-400 mt-1 uppercase tracking-widest">Configure Razorpay and Stripe endpoints</p>
+                        <h3 className="text-xl font-bold text-gray-900 tracking-tight">Fintech Integrations</h3>
+                        <p className="text-xs font-bold text-gray-400 mt-1 tracking-wide">Configure Razorpay and Stripe endpoints</p>
                      </div>
-                     <span className="bg-green-50 text-green-600 px-3 py-1 rounded-lg text-[10px] font-black uppercase flex items-center gap-1.5"><Server size={14} /> LIVE MODE ACTIVE</span>
+                     <span className="bg-green-50 text-green-600 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5"><Server size={14} /> LIVE MODE ACTIVE</span>
                   </div>
 
                   {/* Razorpay Setup */}
-                  <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden">
+                  <div className="bg-gray-50 rounded-xl p-6 border border-slate-200 relative overflow-hidden">
                      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl"></div>
                      <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 bg-white shadow-sm rounded-lg flex items-center justify-center font-black text-blue-600 border border-gray-200">RZ</div>
-                           <h4 className="text-[14px] font-black text-gray-900 uppercase">Razorpay Gateway (India)</h4>
+                           <div className="w-10 h-10 bg-white shadow-sm rounded-lg flex items-center justify-center font-bold text-blue-600 border border-gray-200">RZ</div>
+                           <h4 className="text-sm font-bold text-gray-900 ">Razorpay Gateway (India)</h4>
                         </div>
                         <div className="w-12 h-6 bg-blue-600 rounded-full relative cursor-pointer">
                            <div className="w-4 h-4 bg-white rounded-full absolute right-1 top-1 shadow-sm"></div>
@@ -96,31 +96,31 @@ const GlobalSettings = () => {
                      </div>
                      <div className="space-y-4">
                         <div>
-                           <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">Live Key ID</label>
-                           <input type="password" value="rzp_live_xYzA1234567890" readOnly className="w-full bg-white border border-gray-200 rounded-xl py-2.5 px-4 text-[13px] font-bold text-gray-900 focus:outline-none" />
+                           <label className="text-xs font-bold text-gray-400 tracking-wide mb-1.5 block">Live Key ID</label>
+                           <input type="password" value="rzp_live_xYzA1234567890" readOnly className="w-full bg-white border border-gray-200 rounded-xl py-2.5 px-4 text-sm font-bold text-gray-900 focus:outline-none" />
                         </div>
                         <div>
-                           <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">Live Key Secret</label>
-                           <input type="password" value="••••••••••••••••••••••••" readOnly className="w-full bg-white border border-gray-200 rounded-xl py-2.5 px-4 text-[13px] font-bold text-gray-900 focus:outline-none" />
+                           <label className="text-xs font-bold text-gray-400 tracking-wide mb-1.5 block">Live Key Secret</label>
+                           <input type="password" value="••••••••••••••••••••••••" readOnly className="w-full bg-white border border-gray-200 rounded-xl py-2.5 px-4 text-sm font-bold text-gray-900 focus:outline-none" />
                         </div>
                         <div className="pt-2">
-                           <button className="text-[11px] font-black text-primary hover:underline uppercase tracking-widest">Change Credentials</button>
+                           <button className="text-xs font-bold text-primary hover:underline tracking-wide">Change Credentials</button>
                         </div>
                      </div>
                   </div>
 
                   {/* Stripe Setup */}
-                  <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                  <div className="bg-gray-50 rounded-xl p-6 border border-slate-200 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
                      <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 bg-white shadow-sm rounded-lg flex items-center justify-center font-black text-[#635BFF] border border-gray-200">ST</div>
-                           <h4 className="text-[14px] font-black text-gray-900 uppercase">Stripe Gateway (International)</h4>
+                           <div className="w-10 h-10 bg-white shadow-sm rounded-lg flex items-center justify-center font-bold text-[#635BFF] border border-gray-200">ST</div>
+                           <h4 className="text-sm font-bold text-gray-900 ">Stripe Gateway (International)</h4>
                         </div>
                         <div className="w-12 h-6 bg-gray-300 rounded-full relative cursor-not-allowed">
                            <div className="w-4 h-4 bg-white rounded-full absolute left-1 top-1 shadow-sm"></div>
                         </div>
                      </div>
-                     <div className="flex items-center gap-2 text-gray-500 font-bold text-[12px]">
+                     <div className="flex items-center gap-2 text-gray-500 font-bold text-xs">
                         <AlertTriangle size={16} /> Stripe goes online conditionally when expanding globally.
                      </div>
                   </div>
@@ -128,11 +128,11 @@ const GlobalSettings = () => {
             )}
 
             {activeTab === 'Operational Toggles' && (
-               <div className="space-y-8 animate-in fade-in duration-500">
-                  <div className="flex items-center justify-between border-b border-gray-50 pb-6">
+               <div className="space-y-6 animate-in fade-in duration-500">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-6">
                      <div>
-                        <h3 className="text-xl font-black text-gray-900 tracking-tight">Platform Modules</h3>
-                        <p className="text-[11px] font-bold text-gray-400 mt-1 uppercase tracking-widest">Enable or disable core system features globally</p>
+                        <h3 className="text-xl font-bold text-gray-900 tracking-tight">Platform Modules</h3>
+                        <p className="text-xs font-bold text-gray-400 mt-1 tracking-wide">Enable or disable core system features globally</p>
                      </div>
                   </div>
 
@@ -144,10 +144,10 @@ const GlobalSettings = () => {
                        { title: 'Parcel Delivery Module', desc: 'Enable the local parcel delivery capability in the User App.', status: false },
                        { title: 'Maximum Distance Limit', desc: 'Enable maximum distance restrictions for zone-based rides.', status: true, key: 'max_distance_limit' },
                      ].map((toggle, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-5 bg-gray-50 rounded-2xl border border-gray-100">
+                        <div key={idx} className="flex items-center justify-between p-5 bg-gray-50 rounded-xl border border-slate-200">
                            <div className="w-2/3">
-                              <h4 className="text-[14px] font-black text-gray-900 mb-1">{toggle.title}</h4>
-                              <p className="text-[11px] font-bold text-gray-500 leading-relaxed pr-6">{toggle.desc}</p>
+                              <h4 className="text-sm font-bold text-gray-900 mb-1">{toggle.title}</h4>
+                              <p className="text-xs font-bold text-gray-500 leading-relaxed pr-6">{toggle.desc}</p>
                            </div>
                            <div 
                              onClick={() => {
@@ -174,8 +174,8 @@ const GlobalSettings = () => {
                      <Settings2 size={32} />
                   </div>
                   <div>
-                     <h3 className="text-lg font-black text-gray-900 tracking-tight uppercase">Under Configuration</h3>
-                     <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mt-1">This module is locked by cloud policies.</p>
+                     <h3 className="text-lg font-bold text-gray-900 tracking-tight ">Under Configuration</h3>
+                     <p className="text-xs font-bold text-gray-500 tracking-wide mt-1">This module is locked by cloud policies.</p>
                   </div>
                </div>
             )}

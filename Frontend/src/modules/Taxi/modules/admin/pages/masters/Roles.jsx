@@ -59,7 +59,7 @@ const Roles = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
         <span>Masters</span>
@@ -106,7 +106,7 @@ const Roles = () => {
       {/* Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {/* Toolbar */}
-        <div className="p-4 border-b border-gray-100 flex items-center justify-end">
+        <div className="p-4 border-b border-slate-200 flex items-center justify-end">
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -127,7 +127,7 @@ const Roles = () => {
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
+              <tr className="bg-gray-50 border-b border-slate-200">
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">#</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Name</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500">Description</th>

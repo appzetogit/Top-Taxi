@@ -87,7 +87,7 @@ const WithdrawalRequestOwnerDetail = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <div className="p-6 lg:p-8">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader
           module="Owner Wallet"
           page="Withdrawal Requests"
@@ -99,7 +99,7 @@ const WithdrawalRequestOwnerDetail = () => {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-4">
           <div className={adminCardClass}>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                 <User size={18} />
               </div>
@@ -131,7 +131,7 @@ const WithdrawalRequestOwnerDetail = () => {
           </div>
 
           <div className={adminCardClass}>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
               <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                 <Wallet size={18} />
               </div>
@@ -158,7 +158,7 @@ const WithdrawalRequestOwnerDetail = () => {
 
         <div className="lg:col-span-8">
           <div className={adminCardClass}>
-            <div className="flex flex-col gap-4 border-b border-gray-100 pb-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">Transactions</h3>
                 <p className="text-xs text-gray-400">Recent withdrawal requests for this owner.</p>
@@ -178,7 +178,7 @@ const WithdrawalRequestOwnerDetail = () => {
             <div className="mt-4 overflow-x-auto">
               <table className="min-w-full text-left">
                 <thead>
-                  <tr className="border-b border-gray-100">
+                  <tr className="border-b border-slate-200">
                     <th className="py-3 pr-4 text-xs font-semibold text-gray-500">Date</th>
                     <th className="py-3 pr-4 text-xs font-semibold text-gray-500">Reference</th>
                     <th className="py-3 pr-4 text-xs font-semibold text-gray-500">Amount</th>

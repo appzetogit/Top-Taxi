@@ -76,8 +76,8 @@ const OwnerNeededDocuments = () => {
   const showingTo = totalEntries === 0 ? 0 : Math.min(showingFrom + pagedDocs.length - 1, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
-      <div className="p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+      <div className="p-6 lg:p-6">
         <AdminPageHeader module="Owner Management" page="Owner Needed Documents" title="Owner Needed Documents" />
 
         <div className="mt-6">
@@ -89,7 +89,7 @@ const OwnerNeededDocuments = () => {
                 <select
                   value={itemsPerPage}
                   onChange={(event) => setItemsPerPage(Number(event.target.value) || 10)}
-                  className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                  className="h-9 w-24 appearance-none rounded border border-gray-300 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
                 >
                   {[10, 25, 50, 100].map((value) => (
                     <option key={value} value={value}>
@@ -116,11 +116,11 @@ const OwnerNeededDocuments = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Name</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Document Type</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Has Expiry Date</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Status</th>
-                    <th className="px-3 py-4 text-sm font-bold text-gray-950">Action</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Name</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Document Type</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Has Expiry Date</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Status</th>
+                    <th className="px-3 py-4 text-sm font-bold text-slate-900">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -145,9 +145,9 @@ const OwnerNeededDocuments = () => {
                   ) : (
                     pagedDocs.map((doc) => (
                       <tr key={doc._id} className="bg-white transition-colors hover:bg-gray-50">
-                        <td className="px-3 py-5 text-sm text-gray-950">{doc?.name || '-'}</td>
-                        <td className="px-3 py-5 text-sm text-gray-950">{getDocTypeLabel(doc?.image_type)}</td>
-                        <td className="px-3 py-5 text-sm text-gray-950">{doc?.has_expiry_date ? 'Yes' : 'No'}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{doc?.name || '-'}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{getDocTypeLabel(doc?.image_type)}</td>
+                        <td className="px-3 py-5 text-sm text-slate-900">{doc?.has_expiry_date ? 'Yes' : 'No'}</td>
                         <td className="px-3 py-5">
                           <span
                             className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${

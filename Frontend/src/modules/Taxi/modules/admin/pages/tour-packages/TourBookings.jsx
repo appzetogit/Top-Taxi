@@ -70,7 +70,7 @@ const buttonSmall =
 
 const Modal = ({ title, onClose, children }) => (
   <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:items-center">
-    <div className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl">
+    <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-base font-bold text-gray-900">{title}</h2>
         <button type="button" onClick={onClose} className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close">
@@ -269,7 +269,7 @@ const CreateBookingModal = ({ packages, onClose, onCreated }) => {
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-400">Payment received now (optional)</p>
+          <p className="mb-2 text-xs font-bold tracking-wide text-gray-400">Payment received now (optional)</p>
           <div className="space-y-3">
             <PaymentFields value={payment} onChange={setPayment} amountLabel="Amount received (₹)" max={total} />
             {errors.amount ? <p className="text-xs font-medium text-rose-600">{errors.amount}</p> : null}
@@ -324,9 +324,9 @@ const AddPaymentModal = ({ booking, onClose, onSaved }) => {
     <Modal title={`Add payment · ${booking.bookingCode}`} onClose={onClose}>
       <form onSubmit={submit} className="space-y-4">
         <div className="grid grid-cols-3 gap-2 rounded-xl bg-gray-50 p-3 text-center">
-          <div><p className="text-[10px] font-bold uppercase text-gray-400">Total</p><p className="text-sm font-bold text-gray-900">{money(booking.totalAmount)}</p></div>
-          <div><p className="text-[10px] font-bold uppercase text-gray-400">Paid</p><p className="text-sm font-bold text-emerald-600">{money(booking.amountPaid)}</p></div>
-          <div><p className="text-[10px] font-bold uppercase text-gray-400">Balance</p><p className="text-sm font-bold text-rose-600">{money(booking.balanceAmount)}</p></div>
+          <div><p className="text-xs font-bold text-gray-400">Total</p><p className="text-sm font-bold text-gray-900">{money(booking.totalAmount)}</p></div>
+          <div><p className="text-xs font-bold text-gray-400">Paid</p><p className="text-sm font-bold text-emerald-600">{money(booking.amountPaid)}</p></div>
+          <div><p className="text-xs font-bold text-gray-400">Balance</p><p className="text-sm font-bold text-rose-600">{money(booking.balanceAmount)}</p></div>
         </div>
         <p className="text-sm text-gray-600">{booking.customerName} · {booking.customerPhone}</p>
 
@@ -359,7 +359,7 @@ const PaymentHistory = ({ payments }) => {
   return (
     <table className="w-full max-w-3xl text-xs">
       <thead>
-        <tr className="text-left text-[10px] font-bold uppercase tracking-wide text-gray-400">
+        <tr className="text-left text-xs font-bold tracking-wide text-gray-400">
           <th className="py-1 pr-4">Received</th>
           <th className="py-1 pr-4">Amount</th>
           <th className="py-1 pr-4">Mode</th>
@@ -370,7 +370,7 @@ const PaymentHistory = ({ payments }) => {
       </thead>
       <tbody>
         {payments.map((p) => (
-          <tr key={p.id} className="border-t border-gray-100 text-gray-700">
+          <tr key={p.id} className="border-t border-slate-200 text-gray-700">
             <td className="py-1.5 pr-4">{formatDateTime(p.receivedAt)}</td>
             <td className="py-1.5 pr-4 font-semibold text-emerald-600">{money(p.amount)}</td>
             <td className="py-1.5 pr-4">{modeLabel(p.mode)}</td>
@@ -506,15 +506,15 @@ const TourBookings = () => {
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className={adminCardClass}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Bookings</p>
+          <p className="text-xs font-semibold tracking-wide text-gray-400">Total Bookings</p>
           <p className="mt-1 text-2xl font-bold text-gray-900">{summary.totalBookings || 0}</p>
         </div>
         <div className={adminCardClass}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Collected</p>
+          <p className="text-xs font-semibold tracking-wide text-gray-400">Total Collected</p>
           <p className="mt-1 text-2xl font-bold text-emerald-600">{money(summary.totalCollected)}</p>
         </div>
         <div className={adminCardClass}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Outstanding</p>
+          <p className="text-xs font-semibold tracking-wide text-gray-400">Total Outstanding</p>
           <p className="mt-1 text-2xl font-bold text-rose-600">{money(summary.totalOutstanding)}</p>
         </div>
       </div>
@@ -588,7 +588,7 @@ const TourBookings = () => {
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table className="w-full min-w-[1180px] text-sm">
             <thead>
-              <tr className="border-b border-gray-100 text-left text-[11px] font-bold uppercase tracking-wide text-gray-400">
+              <tr className="border-b border-slate-200 text-left text-xs font-bold tracking-wide text-gray-400">
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Package</th>
                 <th className="px-4 py-3">Departure</th>
@@ -607,11 +607,11 @@ const TourBookings = () => {
                 const expanded = expandedId === booking.id;
                 return (
                   <Fragment key={booking.id}>
-                    <tr className="border-b border-gray-100 align-top last:border-b-0">
+                    <tr className="border-b border-slate-200 align-top last:border-b-0">
                       <td className="px-4 py-3">
                         <p className="font-semibold text-gray-900">{booking.customerName}</p>
                         <p className="text-xs text-gray-500">{booking.customerPhone}</p>
-                        <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        <p className="mt-0.5 text-xs font-semibold tracking-wide text-gray-400">
                           {booking.bookingCode} · {booking.bookingSource === 'admin' ? 'Admin booking' : 'App booking'}
                         </p>
                       </td>
@@ -624,16 +624,16 @@ const TourBookings = () => {
                       <td className="px-4 py-3 text-emerald-600">{money(booking.amountPaid)}</td>
                       <td className="px-4 py-3 text-rose-600">{money(booking.balanceAmount)}</td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${PAYMENT_STATUS_BADGE[booking.paymentStatus] || 'bg-gray-100 text-gray-500'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${PAYMENT_STATUS_BADGE[booking.paymentStatus] || 'bg-gray-100 text-gray-500'}`}>
                           {booking.paymentStatus}
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${BOOKING_STATUS_BADGE[booking.status] || 'bg-gray-100 text-gray-500'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${BOOKING_STATUS_BADGE[booking.status] || 'bg-gray-100 text-gray-500'}`}>
                           {String(booking.status || '').replace('_', ' ')}
                         </span>
                         {booking.adminBooking ? (
-                          <p className={`mt-1 text-[10px] font-bold ${booking.adminBooking.confirmation === 'awaiting' ? 'text-amber-600' : 'text-gray-400'}`}>
+                          <p className={`mt-1 text-xs font-bold ${booking.adminBooking.confirmation === 'awaiting' ? 'text-amber-600' : 'text-gray-400'}`}>
                             Admin booking · {booking.adminBooking.confirmation === 'awaiting' ? 'awaiting the customer' : booking.adminBooking.confirmation}
                           </p>
                         ) : null}
@@ -658,7 +658,7 @@ const TourBookings = () => {
                       </td>
                     </tr>
                     {expanded ? (
-                      <tr className="border-b border-gray-100 bg-gray-50/60 last:border-b-0">
+                      <tr className="border-b border-slate-200 bg-gray-50/60 last:border-b-0">
                         <td colSpan={11} className="px-4 py-3">
                           <PaymentHistory payments={booking.payments} />
                         </td>

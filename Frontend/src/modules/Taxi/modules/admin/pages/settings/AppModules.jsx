@@ -212,26 +212,26 @@ const AppModules = ({ mode: propMode }) => {
 
   if (isList) {
     return (
-      <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
+      <div className="min-h-screen bg-slate-50 animate-in fade-in duration-500 font-sans flex flex-col">
         {/* Header matches Image 1 */}
-        <div className="bg-white border-b border-gray-100 px-8 py-5 flex items-center justify-between shrink-0">
-          <h1 className="text-[14px] font-black text-slate-800 uppercase tracking-tight">APP MODULES</h1>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+        <div className="bg-white border-b border-slate-200 px-6 py-5 flex items-center justify-between shrink-0">
+          <h1 className="text-sm font-bold text-slate-800 tracking-tight">App Modules</h1>
+          <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
             <span>App Modules</span>
             <ChevronRight size={12} className="opacity-30" />
             <span className="text-gray-500">App Modules</span>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-8 lg:p-10">
+        <div className="flex-1 overflow-y-auto p-6 lg:p-6">
           <motion.div 
             key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
             className="max-w-7xl mx-auto"
           >
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden min-h-[500px]">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden min-h-[500px]">
               {/* Table Toolbar matches Image 1 */}
-              <div className="p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="flex items-center gap-3 text-[13px] text-gray-400 font-medium">
+              <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="flex items-center gap-3 text-sm text-gray-400 font-medium">
                   <span>show</span>
                   <select 
                     value={entriesPerPage} onChange={(e) => setEntriesPerPage(Number(e.target.value))}
@@ -251,19 +251,19 @@ const AppModules = ({ mode: propMode }) => {
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Search modules"
-                      className="h-10 w-52 rounded-full border border-gray-200 bg-white pl-9 pr-4 text-[13px] font-medium text-slate-700 outline-none transition-colors focus:border-indigo-500"
+                      className="h-10 w-52 rounded-full border border-gray-200 bg-white pl-9 pr-4 text-sm font-medium text-slate-700 outline-none transition-colors focus:border-indigo-500"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsFilterOpen((current) => !current)}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#D95B3D] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#EF6C4D] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#D95B3D] transition-colors"
                   >
                     <Filter size={16} /> {isFilterOpen ? 'Hide Filters' : 'Filters'}
                   </button>
                   <button 
                     onClick={() => navigate("create")}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-[13px] font-bold shadow-md hover:bg-[#2D3870] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#3B488C] text-white rounded-lg text-sm font-bold shadow-md hover:bg-[#2D3870] transition-colors"
                   >
                     <Plus size={18} /> Add App Modules
                   </button>
@@ -276,21 +276,21 @@ const AppModules = ({ mode: propMode }) => {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="overflow-hidden border-t border-gray-100"
+                    className="overflow-hidden border-t border-slate-200"
                   >
-                    <div className="flex items-center justify-between px-8 pt-5">
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+                    <div className="flex items-center justify-between px-6 pt-5">
+                      <div className="text-xs font-bold tracking-wide text-gray-400">
                         Filter Sub Module List
                       </div>
                       <button
                         type="button"
                         onClick={() => setIsFilterOpen(false)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[12px] font-bold text-slate-600 transition-colors hover:bg-slate-50"
+                        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-50"
                       >
                         <X size={14} /> Close
                       </button>
                     </div>
-                    <div className="grid grid-cols-1 gap-4 px-8 py-6 md:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-4 px-6 py-6 md:grid-cols-4">
                       <div>
                         <label className={labelClass}>Module Service</label>
                         <select
@@ -353,17 +353,17 @@ const AppModules = ({ mode: propMode }) => {
               </AnimatePresence>
 
               {/* Table Body matches Image 1 */}
-              <div className="px-8 pb-8">
+              <div className="px-6 pb-8">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
                     <thead>
                       <tr className="bg-[#E9E9E9]">
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Name</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Module Service</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Transport Type</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Thumbnail</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Status</th>
-                        <th className="px-6 py-4 text-[13px] font-bold text-slate-700">Action</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Name</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Module Service</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Transport Type</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Thumbnail</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Status</th>
+                        <th className="px-6 py-4 text-sm font-bold text-slate-700">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
@@ -375,18 +375,18 @@ const AppModules = ({ mode: propMode }) => {
                         </tr>
                       ) : paginatedModules.length > 0 ? (
                         paginatedModules.map(m => (
-                          <tr key={m._id || m.id} className="hover:bg-gray-50/50 transition-colors group border-b border-gray-50 last:border-0">
+                          <tr key={m._id || m.id} className="hover:bg-gray-50/50 transition-colors group border-b border-slate-200 last:border-0">
                             <td className="px-6 py-5">
-                              <span className="text-[14px] font-bold text-slate-700">{m.name}</span>
+                              <span className="text-sm font-bold text-slate-700">{m.name}</span>
                             </td>
                             <td className="px-6 py-5">
-                              <span className="text-[14px] font-medium text-slate-600 capitalize">{m.service_type || 'Normal'}</span>
+                              <span className="text-sm font-medium text-slate-600 capitalize">{m.service_type || 'Normal'}</span>
                             </td>
                             <td className="px-6 py-5">
-                              <span className="text-[14px] font-medium text-slate-600 capitalize">{m.transport_type || 'Taxi'}</span>
+                              <span className="text-sm font-medium text-slate-600 capitalize">{m.transport_type || 'Taxi'}</span>
                             </td>
                             <td className="px-6 py-5">
-                              <div className="w-10 h-10 rounded bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden">
+                              <div className="w-10 h-10 rounded bg-gray-50 border border-slate-200 flex items-center justify-center overflow-hidden">
                                 <img src={m.mobile_menu_icon || PLACEHOLDER_40} className="w-full h-full object-contain" alt="" />
                               </div>
                             </td>
@@ -418,7 +418,7 @@ const AppModules = ({ mode: propMode }) => {
                   </table>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-gray-100 pt-5 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
+                <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-5 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
                   <span>
                     Showing {paginatedModules.length ? (currentPage - 1) * entriesPerPage + 1 : 0} to{' '}
                     {(currentPage - 1) * entriesPerPage + paginatedModules.length} of {filteredModules.length} entries
@@ -454,21 +454,21 @@ const AppModules = ({ mode: propMode }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F4F9] animate-in fade-in duration-500 font-sans flex flex-col">
+    <div className="min-h-screen bg-slate-50 animate-in fade-in duration-500 font-sans flex flex-col">
       {/* Header matches Image 2 */}
-      <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between shrink-0 shadow-sm relative z-10">
-        <h1 className="text-[14px] font-black text-slate-900 uppercase tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
-        <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0 shadow-sm relative z-10">
+        <h1 className="text-sm font-bold text-slate-900 tracking-tight">{isEdit ? 'EDIT' : 'CREATE'}</h1>
+        <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
           <span className="hover:text-indigo-600 cursor-pointer" onClick={() => navigate("/admin/pricing/app-modules")}>App Modules</span>
           <ChevronRight size={12} className="opacity-50" />
           <span className="text-gray-700">{isEdit ? 'Edit' : 'Create'}</span>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-8 lg:p-10 shrink-0">
+      <div className="flex-1 overflow-y-auto p-6 lg:p-6 shrink-0">
         <motion.div 
           key="form" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
-          className="max-w-[1400px] mx-auto bg-white rounded-xl shadow-sm border border-gray-200 p-8 lg:p-12 mb-20"
+          className="max-w-[1400px] mx-auto bg-white rounded-xl shadow-sm border border-gray-200 p-6 lg:p-6 mb-20"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
             <div className="space-y-1.5">
@@ -539,10 +539,10 @@ const AppModules = ({ mode: propMode }) => {
             <label className={labelClass}>Thumbnail (512px x 512px) *</label>
             <div 
               onClick={() => document.getElementById('module_icon_up').click()}
-              className="mt-2 w-full max-w-[400px] h-[300px] border-2 border-dashed border-gray-100 rounded-xl flex flex-col items-center justify-center bg-gray-50/30 hover:bg-gray-50 hover:border-indigo-400 transition-all cursor-pointer group group relative overflow-hidden shadow-inner"
+              className="mt-2 w-full max-w-[400px] h-[300px] border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center bg-gray-50/30 hover:bg-gray-50 hover:border-indigo-400 transition-all cursor-pointer group group relative overflow-hidden shadow-inner"
             >
               { (imagePreview || formData.mobile_menu_icon) ? (
-                  <div className="relative w-full h-full p-8 flex items-center justify-center">
+                  <div className="relative w-full h-full p-6 flex items-center justify-center">
                     <img src={imagePreview || formData.mobile_menu_icon} className="max-w-full max-h-full object-contain" alt="Preview" />
                     {imageUploading && <div className="absolute inset-0 bg-white/60 flex items-center justify-center backdrop-blur-sm"><Loader2 className="animate-spin text-indigo-600" /></div>}
                   </div>
@@ -558,7 +558,7 @@ const AppModules = ({ mode: propMode }) => {
             </div>
           </div>
 
-          <div className="mt-12 flex justify-end gap-3 pt-8 border-t border-gray-100">
+          <div className="mt-12 flex justify-end gap-3 pt-8 border-t border-slate-200">
              <button 
                 onClick={() => navigate('/taxi/admin/pricing/app-modules')}
                 className="px-6 py-2.5 bg-gray-50 text-gray-500 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-all active:scale-95"
@@ -567,7 +567,7 @@ const AppModules = ({ mode: propMode }) => {
              </button>
              <button 
                 onClick={handleSubmit} disabled={submitting || imageUploading}
-                className="px-8 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 active:scale-95 flex items-center gap-2"
+                className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 active:scale-95 flex items-center gap-2"
              >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 {isEdit ? 'Update Module' : 'Push to Production'}

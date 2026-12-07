@@ -165,7 +165,7 @@ const GlobalDocuments = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6">
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-1.5 text-xs text-gray-400">
           <span>Masters</span>
@@ -237,7 +237,7 @@ const GlobalDocuments = () => {
 
       <div className="space-y-6">
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <div className="border-b border-gray-100 px-6 py-4">
+          <div className="border-b border-slate-200 px-6 py-4">
             <h2 className="text-base font-semibold text-gray-900">Driver Needed Documents</h2>
             <p className="mt-1 text-sm text-gray-500">Templates used by the documents step of onboarding.</p>
           </div>
@@ -245,11 +245,11 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Name</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Image Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Name</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Image Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-semibold tracking-wide text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -278,7 +278,7 @@ const GlobalDocuments = () => {
         </div>
 
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <div className="border-b border-gray-100 px-6 py-4">
+          <div className="border-b border-slate-200 px-6 py-4">
             <h2 className="text-base font-semibold text-gray-900">Vehicle Step Fields</h2>
             <p className="mt-1 text-sm text-gray-500">
               These control which fields appear on `/taxi/driver/step-vehicle`, their labels, placeholders, order, and required state.
@@ -288,14 +288,14 @@ const GlobalDocuments = () => {
             <table className="min-w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Label</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Key</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Field Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Account Type</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Order</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Required</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
-                  <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Action</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Label</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Field Key</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Field Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Account Type</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Order</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Required</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500">Status</th>
+                  <th className="px-6 py-4 text-right text-xs font-semibold tracking-wide text-gray-500">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">

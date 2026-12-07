@@ -6,9 +6,9 @@ import { adminService } from '../../services/adminService';
 import AdminPageHeader from '../../components/ui/AdminPageHeader';
 
 const inputClass =
-  'h-[46px] w-full rounded border border-gray-300 bg-white px-4 text-sm text-gray-950 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500';
+  'h-[46px] w-full rounded border border-gray-300 bg-white px-4 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500';
 
-const labelClass = 'mb-2 block text-sm font-semibold text-gray-950';
+const labelClass = 'mb-2 block text-sm font-semibold text-slate-900';
 
 const initialFormData = {
   service_location_id: '',
@@ -153,7 +153,7 @@ const FleetDriverCreate = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-950">
+    <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
       <div className="px-5 pt-3">
         <AdminPageHeader
           module="Fleet Management"
@@ -324,7 +324,7 @@ const FleetDriverCreate = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 items-center justify-center rounded bg-indigo-600 px-8 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-11 items-center justify-center rounded bg-indigo-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? (
                 <span className="inline-flex items-center gap-2">

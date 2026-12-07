@@ -61,7 +61,7 @@ const DriverRatingDetail = () => {
   const reviews = detail.reviews || [];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Drivers</span>
@@ -137,7 +137,7 @@ const DriverRatingDetail = () => {
             <div className="text-sm text-gray-400">No rating history found.</div>
           ) : (
             reviews.map((item) => (
-              <div key={item._id} className="border border-gray-100 rounded-xl p-5">
+              <div key={item._id} className="border border-slate-200 rounded-xl p-5">
                 <div className="flex items-center justify-between text-sm text-gray-500">
                   <span>{item.date ? new Date(item.date).toLocaleString('en-IN') : 'N/A'}</span>
                 </div>

@@ -259,11 +259,11 @@ const TourPackages = ({ mode: propMode }) => {
 
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className={adminCardClass}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Total Packages</p>
+            <p className="text-xs font-semibold tracking-wide text-gray-400">Total Packages</p>
             <p className="mt-1 text-2xl font-bold text-gray-900">{items.length}</p>
           </div>
           <div className={adminCardClass}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Active Packages</p>
+            <p className="text-xs font-semibold tracking-wide text-gray-400">Active Packages</p>
             <p className="mt-1 text-2xl font-bold text-gray-900">{totalActive}</p>
           </div>
         </div>
@@ -278,7 +278,7 @@ const TourPackages = ({ mode: propMode }) => {
           <div className={adminCardClass}>No tour packages configured yet.</div>
         ) : (
           <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-            <div className="grid grid-cols-[minmax(0,1.6fr)_120px_140px_110px_160px] gap-4 border-b border-gray-100 px-6 py-3 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+            <div className="grid grid-cols-[minmax(0,1.6fr)_120px_140px_110px_160px] gap-4 border-b border-slate-200 px-6 py-3 text-xs font-bold tracking-wide text-gray-400">
               <span>Destination</span>
               <span>Price</span>
               <span>Upfront</span>
@@ -286,7 +286,7 @@ const TourPackages = ({ mode: propMode }) => {
               <span className="text-right">Actions</span>
             </div>
             {items.map((item) => (
-              <div key={item.id} className="grid grid-cols-[minmax(0,1.6fr)_120px_140px_110px_160px] gap-4 border-b border-gray-100 px-6 py-4 last:border-b-0">
+              <div key={item.id} className="grid grid-cols-[minmax(0,1.6fr)_120px_140px_110px_160px] gap-4 border-b border-slate-200 px-6 py-4 last:border-b-0">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-gray-50">
                     {item.coverImage ? (
@@ -307,7 +307,7 @@ const TourPackages = ({ mode: propMode }) => {
                     : 'Full amount'}
                 </div>
                 <div className="flex items-center">
-                  <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase ${item.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${item.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
                     {item.active !== false ? 'Active' : 'Inactive'}
                   </span>
                 </div>

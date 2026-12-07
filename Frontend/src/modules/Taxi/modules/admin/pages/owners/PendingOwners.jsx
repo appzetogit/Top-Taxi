@@ -261,7 +261,7 @@ const PendingOwners = () => {
   const labelClass = 'block text-xs font-semibold text-gray-500 mb-1.5';
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       {error && (
         <div className="mb-4 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">
           {error}
@@ -307,7 +307,7 @@ const PendingOwners = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500">
+              <tr className="bg-gray-50 border-b border-slate-200 text-xs font-semibold text-gray-500">
                 <th className="px-6 py-4">Owner Name</th>
                 <th className="px-4 py-4">Company</th>
                 <th className="px-4 py-4">Service Location</th>

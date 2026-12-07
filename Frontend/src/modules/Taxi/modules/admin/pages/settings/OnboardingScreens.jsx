@@ -155,7 +155,7 @@ const OnboardingScreens = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans">
       <div className="mb-8">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Settings</span>
@@ -192,8 +192,8 @@ const OnboardingScreens = () => {
                 <Users size={20} />
               </div>
               <div>
-                <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{role} screens</h4>
-                <p className="text-xl font-black text-gray-900">
+                <h4 className="text-xs font-bold text-gray-400 tracking-wide">{role} screens</h4>
+                <p className="text-xl font-bold text-gray-900">
                   {screens.filter((s) => (s?.audience || s?.screen) === role).length}
                 </p>
               </div>
@@ -202,7 +202,7 @@ const OnboardingScreens = () => {
         </div>
 
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-gray-100 flex items-center justify-between gap-4">
+          <div className="p-5 border-b border-slate-200 flex items-center justify-between gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
               <input
@@ -214,7 +214,7 @@ const OnboardingScreens = () => {
               />
             </div>
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase mr-2">Show</label>
+              <label className="text-xs font-bold text-gray-400 mr-2">Show</label>
               <select
                 value={entries}
                 onChange={(e) => setEntries(Number(e.target.value))}
@@ -230,7 +230,7 @@ const OnboardingScreens = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                <tr className="bg-gray-50 text-xs font-bold text-gray-500 tracking-wide">
                   <th className="px-6 py-4">Audience</th>
                   <th className="px-6 py-4 text-center">Order</th>
                   <th className="px-6 py-4">Title & Description</th>
@@ -255,26 +255,26 @@ const OnboardingScreens = () => {
                     return (
                       <tr key={screen._id} className="group hover:bg-gray-50/70 transition-colors">
                         <td className="px-6 py-5">
-                          <span className={`px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border ${audience === 'driver' ? 'bg-amber-50 text-amber-600 border-amber-100' : audience === 'owner' ? 'bg-green-50 text-green-600 border-green-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'}`}>
+                          <span className={`px-2.5 py-1 rounded-md text-xs font-bold tracking-wide border ${audience === 'driver' ? 'bg-amber-50 text-amber-600 border-amber-100' : audience === 'owner' ? 'bg-green-50 text-green-600 border-green-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'}`}>
                             {audience}
                           </span>
                         </td>
                         <td className="px-6 py-5 text-center">
-                          <span className="text-xs font-black text-gray-400">{String(screen?.order || 0).padStart(2, '0')}</span>
+                          <span className="text-xs font-bold text-gray-400">{String(screen?.order || 0).padStart(2, '0')}</span>
                         </td>
                         <td className="px-6 py-5">
                           <div>
                             <p className="text-sm font-bold text-gray-900 mb-0.5">{screen?.title}</p>
-                            <p className="text-[11px] text-gray-400 font-medium leading-relaxed max-w-md">{screen?.description}</p>
+                            <p className="text-xs text-gray-400 font-medium leading-relaxed max-w-md">{screen?.description}</p>
                           </div>
                         </td>
                         <td className="px-6 py-5 text-center">
                           {screen?.active ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold ">
                               <CheckCircle2 size={10} /> Live
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-50 text-gray-400 text-xs font-bold ">
                               Hidden
                             </span>
                           )}
@@ -293,8 +293,8 @@ const OnboardingScreens = () => {
             </table>
           </div>
 
-          <div className="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
-            <div className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">
+          <div className="p-6 bg-gray-50/50 border-t border-slate-200 flex items-center justify-between">
+            <div className="text-xs text-gray-400 font-bold tracking-wide">
               Showing {visibleScreens.length ? 1 : 0} to {visibleScreens.length} of {filteredScreens.length} Registry Items
             </div>
           </div>
@@ -303,8 +303,8 @@ const OnboardingScreens = () => {
 
       {isModalOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+          <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
                 <h2 className="text-lg font-semibold text-slate-900">{editingId ? 'Edit Onboarding Screen' : 'Add Onboarding Screen'}</h2>
                 <p className="text-sm text-slate-500">Manage the landing content shown before app sign-in.</p>
@@ -316,7 +316,7 @@ const OnboardingScreens = () => {
 
             <div className="grid grid-cols-1 gap-5 px-6 py-5 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Audience</label>
+                <label className="mb-2 block text-xs font-bold tracking-wide text-slate-500">Audience</label>
                 <select
                   value={form.audience}
                   onChange={(e) => setForm((current) => ({ ...current, audience: e.target.value }))}
@@ -329,7 +329,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Order</label>
+                <label className="mb-2 block text-xs font-bold tracking-wide text-slate-500">Order</label>
                 <input
                   type="number"
                   min="1"
@@ -340,7 +340,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Title</label>
+                <label className="mb-2 block text-xs font-bold tracking-wide text-slate-500">Title</label>
                 <input
                   type="text"
                   value={form.title}
@@ -351,7 +351,7 @@ const OnboardingScreens = () => {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Description</label>
+                <label className="mb-2 block text-xs font-bold tracking-wide text-slate-500">Description</label>
                 <textarea
                   rows={4}
                   value={form.description}
@@ -376,7 +376,7 @@ const OnboardingScreens = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-100 px-6 py-4">
+            <div className="flex items-center justify-end gap-3 border-t border-slate-200 px-6 py-4">
               <button type="button" onClick={closeModal} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
                 Cancel
               </button>

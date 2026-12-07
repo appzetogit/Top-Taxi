@@ -21,7 +21,7 @@ const Pill = ({ label, variant = 'gray' }) => {
     blue:  'bg-blue-50   text-blue-600   border-blue-100',
     dark:  'bg-gray-950  text-white       border-gray-950',
   }[variant];
-  return <span className={`px-2 py-0.5 text-[9px] font-black uppercase tracking-widest border rounded-md ${cls}`}>{label}</span>;
+  return <span className={`px-2 py-0.5 text-xs font-bold tracking-wide border rounded-md ${cls}`}>{label}</span>;
 };
 
 const getLucideIcon = (iconId, size = 18) => {
@@ -38,11 +38,11 @@ const getLucideIcon = (iconId, size = 18) => {
 // ─── Modal shell ───────────────────────────────────────────────────────────────
 const Modal = ({ title, subtitle, onClose, children, footer }) => (
   <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[200] flex items-center justify-center p-6">
-    <div className="bg-white rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden">
-      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-50">
+    <div className="bg-white rounded-xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-200">
         <div>
-          <h3 className="text-[16px] font-black text-gray-950 leading-tight">{title}</h3>
-          {subtitle && <p className="text-[11px] font-bold text-gray-400 mt-0.5">{subtitle}</p>}
+          <h3 className="text-[16px] font-bold text-slate-900 leading-tight">{title}</h3>
+          {subtitle && <p className="text-xs font-bold text-gray-400 mt-0.5">{subtitle}</p>}
         </div>
         <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-gray-100 transition-all text-gray-400 hover:text-gray-800">
           <X size={16} strokeWidth={2.5} />
@@ -56,10 +56,10 @@ const Modal = ({ title, subtitle, onClose, children, footer }) => (
 
 const Field = ({ label, ...props }) => (
   <div>
-    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">{label}</label>
+    <label className="text-xs font-bold text-gray-400 tracking-wide mb-1.5 block">{label}</label>
     <input
       {...props}
-      className="w-full h-11 border border-gray-100 bg-gray-50 rounded-xl px-3.5 text-[13px] font-bold text-gray-900 focus:outline-none focus:border-gray-300 focus:bg-white transition-all"
+      className="w-full h-11 border border-slate-200 bg-gray-50 rounded-xl px-3.5 text-sm font-bold text-gray-900 focus:outline-none focus:border-gray-300 focus:bg-white transition-all"
     />
   </div>
 );
@@ -234,18 +234,18 @@ const ServiceConfig = () => {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <div className="w-12 h-12 border-4 border-gray-100 border-t-black rounded-full animate-spin"></div>
-        <p className="text-[12px] font-black text-gray-400 uppercase tracking-widest">Loading Configuration...</p>
+        <div className="w-12 h-12 border-4 border-slate-200 border-t-black rounded-full animate-spin"></div>
+        <p className="text-xs font-bold text-gray-400 tracking-wide">Loading Configuration...</p>
       </div>
     );
   }
 
   return (
-    <div className="font-sans text-gray-950 animate-in fade-in duration-500 space-y-7">
+    <div className="font-sans text-slate-900 animate-in fade-in duration-500 space-y-7">
 
       {/* ── TOAST ── */}
       {toast && (
-        <div className="fixed top-5 right-6 z-[300] flex items-center gap-2.5 bg-gray-950 text-white px-4 py-2.5 rounded-2xl text-[12px] font-black shadow-2xl animate-in slide-in-from-top-2 duration-200">
+        <div className="fixed top-5 right-6 z-[300] flex items-center gap-2.5 bg-gray-950 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xl animate-in slide-in-from-top-2 duration-200">
           <CheckCircle2 size={14} className="text-emerald-400" /> {toast}
         </div>
       )}
@@ -253,14 +253,14 @@ const ServiceConfig = () => {
       {/* ── HEADER ── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-gray-900 leading-none">Service Config</h1>
-          <div className="flex items-center gap-1.5 mt-1.5 text-[12px] font-bold text-gray-400">
-            <span className="text-gray-700 font-black">Driver Mgmt</span>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 leading-none">Service Config</h1>
+          <div className="flex items-center gap-1.5 mt-1.5 text-xs font-bold text-gray-400">
+            <span className="text-gray-700 font-bold">Driver Mgmt</span>
             <ChevronRight size={12} />
             <span>Registration Setup</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl text-[11px] font-black">
+        <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl text-xs font-bold">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
           Live — Captains see changes instantly
         </div>
@@ -274,19 +274,19 @@ const ServiceConfig = () => {
           { label: 'Vehicle Types', value: totalVehicles,   sub: `${activeVehicles} visible`,     accent: 'text-violet-600', bg: 'bg-violet-50' },
           { label: 'Inactive Zones',value: locations.filter(l => !l.active).length, sub: 'not serving', accent: 'text-amber-600', bg: 'bg-amber-50' },
         ].map((s, i) => (
-          <div key={i} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+          <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <div className={`w-8 h-8 ${s.bg} rounded-xl flex items-center justify-center mb-3`}>
               <Settings2 size={15} className={s.accent} />
             </div>
-            <p className="text-2xl font-black text-gray-950 tracking-tight leading-none">{s.value}</p>
-            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">{s.label}</p>
-            <p className={`text-[10px] font-black ${s.accent} mt-1 uppercase tracking-wide`}>{s.sub}</p>
+            <p className="text-2xl font-bold text-slate-900 tracking-tight leading-none">{s.value}</p>
+            <p className="text-xs font-bold text-gray-400 tracking-wide mt-1.5">{s.label}</p>
+            <p className={`text-xs font-bold ${s.accent} mt-1 tracking-wide`}>{s.sub}</p>
           </div>
         ))}
       </div>
 
       {/* ── TABS ── */}
-      <div className="flex gap-1 bg-gray-50 border border-gray-100 rounded-2xl p-1 w-fit">
+      <div className="flex gap-1 bg-gray-50 border border-slate-200 rounded-xl p-1 w-fit">
         {[
           { id: 'services',  label: <div className="flex items-center gap-2"><LayoutGrid size={14} /> Service Types</div> },
           { id: 'locations', label: <div className="flex items-center gap-2"><MapPin size={14} /> Locations & Vehicles</div> },
@@ -294,9 +294,9 @@ const ServiceConfig = () => {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-5 py-2 rounded-xl text-[12px] font-black transition-all ${
+            className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
               tab === t.id
-                ? 'bg-white text-gray-950 shadow-sm border border-gray-100'
+                ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
                 : 'text-gray-400 hover:text-gray-700'
             }`}
           >
@@ -310,12 +310,12 @@ const ServiceConfig = () => {
         <div className="space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[17px] font-black text-gray-900">Service Types</h2>
-              <p className="text-[12px] font-bold text-gray-400 mt-0.5">Captains pick from these options when registering</p>
+              <h2 className="text-[17px] font-bold text-gray-900">Service Types</h2>
+              <p className="text-xs font-bold text-gray-400 mt-0.5">Captains pick from these options when registering</p>
             </div>
             <button
               onClick={() => openModal('service')}
-              className="flex items-center gap-2 bg-gray-950 text-white px-4 py-2.5 rounded-xl text-[12px] font-black hover:opacity-90 transition-all shadow-lg"
+              className="flex items-center gap-2 bg-gray-950 text-white px-4 py-2.5 rounded-xl text-xs font-bold hover:opacity-90 transition-all shadow-lg"
             >
               <Plus size={14} /> Add Type
             </button>
@@ -324,21 +324,21 @@ const ServiceConfig = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             {/* Fixed "Both" card */}
-            <div className="bg-gradient-to-br from-gray-950 to-gray-800 rounded-2xl p-5 text-white shadow-xl">
+            <div className="food-hero bg-gradient-to-br from-gray-950 to-gray-800 rounded-xl p-5 text-white shadow-xl">
               <div className="flex items-start justify-between mb-4">
                 <span className="text-3xl text-primary"><Rocket size={32} /></span>
                 <Pill label="Always On" variant="green" />
               </div>
-              <h3 className="text-[16px] font-black leading-none">Both Services</h3>
-              <p className="text-[11px] font-bold text-gray-400 mt-1">Taxi + Delivery combined</p>
+              <h3 className="text-[16px] font-bold leading-none">Both Services</h3>
+              <p className="text-xs font-bold text-gray-400 mt-1">Taxi + Delivery combined</p>
               <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Fixed — cannot be removed</span>
+                <span className="text-xs font-bold text-gray-400 tracking-wide">Fixed — cannot be removed</span>
               </div>
             </div>
 
             {services.map(s => (
-              <div key={s.id} className={`bg-white border rounded-2xl p-5 shadow-sm transition-all ${s.active ? 'border-gray-100' : 'border-gray-100 opacity-50'}`}>
+              <div key={s.id} className={`bg-white border rounded-xl p-5 shadow-sm transition-all ${s.active ? 'border-slate-200' : 'border-slate-200 opacity-50'}`}>
                 <div className="flex items-start justify-between mb-4">
                   <span className="text-3xl text-primary">{getLucideIcon(s.icon_id || 'taxi_icon', 32)}</span>
                   <div className="flex items-center gap-2">
@@ -351,9 +351,9 @@ const ServiceConfig = () => {
                     </button>
                   </div>
                 </div>
-                <h3 className="text-[15px] font-black text-gray-950 leading-none">{s.label}</h3>
-                <p className="text-[11px] font-bold text-gray-400 mt-1">{s.desc}</p>
-                <div className="mt-5 pt-3 border-t border-gray-50 flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 leading-none">{s.label}</h3>
+                <p className="text-xs font-bold text-gray-400 mt-1">{s.desc}</p>
+                <div className="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
                   <Tog on={s.active} onToggle={() => toggleService(s.id)} />
                   <button onClick={() => deleteService(s.id)} className="p-1.5 rounded-lg text-gray-200 hover:text-red-500 hover:bg-red-50 transition-all">
                     <Trash2 size={14} />
@@ -365,10 +365,10 @@ const ServiceConfig = () => {
             {/* Add card */}
             <button
               onClick={() => openModal('service')}
-              className="border-2 border-dashed border-gray-150 rounded-2xl p-5 flex flex-col items-center justify-center gap-2 text-gray-300 hover:border-gray-300 hover:text-gray-500 transition-all min-h-[160px] group"
+              className="border-2 border-dashed border-gray-150 rounded-xl p-5 flex flex-col items-center justify-center gap-2 text-gray-300 hover:border-gray-300 hover:text-gray-500 transition-all min-h-[160px] group"
             >
               <Plus size={24} className="group-hover:scale-110 transition-transform" />
-              <span className="text-[11px] font-black uppercase tracking-widest">Add Service</span>
+              <span className="text-xs font-bold tracking-wide">Add Service</span>
             </button>
           </div>
         </div>
@@ -381,8 +381,8 @@ const ServiceConfig = () => {
           {/* LEFT — location list */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-[14px] font-black text-gray-900">Cities</h2>
-              <button onClick={() => openModal('location')} className="flex items-center gap-1 bg-gray-950 text-white px-3 py-1.5 rounded-xl text-[11px] font-black hover:opacity-90 transition-all">
+              <h2 className="text-sm font-bold text-gray-900">Cities</h2>
+              <button onClick={() => openModal('location')} className="flex items-center gap-1 bg-gray-950 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-90 transition-all">
                 <Plus size={12} /> Add
               </button>
             </div>
@@ -394,7 +394,7 @@ const ServiceConfig = () => {
                 placeholder="Search city..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 bg-gray-50 border border-gray-100 rounded-xl text-[12px] font-bold focus:outline-none focus:border-gray-300 transition-all"
+                className="w-full h-9 pl-8 pr-3 bg-gray-50 border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-gray-300 transition-all"
               />
             </div>
 
@@ -406,15 +406,15 @@ const ServiceConfig = () => {
                   className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all ${
                     selLocId === loc.id
                       ? 'bg-gray-950 border-gray-950 text-white shadow-lg'
-                      : 'bg-white border-gray-100 text-gray-700 hover:border-gray-200 hover:shadow-sm'
+                      : 'bg-white border-slate-200 text-gray-700 hover:border-gray-200 hover:shadow-sm'
                   }`}
                 >
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0 ${selLocId === loc.id ? 'bg-white/10' : 'bg-gray-50'}`}>
                     <MapPin size={14} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className={`text-[13px] font-black leading-tight truncate ${selLocId === loc.id ? 'text-white' : 'text-gray-950'}`}>{loc.city}</p>
-                    <p className={`text-[10px] font-bold ${selLocId === loc.id ? 'text-gray-400' : 'text-gray-400'}`}>{loc.state} · {loc.vehicles.length}v</p>
+                    <p className={`text-sm font-bold leading-tight truncate ${selLocId === loc.id ? 'text-white' : 'text-slate-900'}`}>{loc.city}</p>
+                    <p className={`text-xs font-bold ${selLocId === loc.id ? 'text-gray-400' : 'text-gray-400'}`}>{loc.state} · {loc.vehicles.length}v</p>
                   </div>
                   <div className={`w-2 h-2 rounded-full shrink-0 ${loc.active ? 'bg-emerald-400' : 'bg-gray-300'}`} />
                 </button>
@@ -424,22 +424,22 @@ const ServiceConfig = () => {
 
           {/* RIGHT — vehicle config for selected location */}
           {!selLoc ? (
-            <div className="flex flex-col items-center justify-center gap-3 text-gray-300 border-2 border-dashed border-gray-100 rounded-2xl min-h-[300px]">
+            <div className="flex flex-col items-center justify-center gap-3 text-gray-300 border-2 border-dashed border-slate-200 rounded-xl min-h-[300px]">
               <MapPin size={36} strokeWidth={1} />
-              <p className="text-[12px] font-black uppercase tracking-widest">Select a city</p>
+              <p className="text-xs font-bold tracking-wide">Select a city</p>
             </div>
           ) : (
             <div className="space-y-5">
               {/* Selected location header */}
-              <div className="bg-white border border-gray-100 rounded-2xl px-5 py-4 flex items-center justify-between shadow-sm">
+              <div className="bg-white border border-slate-200 rounded-xl px-5 py-4 flex items-center justify-between shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="text-2xl text-primary"><MapPin size={24} /></div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[17px] font-black text-gray-950">{selLoc.city}</h2>
+                      <h2 className="text-[17px] font-bold text-slate-900">{selLoc.city}</h2>
                       <Pill label={selLoc.active ? 'Active' : 'Inactive'} variant={selLoc.active ? 'green' : 'gray'} />
                     </div>
-                    <p className="text-[11px] font-bold text-gray-400">{selLoc.state} · {selLoc.vehicles.length} vehicle types</p>
+                    <p className="text-xs font-bold text-gray-400">{selLoc.state} · {selLoc.vehicles.length} vehicle types</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -453,57 +453,57 @@ const ServiceConfig = () => {
               {/* Info note */}
               <div className="flex items-start gap-2.5 bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
                 <AlertCircle size={14} className="text-blue-500 mt-0.5 shrink-0" />
-                <p className="text-[11px] font-bold text-blue-700">
+                <p className="text-xs font-bold text-blue-700">
                   Captains registering in <strong>{selLoc.city}</strong> will only see vehicles matching their chosen service type.
                 </p>
               </div>
 
               {/* Vehicle header + add */}
               <div className="flex items-center justify-between">
-                <h3 className="text-[14px] font-black text-gray-900">Vehicle Types in {selLoc.city}</h3>
+                <h3 className="text-sm font-bold text-gray-900">Vehicle Types in {selLoc.city}</h3>
                 <button
                   onClick={() => openModal('vehicle', { services: [] })}
-                  className="flex items-center gap-1.5 bg-gray-950 text-white px-3.5 py-2 rounded-xl text-[11px] font-black hover:opacity-90 transition-all shadow-lg"
+                  className="flex items-center gap-1.5 bg-gray-950 text-white px-3.5 py-2 rounded-xl text-xs font-bold hover:opacity-90 transition-all shadow-lg"
                 >
                   <Plus size={13} /> Add Vehicle
                 </button>
               </div>
 
               {selLoc.vehicles.length === 0 ? (
-                <div className="border-2 border-dashed border-gray-100 rounded-2xl p-12 flex flex-col items-center justify-center gap-3 text-gray-300">
+                <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center gap-3 text-gray-300">
                   <Car size={36} strokeWidth={1} />
-                  <p className="text-[12px] font-black uppercase tracking-widest">No vehicles configured</p>
-                  <button onClick={() => openModal('vehicle', { services: [] })} className="px-4 py-2 bg-gray-950 text-white rounded-xl text-[11px] font-black mt-1 hover:opacity-90">+ Add first vehicle</button>
+                  <p className="text-xs font-bold tracking-wide">No vehicles configured</p>
+                  <button onClick={() => openModal('vehicle', { services: [] })} className="px-4 py-2 bg-gray-950 text-white rounded-xl text-xs font-bold mt-1 hover:opacity-90">+ Add first vehicle</button>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 xl:grid-cols-3 gap-4">
                   {selLoc.vehicles.map(v => (
                     <div
                       key={v.id}
-                      className={`bg-white border rounded-2xl p-4 shadow-sm transition-all hover:shadow-md ${v.active ? 'border-gray-100' : 'border-gray-100 opacity-50'}`}
+                      className={`bg-white border rounded-xl p-4 shadow-sm transition-all hover:shadow-md ${v.active ? 'border-slate-200' : 'border-slate-200 opacity-50'}`}
                     >
                       <div className="flex items-start justify-between mb-3">
                         <span className="text-2xl text-primary">{getLucideIcon(v.icon_id || 'taxi_icon', 24)}</span>
                         <Tog on={v.active} onToggle={() => toggleVehicle(selLoc.id, v.id)} />
                       </div>
-                      <h4 className="text-[14px] font-black text-gray-950 leading-none">{v.label}</h4>
+                      <h4 className="text-sm font-bold text-slate-900 leading-none">{v.label}</h4>
 
                       {/* Service tags */}
                       <div className="flex flex-wrap gap-1 mt-2 mb-3">
                         {v.services.map(sid => {
                           const svc = services.find(s => s.id === sid);
                           return svc ? (
-                            <span key={sid} className="text-[9px] font-black bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full border border-gray-200 uppercase tracking-widest flex items-center gap-1.5">
+                            <span key={sid} className="text-xs font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full border border-gray-200 tracking-wide flex items-center gap-1.5">
                               {getLucideIcon(svc.icon_id || 'taxi_icon', 10)} {svc.label}
                             </span>
                           ) : null;
                         })}
                         {v.services.length === 0 && (
-                          <span className="text-[9px] font-bold text-gray-300 italic">No service</span>
+                          <span className="text-xs font-bold text-gray-300 italic">No service</span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between pt-2.5 border-t border-gray-50">
+                      <div className="flex items-center justify-between pt-2.5 border-t border-slate-200">
                         <Pill label={v.active ? 'Visible' : 'Hidden'} variant={v.active ? 'green' : 'gray'} />
                         <button onClick={() => deleteVehicle(selLoc.id, v.id)} className="p-1 rounded-lg text-gray-200 hover:text-red-500 hover:bg-red-50 transition-all">
                           <Trash2 size={13} />
@@ -528,18 +528,18 @@ const ServiceConfig = () => {
           onClose={closeModal}
           footer={
             <div className="flex gap-2 mt-1">
-              <button onClick={closeModal} className="flex-1 py-2.5 border border-gray-100 rounded-xl text-[12px] font-black text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
-              <button onClick={saveService} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-[12px] font-black hover:opacity-90 transition-all shadow-lg">{draft._edit ? 'Save' : 'Add Service'}</button>
+              <button onClick={closeModal} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
+              <button onClick={saveService} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-xs font-bold hover:opacity-90 transition-all shadow-lg">{draft._edit ? 'Save' : 'Add Service'}</button>
             </div>
           }
         >
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">Emoji</label>
+              <label className="text-xs font-bold text-gray-400 tracking-wide mb-1.5 block">Emoji</label>
               <input
                 type="text" maxLength={2} value={draft.emoji || ''}
                 onChange={e => setDraft(p => ({ ...p, emoji: e.target.value }))}
-                className="w-full h-11 border border-gray-100 bg-gray-50 rounded-xl px-3 text-xl text-center focus:outline-none focus:border-gray-300 transition-all"
+                className="w-full h-11 border border-slate-200 bg-gray-50 rounded-xl px-3 text-xl text-center focus:outline-none focus:border-gray-300 transition-all"
                 placeholder="e.g., taxi_icon"
               />
             </div>
@@ -559,8 +559,8 @@ const ServiceConfig = () => {
           onClose={closeModal}
           footer={
             <div className="flex gap-2 mt-1">
-              <button onClick={closeModal} className="flex-1 py-2.5 border border-gray-100 rounded-xl text-[12px] font-black text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
-              <button onClick={saveLocation} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-[12px] font-black hover:opacity-90 transition-all shadow-lg">Add City</button>
+              <button onClick={closeModal} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
+              <button onClick={saveLocation} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-xs font-bold hover:opacity-90 transition-all shadow-lg">Add City</button>
             </div>
           }
         >
@@ -577,18 +577,18 @@ const ServiceConfig = () => {
           onClose={closeModal}
           footer={
             <div className="flex gap-2 mt-1">
-              <button onClick={closeModal} className="flex-1 py-2.5 border border-gray-100 rounded-xl text-[12px] font-black text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
-              <button onClick={saveVehicle} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-[12px] font-black hover:opacity-90 transition-all shadow-lg">Add Vehicle</button>
+              <button onClick={closeModal} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-gray-400 hover:bg-gray-50 transition-all">Cancel</button>
+              <button onClick={saveVehicle} className="flex-1 py-2.5 bg-gray-950 text-white rounded-xl text-xs font-bold hover:opacity-90 transition-all shadow-lg">Add Vehicle</button>
             </div>
           }
         >
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">Emoji</label>
+              <label className="text-xs font-bold text-gray-400 tracking-wide mb-1.5 block">Emoji</label>
               <input
                 type="text" maxLength={2} value={draft.emoji || ''}
                 onChange={e => setDraft(p => ({ ...p, emoji: e.target.value }))}
-                className="w-full h-11 border border-gray-100 bg-gray-50 rounded-xl px-3 text-xl text-center focus:outline-none focus:border-gray-300 transition-all"
+                className="w-full h-11 border border-slate-200 bg-gray-50 rounded-xl px-3 text-xl text-center focus:outline-none focus:border-gray-300 transition-all"
                 placeholder="e.g., taxi_icon"
               />
             </div>
@@ -597,17 +597,17 @@ const ServiceConfig = () => {
             </div>
           </div>
           <div>
-            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Link to Services</label>
+            <label className="text-xs font-bold text-gray-400 tracking-wide mb-2 block">Link to Services</label>
             <div className="flex flex-wrap gap-2">
               {services.filter(s => s.active).map(svc => (
                    <button
                     key={svc.id}
                     type="button"
                     onClick={() => toggleDraftService(svc.id)}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-black border transition-all ${
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                       (draft.services || []).includes(svc.id)
                         ? 'bg-gray-950 text-white border-gray-950 shadow-md'
-                        : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-gray-300'
+                        : 'bg-gray-50 text-gray-500 border-slate-200 hover:border-gray-300'
                     }`}
                   >
                     {getLucideIcon(svc.icon_id || 'taxi_icon', 12)} {svc.label}

@@ -252,7 +252,7 @@ const PendingDrivers = () => {
   const showingTo = totalEntries === 0 ? 0 : Math.min(startIndex + pendingDrivers.length, totalEntries);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       {error && (
         <div className="mb-4 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">
           {error}
@@ -334,7 +334,7 @@ const PendingDrivers = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500">
+              <tr className="bg-gray-50 border-b border-slate-200 text-xs font-semibold text-gray-500">
                 <th className="px-6 py-4">Name</th>
                 <th className="px-4 py-4">Service Location</th>
                 <th className="px-4 py-4">Mobile Number</th>
@@ -413,7 +413,7 @@ const PendingDrivers = () => {
           </table>
         </div>
 
-        <div className="p-4 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100 bg-gray-50/50">
+        <div className="p-4 flex items-center justify-between text-xs text-gray-500 border-t border-slate-200 bg-gray-50/50">
           <span>Showing {showingFrom} to {showingTo} of {totalEntries} entries</span>
           <div className="flex items-center gap-2">
             <button
@@ -439,11 +439,11 @@ const PendingDrivers = () => {
       <AnimatePresence>
         {passwordModal.isOpen && (
           <div className="fixed inset-0 z-[10000] flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm">
-             <div className="bg-white rounded-[32px] w-full max-w-sm shadow-2xl overflow-hidden border border-gray-100 p-8 space-y-6">
+             <div className="bg-white rounded-xl w-full max-w-sm shadow-2xl overflow-hidden border border-slate-200 p-6 space-y-6">
                 <div className="flex items-center justify-between">
                    <div>
-                     <h3 className="text-xl font-black text-gray-950 uppercase tracking-tight">Security Update</h3>
-                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Update Driver Password</p>
+                     <h3 className="text-xl font-bold text-slate-900 tracking-tight">Security Update</h3>
+                     <p className="text-xs font-bold text-gray-400 tracking-wide">Update Driver Password</p>
                    </div>
                    <button onClick={() => setPasswordModal({ isOpen: false, driverId: null, password: '', isSubmitting: false })} className="text-gray-400 hover:text-gray-900 transition-colors">
                       <XCircle size={24} />
@@ -457,7 +457,7 @@ const PendingDrivers = () => {
                       <input 
                         type="text" 
                         placeholder="New password"
-                        className="w-full pl-14 pr-4 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-[14px] font-bold text-gray-900 outline-none focus:bg-white focus:border-indigo-200 transition-all shadow-inner"
+                        className="w-full pl-14 pr-4 py-4 bg-gray-50 border border-slate-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:bg-white focus:border-indigo-200 transition-all shadow-inner"
                         value={passwordModal.password}
                         onChange={(e) => setPasswordModal(prev => ({ ...prev, password: e.target.value }))}
                       />
@@ -466,7 +466,7 @@ const PendingDrivers = () => {
                 <button 
                   onClick={() => handleAction('password', passwordModal.driverId)}
                   disabled={passwordModal.isSubmitting || !passwordModal.password}
-                  className="w-full py-4 bg-gray-950 text-white rounded-2xl text-[12px] font-black uppercase tracking-widest hover:translate-y-[-2px] transition-all shadow-xl disabled:opacity-50"
+                  className="w-full py-4 bg-gray-950 text-white rounded-xl text-xs font-bold tracking-wide hover:translate-y-[-2px] transition-all shadow-xl disabled:opacity-50"
                 >
                   {passwordModal.isSubmitting ? 'Updating...' : 'COMMIT NEW PASSWORD'}
                 </button>

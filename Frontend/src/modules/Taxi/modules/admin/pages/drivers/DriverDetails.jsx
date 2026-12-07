@@ -462,7 +462,7 @@ const DriverDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 lg:p-8 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 p-6 lg:p-6 font-sans text-gray-900">
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
           <span>Drivers</span>
@@ -565,19 +565,19 @@ const DriverDetails = () => {
             <div className="space-y-6">
               <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Completed Rides</p>
                     <p className="text-2xl font-semibold text-gray-900">{stats.completed_trips || 0}</p>
                   </div>
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Acceptance Rate</p>
                     <p className="text-2xl font-semibold text-gray-900">{acceptanceRate}%</p>
                   </div>
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Cancellation Rate</p>
                     <p className="text-2xl font-semibold text-gray-900">{cancellationRate}%</p>
                   </div>
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Cancelled Rides</p>
                     <p className="text-2xl font-semibold text-gray-900">{stats.cancelled_trips || 0}</p>
                   </div>
@@ -588,7 +588,7 @@ const DriverDetails = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+                      <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
                         <th className="px-6 py-3">Request Id</th>
                         <th className="px-4 py-3">Date</th>
                         <th className="px-4 py-3">User Name</th>
@@ -629,15 +629,15 @@ const DriverDetails = () => {
             <div className="space-y-6">
               <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Total Credited</p>
                     <p className="text-2xl font-semibold text-gray-900">? {wallet.total_credits || 0}</p>
                   </div>
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Total Debited</p>
                     <p className="text-2xl font-semibold text-gray-900">? {wallet.total_debits || 0}</p>
                   </div>
-                  <div className="border border-gray-100 rounded-lg p-4">
+                  <div className="border border-slate-200 rounded-lg p-4">
                     <p className="text-sm text-gray-500">Available Balance</p>
                     <p className="text-2xl font-semibold text-gray-900">? {wallet.balance || 0}</p>
                   </div>
@@ -706,13 +706,13 @@ const DriverDetails = () => {
               </div>
 
               <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-100">
+                <div className="px-6 py-4 border-b border-slate-200">
                   <h3 className="text-sm font-semibold text-gray-900">Wallet Transactions</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+                      <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
                         <th className="px-6 py-3">Date</th>
                         <th className="px-4 py-3">Type</th>
                         <th className="px-4 py-3">Amount</th>
@@ -748,7 +748,7 @@ const DriverDetails = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+                    <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
                       <th className="px-6 py-3">Date</th>
                       <th className="px-4 py-3">Name</th>
                       <th className="px-4 py-3">Mobile Number</th>
@@ -781,7 +781,7 @@ const DriverDetails = () => {
           )}
 
           {activeTab === 'Review History' && (
-            <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-sm text-gray-500">
+            <div className="bg-white rounded-xl border border-gray-200 p-6 text-center text-sm text-gray-500">
               No reviews found.
             </div>
           )}
@@ -808,8 +808,8 @@ const DriverDetails = () => {
 
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
                   {vehicleFieldSummary.map((item) => (
-                    <div key={item.label} className="rounded-xl border border-gray-100 bg-gray-50/70 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{item.label}</p>
+                    <div key={item.label} className="rounded-xl border border-slate-200 bg-gray-50/70 p-4">
+                      <p className="text-xs font-semibold tracking-wide text-gray-500">{item.label}</p>
                       <p className="mt-2 text-sm font-semibold text-gray-900">{item.value || 'Not set'}</p>
                     </div>
                   ))}
@@ -820,7 +820,7 @@ const DriverDetails = () => {
                 <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+                    <tr className="bg-gray-50 border-b border-slate-200 text-xs text-gray-500">
                       <th className="px-6 py-3">Document Name</th>
                       <th className="px-4 py-3">Identify Number</th>
                       <th className="px-4 py-3">Expiry Date</th>
@@ -854,7 +854,7 @@ const DriverDetails = () => {
                               {doc.status || 'Pending'}
                             </span>
                             {doc.isReuploaded ? (
-                              <div className="mt-1 text-[10px] font-bold uppercase tracking-widest text-blue-600">
+                              <div className="mt-1 text-xs font-bold tracking-wide text-blue-600">
                                 Re-uploaded for review
                               </div>
                             ) : null}
@@ -864,12 +864,12 @@ const DriverDetails = () => {
                               {doc.comment || '-'}
                             </div>
                             {['rejected', 'declined'].includes(String(doc.status || '').toLowerCase()) && doc.comment ? (
-                              <div className="mt-1 text-[11px] font-semibold text-rose-600">
+                              <div className="mt-1 text-xs font-semibold text-rose-600">
                                 Rejection reason: {doc.comment}
                               </div>
                             ) : null}
                             {(doc.uploadedAt || doc.reviewedAt) ? (
-                              <div className="mt-1 space-y-0.5 text-[10px] text-gray-400">
+                              <div className="mt-1 space-y-0.5 text-xs text-gray-400">
                                 {doc.uploadedAt ? <div>Uploaded: {formatDateTime(doc.uploadedAt)}</div> : null}
                                 {doc.reviewedAt ? <div>Reviewed: {formatDateTime(doc.reviewedAt)}</div> : null}
                               </div>
@@ -887,7 +887,7 @@ const DriverDetails = () => {
                                       key={`view-${i}`}
                                       type="button"
                                       onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
-                                      className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 rounded-md hover:bg-indigo-100 transition-colors inline-flex items-center gap-1"
+                                      className="px-2 py-1 text-xs font-bold tracking-wide text-indigo-600 bg-indigo-50 rounded-md hover:bg-indigo-100 transition-colors inline-flex items-center gap-1"
                                     >
                                       <Eye size={10} /> View
                                     </button>
@@ -1055,7 +1055,7 @@ const DriverDetails = () => {
           )}
 
           {activeTab === 'Subscription' && (
-            <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-sm text-gray-500">
+            <div className="bg-white rounded-xl border border-gray-200 p-6 text-center text-sm text-gray-500">
               No subscription data available.
             </div>
           )}
@@ -1065,23 +1065,23 @@ const DriverDetails = () => {
           <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
             <h3 className="text-base font-semibold text-gray-900 mb-4">Wallet Overview</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              <div className="border border-gray-100 rounded-lg p-4">
+              <div className="border border-slate-200 rounded-lg p-4">
                 <p className="text-sm text-gray-500">Wallet Balance</p>
                 <p className="text-2xl font-semibold text-gray-900">Rs. {wallet.balance || 0}</p>
               </div>
-              <div className="border border-gray-100 rounded-lg p-4">
+              <div className="border border-slate-200 rounded-lg p-4">
                 <p className="text-sm text-gray-500">Cash Limit</p>
                 <p className="text-2xl font-semibold text-gray-900">Rs. {wallet.cash_limit || 0}</p>
               </div>
-              <div className="border border-gray-100 rounded-lg p-4">
+              <div className="border border-slate-200 rounded-lg p-4">
                 <p className="text-sm text-gray-500">Total Credited</p>
                 <p className="text-2xl font-semibold text-gray-900">Rs. {wallet.total_credits || 0}</p>
               </div>
-              <div className="border border-gray-100 rounded-lg p-4">
+              <div className="border border-slate-200 rounded-lg p-4">
                 <p className="text-sm text-gray-500">Total Debited</p>
                 <p className="text-2xl font-semibold text-gray-900">Rs. {wallet.total_debits || 0}</p>
               </div>
-              <div className="border border-gray-100 rounded-lg p-4">
+              <div className="border border-slate-200 rounded-lg p-4">
                 <p className="text-sm text-gray-500">Wallet Status</p>
                 <p className={`text-2xl font-semibold ${wallet.is_blocked ? 'text-rose-600' : 'text-emerald-600'}`}>
                   {wallet.is_blocked ? 'Blocked' : 'Active'}
@@ -1093,7 +1093,7 @@ const DriverDetails = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6"> 
             <div className="bg-white rounded-xl border border-gray-200 p-6">
               <h3 className="text-base font-semibold text-gray-900 mb-4">Driver Location</h3>
-              <div className="h-80 rounded-xl overflow-hidden border border-gray-100">
+              <div className="h-80 rounded-xl overflow-hidden border border-slate-200">
                 {loadError ? (
                   <div className="h-full flex items-center justify-center text-sm text-gray-500 bg-gray-50">
                     Map unavailable.
@@ -1150,27 +1150,27 @@ const DriverDetails = () => {
                 </div>
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">Today Earnings</p>
                   <p className="text-lg font-semibold">? {earnings.today_earnings || 0}</p>
                 </div>
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">Admin Commission</p>
                   <p className="text-lg font-semibold">? {earnings.admin_commission || 0}</p>
                 </div>
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">Drivers Earnings</p>
                   <p className="text-lg font-semibold">? {earnings.driver_earnings || 0}</p>
                 </div>
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">By Cash</p>
                   <p className="text-lg font-semibold">? {earnings.by_cash || 0}</p>
                 </div>
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">By Wallet</p>
                   <p className="text-lg font-semibold">? {earnings.by_wallet || 0}</p>
                 </div>
-                <div className="border border-gray-100 rounded-lg p-3">
+                <div className="border border-slate-200 rounded-lg p-3">
                   <p className="text-xs text-gray-500">By Card/Online</p>
                   <p className="text-lg font-semibold">? {earnings.by_card || 0}</p>
                 </div>
@@ -1215,11 +1215,11 @@ const DriverDetails = () => {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
-              <div className="border border-gray-100 rounded-lg p-3">
+              <div className="border border-slate-200 rounded-lg p-3">
                 <p className="text-xs text-gray-500">Completed Trips</p>
                 <p className="text-lg font-semibold">{stats.completed_trips || 0}</p>
               </div>
-              <div className="border border-gray-100 rounded-lg p-3">
+              <div className="border border-slate-200 rounded-lg p-3">
                 <p className="text-xs text-gray-500">Cancelled Trips</p>
                 <p className="text-lg font-semibold">{stats.cancelled_trips || 0}</p>
               </div>
