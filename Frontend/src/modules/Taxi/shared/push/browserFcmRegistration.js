@@ -171,7 +171,11 @@ const registerBrowserFcmToken = async ({ interactive = false } = {}) => {
   };
 };
 
+let installed = false;
+
 export const installBrowserFcmRegistration = () => {
+  if (installed) return;
+  installed = true;
   window.__registerBrowserFcmToken = (options) => registerBrowserFcmToken(options);
 
   const retryPassiveRegistration = () => {

@@ -519,14 +519,15 @@ const getResponsePayload = (response) => response?.data?.data || response?.data 
 const UserUpcomingRideReminderBootstrap = () => {
   const location = useLocation();
 
-  useEffect(() => {
-    const isUserRoute =
-      location.pathname.startsWith('/taxi/user') ||
-      location.pathname === '/user' ||
-      location.pathname.startsWith('/ride') ||
-      location.pathname.startsWith('/pooling') ||
-      location.pathname.startsWith('/bus');
+  const isUserRoute =
+    location.pathname.startsWith('/taxi/user') ||
+    location.pathname === '/user' ||
+    location.pathname.startsWith('/ride') ||
+    location.pathname.startsWith('/pooling') ||
+    location.pathname.startsWith('/bus');
 
+  // Keyed on isUserRoute, not the path: otherwise every screen change refetched all reminders.
+  useEffect(() => {
     if (!isUserRoute || !getLocalUserToken()) {
       return undefined;
     }
@@ -607,16 +608,14 @@ const UserUpcomingRideReminderBootstrap = () => {
 
     syncReminders();
     const intervalId = window.setInterval(syncReminders, 10 * 60 * 1000);
-    window.addEventListener('focus', syncReminders);
     document.addEventListener('visibilitychange', handleVisibilitySync);
 
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
-      window.removeEventListener('focus', syncReminders);
       document.removeEventListener('visibilitychange', handleVisibilitySync);
     };
-  }, [location.pathname]);
+  }, [isUserRoute]);
 
   return null;
 };

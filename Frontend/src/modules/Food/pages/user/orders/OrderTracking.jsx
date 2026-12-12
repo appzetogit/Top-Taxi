@@ -953,7 +953,7 @@ export default function OrderTracking() {
       if (pollRef.current) pollRef.current(false);
     };
 
-    const pollInterval = (isSocketConnected || window.orderSocketConnected) ? 12000 : 5000;
+    const pollInterval = (isSocketConnected || window.orderSocketConnected) ? 30000 : 10000;
     const interval = setInterval(tick, pollInterval);
 
     return () => clearInterval(interval);

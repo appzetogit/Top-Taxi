@@ -238,7 +238,10 @@ export const useRestaurantNotifications = () => {
   useEffect(() => {
     if (!restaurantId) return;
 
-    const ALERT_POLL_MS = 8000;
+    // With a live socket this is only a safety net; without one it is how orders arrive.
+    // Not gated on visibility: a background tab must still ring.
+    let timerId;
+    const nextDelay = () => (socketRef.current?.connected ? 30000 : 8000);
     let isCancelled = false;
 
     const pollOrders = async () => {
@@ -272,12 +275,15 @@ export const useRestaurantNotifications = () => {
     };
 
     // Initial poll immediately.
-    pollOrders();
-    const intervalId = setInterval(pollOrders, ALERT_POLL_MS);
+    const loop = async () => {
+      await pollOrders();
+      if (!isCancelled) timerId = setTimeout(loop, nextDelay());
+    };
+    loop();
 
     return () => {
       isCancelled = true;
-      clearInterval(intervalId);
+      clearTimeout(timerId);
     };
   }, [restaurantId]);
 
@@ -490,10 +496,10 @@ export const useRestaurantNotifications = () => {
     debugLog('?? Is Production Deployment:', isProductionDeployment);
 
     // Initialize socket connection (default namespace)
-    // Use polling only to avoid repeated "WebSocket connection failed" when backend is down
     socketRef.current = io(socketUrl, {
       path: '/socket.io/',
-      transports: ['polling'],
+      // Upgrades to a websocket when it can: long-polling costs the server a request per message.
+      transports: ['polling', 'websocket'],
       reconnection: true,
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,

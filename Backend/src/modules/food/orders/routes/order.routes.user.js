@@ -13,13 +13,13 @@ import {
     updateOrderInstructionsController
 } from '../controllers/order.controller.js';
 import { idempotency } from '../../../../middleware/idempotency.js';
-import { sensitiveActionRateLimiter } from '../../../../middleware/rateLimit.js';
+import { sensitiveActionRateLimiter, priceCheckRateLimiter } from '../../../../middleware/rateLimit.js';
 
 const router = express.Router();
 
 // /calculate is a read, but it prices an arbitrary coupon code, which makes it a
 // coupon-code oracle worth brute-forcing. Rate limited, not made idempotent.
-router.post('/calculate', sensitiveActionRateLimiter, calculateOrderController);
+router.post('/calculate', priceCheckRateLimiter, calculateOrderController);
 
 // The two money paths. `idempotency()` is a no-op for any client that does not send
 // an Idempotency-Key header, so every shipped Flutter and APK build keeps working

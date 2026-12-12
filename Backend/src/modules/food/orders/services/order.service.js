@@ -576,7 +576,8 @@ export async function createOrder(userId, dto) {
         String(paymentMethod || "").toLowerCase() === "razorpay" &&
         String(payment?.status || "").toLowerCase() !== "paid";
         
-      await notifyOwnersSafely([{ ownerType: "USER", ownerId: userId }], {
+      // Not awaited: the customer's checkout must not wait on the push service.
+      void notifyOwnersSafely([{ ownerType: "USER", ownerId: userId }], {
         title: isAwaitingOnlinePayment
           ? "Complete Payment to Confirm Order"
           : "Order Confirmed! 🍔",
@@ -690,7 +691,7 @@ export async function verifyPayment(userId, dto) {
   await notifyRestaurantNewOrder(order);
 
   // Notify Customer about payment success
-  await notifyOwnersSafely([{ ownerType: "USER", ownerId: userId }], {
+  void notifyOwnersSafely([{ ownerType: "USER", ownerId: userId }], {
     title: "Payment Successful! ✅",
     body: `We have received your payment of ₹${order.payment.amountDue} for Order #${order._id.toString()}.`,
     image: "https://i.ibb.co/5GzXz7r/Gogo-Brand-Image.png",

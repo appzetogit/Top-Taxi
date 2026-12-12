@@ -2703,13 +2703,7 @@ export const appendRideMessage = async ({ rideId, role, senderId, message }) => 
 
 export const updateRideDriverLocation = async ({ rideId, driverId, coordinates, heading = null, speed = null }) => {
   const normalizedCoords = normalizePoint(coordinates, 'coordinates');
-  const ride = await Ride.findOne({ _id: rideId, driverId });
-
-  if (!ride) {
-    throw new ApiError(404, 'Assigned ride not found');
-  }
-
-  ride.lastDriverLocation = {
+  const lastDriverLocation = {
     type: 'Point',
     coordinates: normalizedCoords,
     heading: Number.isFinite(Number(heading)) ? Number(heading) : null,
@@ -2717,14 +2711,19 @@ export const updateRideDriverLocation = async ({ rideId, driverId, coordinates, 
     updatedAt: new Date(),
   };
 
-  await ride.save();
+  // One targeted write: this runs on every GPS ping, and save() would also re-sync the activity feed.
+  const { matchedCount } = await Ride.updateOne({ _id: rideId, driverId }, { $set: { lastDriverLocation } });
+
+  if (!matchedCount) {
+    throw new ApiError(404, 'Assigned ride not found');
+  }
 
   return {
-    rideId: String(ride._id),
+    rideId: String(rideId),
     coordinates: normalizedCoords,
-    heading: ride.lastDriverLocation.heading,
-    speed: ride.lastDriverLocation.speed,
-    updatedAt: ride.lastDriverLocation.updatedAt,
+    heading: lastDriverLocation.heading,
+    speed: lastDriverLocation.speed,
+    updatedAt: lastDriverLocation.updatedAt,
   };
 };
 

@@ -368,11 +368,10 @@ export default function Orders() {
 
     fetchOrders()
 
-    // Poll for order updates every 20 seconds to detect delivered orders
-    // This ensures rating popup shows quickly when order is delivered
+    // Re-check for delivered orders (the rating popup depends on it); not in background tabs.
     const pollInterval = setInterval(() => {
-      fetchOrders()
-    }, 20000) // Poll every 20 seconds
+      if (!document.hidden) fetchOrders()
+    }, 30000)
 
     return () => clearInterval(pollInterval)
   }, [])

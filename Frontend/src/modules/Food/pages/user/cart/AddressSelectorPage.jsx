@@ -66,6 +66,7 @@ export default function AddressSelectorPage() {
   const [mapLoading, setMapLoading] = useState(false)
   const mapContainerRef = useRef(null)
   const googleMapRef = useRef(null) // Google Maps instance
+  const placesSessionRef = useRef(null) // one token per search: keystrokes + the pick bill as one session
   const greenMarkerRef = useRef(null) // Green marker for address selection
   const userLocationMarkerRef = useRef(null) // Blue dot marker for user location
   const blueDotCircleRef = useRef(null) // Accuracy circle for Google Maps
@@ -203,7 +204,9 @@ export default function AddressSelectorPage() {
         }
         
         const service = new window.google.maps.places.AutocompleteService();
+        placesSessionRef.current ||= new window.google.maps.places.AutocompleteSessionToken();
         const request = {
+          sessionToken: placesSessionRef.current,
           input: String(addressAutocompleteValue || "").trim(),
           componentRestrictions: { country: 'in' }, // Restrict to India
           types: ["geocode"],
@@ -937,10 +940,12 @@ export default function AddressSelectorPage() {
                       <button
                         key={s.id}
                         onClick={async () => {
-                          const geocoder = new window.google.maps.Geocoder();
-                          geocoder.geocode({ placeId: s.id }, (results, status) => {
-                            if (status === "OK" && results[0]) {
-                              const res = results[0];
+                          // getDetails (not geocode) is what closes the autocomplete session
+                          const places = new window.google.maps.places.PlacesService(document.createElement("div"));
+                          const sessionToken = placesSessionRef.current;
+                          placesSessionRef.current = null;
+                          places.getDetails({ placeId: s.id, sessionToken, fields: ["address_components", "formatted_address", "geometry.location"] }, (res, status) => {
+                            if (status === "OK" && res?.geometry?.location) {
                               const lat = res.geometry.location.lat();
                               const lng = res.geometry.location.lng();
                               setMapPosition([lat, lng]);
@@ -951,7 +956,7 @@ export default function AddressSelectorPage() {
                               setAddressAutocompleteValue(s.display);
                               
                               let street = "", city = "", state = "", postcode = "";
-                              res.address_components.forEach(comp => {
+                              (res.address_components || []).forEach(comp => {
                                 const types = comp.types;
                                 if (types.includes("route") || types.includes("sublocality") || types.includes("neighborhood")) {
                                   street = street ? `${street}, ${comp.long_name}` : comp.long_name;

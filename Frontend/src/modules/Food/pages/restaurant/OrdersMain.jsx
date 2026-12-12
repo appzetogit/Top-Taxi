@@ -566,7 +566,7 @@ function TableBookings() {
     };
 
     fetchBookings();
-    const interval = setInterval(fetchBookings, 10000);
+    const interval = setInterval(() => { if (!document.hidden) fetchBookings(); }, 30000);
     return () => {
       isMounted = false;
       clearInterval(interval);
@@ -707,7 +707,7 @@ function AllOrders({ onSelectOrder, onCancel }) {
     };
 
     fetchOrders();
-    intervalId = setInterval(fetchOrders, 10000);
+    intervalId = setInterval(() => { if (!document.hidden) fetchOrders(); }, 20000);
     countdownIntervalId = setInterval(() => {
       if (isMounted) {
         setCurrentTime(new Date());
@@ -1558,6 +1558,8 @@ export default function OrdersMain() {
       debugWarn("No order data available for PDF generation");
       return;
     }
+
+    const orderToPrint = newOrder;
 
     try {
       // Create new PDF document

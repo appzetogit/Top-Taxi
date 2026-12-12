@@ -16,6 +16,7 @@ import { subscribeOrderTracking } from '@food/realtimeTracking';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Navigation, Info, Circle } from 'lucide-react';
 import { env } from "@/config/runtimeEnv";
+import { followRoute } from '@/utils/liveRoute';
 
 const LIBRARIES = ['geometry', 'places'];
 
@@ -50,7 +51,6 @@ const DeliveryTrackingMap = ({
   const [riderLocation, setRiderLocation] = useState(null);
   const [directions, setDirections] = useState(null);
   const [baselineDirections, setBaselineDirections] = useState(null);
-  const [lastDirectionsAt, setLastDirectionsAt] = useState(0);
   const [currentEta, setCurrentEta] = useState(null);
   const [cloudPolyline, setCloudPolyline] = useState(null);
   const [smoothLocation, setSmoothLocation] = useState(null);
@@ -80,6 +80,11 @@ const DeliveryTrackingMap = ({
       .filter(Boolean);
     return [...new Set(ids)];
   }, [orderId, orderTrackingIds]);
+
+  const trackingKey = trackingIds.join('|');
+  const shownLocationRef = useRef(null);
+  shownLocationRef.current = smoothLocation || riderLocation;
+  const liveRouteRef = useRef(null);
 
   const backendUrl = useMemo(() => {
     return (API_BASE_URL || '').replace(/\/api\/v1\/?$/i, '').replace(/\/api\/?$/i, '');
@@ -148,7 +153,7 @@ const DeliveryTrackingMap = ({
         
         // Trigger Smooth Interpolation
         interpStateRef.current = {
-           lastPos: smoothLocation || riderLocation || nextPos,
+           lastPos: shownLocationRef.current || nextPos,
            nextPos: nextPos,
            startTime: Date.now()
         };
@@ -161,7 +166,7 @@ const DeliveryTrackingMap = ({
       unsubs.forEach(u => u?.());
       socketRef.current?.disconnect();
     };
-  }, [trackingIds, backendUrl, smoothLocation, riderLocation]);
+  }, [trackingKey, backendUrl]);
 
   // 3. Smooth Animation Loop (60 FPS Glide)
   useEffect(() => {
@@ -253,39 +258,27 @@ const DeliveryTrackingMap = ({
     return null;
   }, [backendUrl]);
 
-  // Directions Management using JS Service to avoid infinite loops and re-render hammering
+  // One route is reused until the rider leaves it (utils/liveRoute.js)
   useEffect(() => {
     if (!isLoaded || !riderLocation || cloudPolyline) return;
     const dest = isOrderPickedUp ? customerCoords : restaurantCoords;
     if (!dest) return;
 
-    const now = Date.now();
-    if (now - lastDirectionsAt < 15000 && directions) return;
-
-    try {
-      const directionsService = new window.google.maps.DirectionsService();
-      directionsService.route(
-        {
-          origin: riderLocation,
-          destination: dest,
-          travelMode: window.google.maps.TravelMode.DRIVING,
-        },
-        (result, status) => {
-          if (status === 'OK' && result) {
-            setDirections(result);
-            setLastDirectionsAt(Date.now());
-            const durationText = result?.routes?.[0]?.legs?.[0]?.duration?.text;
-            if (durationText) {
-              setCurrentEta(durationText);
-              if (onEtaUpdate) onEtaUpdate(durationText);
-            }
-          }
+    followRoute(liveRouteRef, {
+      origin: riderLocation,
+      destination: dest,
+      onPath: (_path, result) => {
+        if (!result) return; // still on the route we already have
+        setDirections(result);
+        const durationText = result?.routes?.[0]?.legs?.[0]?.duration?.text;
+        if (durationText) {
+          setCurrentEta(durationText);
+          if (onEtaUpdate) onEtaUpdate(durationText);
         }
-      );
-    } catch (err) {
-      console.error('[DeliveryTrackingMap] Directions query failed:', err);
-    }
-  }, [isLoaded, riderLocation?.lat, riderLocation?.lng, isOrderPickedUp, restaurantCoords, customerCoords, cloudPolyline, lastDirectionsAt, directions, onEtaUpdate]);
+      },
+      onFail: (status) => console.error('[DeliveryTrackingMap] Directions query failed:', status),
+    });
+  }, [isLoaded, riderLocation?.lat, riderLocation?.lng, isOrderPickedUp, restaurantCoords, customerCoords, cloudPolyline, onEtaUpdate]);
 
   const activeRoutePath = useMemo(() => {
     if (cloudPolyline && window.google?.maps?.geometry?.encoding) {
