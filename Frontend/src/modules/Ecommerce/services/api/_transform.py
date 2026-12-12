@@ -1,7 +1,5 @@
 import re, sys, io
 
-import utils.transport
-import utils.session
 path = sys.argv[1]
 with io.open(path, encoding="utf-8") as f:
     src = f.read()
