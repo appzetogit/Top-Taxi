@@ -939,6 +939,7 @@ const rideSchema = new mongoose.Schema(
 
 rideSchema.index({ userId: 1, createdAt: -1 });
 rideSchema.index({ driverId: 1, createdAt: -1 });
+rideSchema.index({ status: 1, updatedAt: 1 });
 rideSchema.index({ poolGroupId: 1 });
 rideSchema.index(
   { 'adminBooking.customerPhone': 1, userId: 1 },

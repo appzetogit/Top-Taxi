@@ -14,6 +14,7 @@ import { BACKEND_ORIGIN } from '../../../../shared/api/runtimeConfig';
 import toast from 'react-hot-toast';
 import FloatingSOS from '../safety/FloatingSOS';
 import SafetyToolkit from '../safety/SafetyToolkit';
+import { followRoute } from '@/utils/liveRoute';
 
 const MAP_CONTAINER_STYLE = { width: '100%', height: '100%' };
 const DEFAULT_CENTER = { lat: 22.7196, lng: 75.8577 };
@@ -1119,6 +1120,8 @@ const RideTracking = () => {
     };
   }, [rideId]);
 
+  // one route is reused until the driver leaves it (utils/liveRoute.js)
+  const liveRouteRef = useRef(null);
   useEffect(() => {
     if (isScheduledUpcoming && !hasLiveDriverLocation) {
       setRoutePath([]);
@@ -1138,40 +1141,18 @@ const RideTracking = () => {
       return;
     }
 
-    let active = true;
-    const directionsService = new window.google.maps.DirectionsService();
-
-    directionsService.route(
-      {
+    followRoute(liveRouteRef, {
         origin: driverPosition,
         destination: activeDestination,
-        travelMode: window.google.maps.TravelMode.DRIVING,
-        provideRouteAlternatives: false,
-      },
-      (result, status) => {
-        if (!active) {
-          return;
-        }
-
-        if (status === 'OK' && result?.routes?.[0]?.overview_path?.length) {
-          setRoutePath(
-            result.routes[0].overview_path.map((point) => ({
-              lat: point.lat(),
-              lng: point.lng(),
-            })),
-          );
-          setRouteError('');
-          return;
-        }
-
-        setRoutePath([driverPosition, activeDestination]);
-        setRouteError(status || 'Directions unavailable');
-      },
-    );
-
-    return () => {
-      active = false;
-    };
+        onPath: (path) => {
+            setRoutePath(path);
+            setRouteError('');
+        },
+        onFail: (status) => {
+            setRoutePath([driverPosition, activeDestination]);
+            setRouteError(status || 'Directions unavailable');
+        },
+    });
   }, [activeDestination, driverPosition, hasLiveDriverLocation, isLoaded, isScheduledUpcoming]);
 
   useEffect(() => {

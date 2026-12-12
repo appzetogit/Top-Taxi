@@ -335,3 +335,22 @@ export const getRateLimitSummary = () => ({
     redisEnabled: config.redisEnabled,
     redisReady: Boolean(getRedisClient()?.isReady),
 });
+
+/**
+ * Price calculation: the cart re-asks on every change, so it cannot share the
+ * order-placing bucket (a few cart edits would block the checkout itself).
+ * Still bounded, because it prices arbitrary coupon codes.
+ */
+export const priceCheckRateLimiter = rateLimit({
+    windowMs: 5 * 60 * 1000,
+    max: config.nodeEnv === 'development' ? 1000 : 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+    passOnStoreError: true,
+    store: new LazyRedisStore('rl:price:'),
+    keyGenerator: identityKey,
+    message: {
+        success: false,
+        message: 'Too many attempts. Please slow down and try again in a few minutes.',
+    },
+});

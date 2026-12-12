@@ -155,7 +155,11 @@ const flushPendingRegistration = async () => {
   }
 };
 
+let installed = false;
+
 export const installNativeFcmBridge = () => {
+  if (installed) return;
+  installed = true;
   window.__saveNativeFcmToken = async (token, role, platform = 'mobile') => {
     try {
       const result = await submitFcmToken({ token, role, platform });

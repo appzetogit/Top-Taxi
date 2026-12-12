@@ -32,11 +32,12 @@ import carIcon from '../../../../assets/icons/car.png';
 import bikeIcon from '../../../../assets/icons/bike.png';
 import autoIcon from '../../../../assets/icons/auto.png';
 import deliveryIcon from '../../../../assets/icons/Delivery.png';
+import { followRoute } from '@/utils/liveRoute';
 
 const MAP_CONTAINER_STYLE = { width: '100%', height: '100%' };
 const DEFAULT_CENTER = { lat: 22.7196, lng: 75.8577 };
 const TERMINAL_STATUSES = new Set(['completed', 'cancelled', 'delivered']);
-const ACTIVE_RIDE_VALIDATE_MS = 4000;
+const ACTIVE_RIDE_VALIDATE_MS = 15000;
 const COMPLETED_TRACKING_STATUSES = new Set(['completed', 'delivered']);
 const TIP_OPTIONS = [0, 20, 50, 100];
 
@@ -392,7 +393,7 @@ const ParcelTracking = () => {
 
     hydrateRideStateRef.current = hydrateRideState;
     hydrateRideState();
-    const intervalId = window.setInterval(hydrateRideState, ACTIVE_RIDE_VALIDATE_MS);
+    const intervalId = window.setInterval(() => { if (!document.hidden) hydrateRideState(); }, ACTIVE_RIDE_VALIDATE_MS);
 
     return () => {
       active = false;
@@ -611,6 +612,8 @@ const ParcelTracking = () => {
   }, [navigate, tripStatus, userHomeRoute]);
 
   // Route Path Update
+  // one route is reused until the driver leaves it (utils/liveRoute.js)
+  const liveRouteRef = useRef(null);
   useEffect(() => {
     if (!isLoaded || !window.google?.maps?.DirectionsService) {
       setRoutePath(arePositionsNearlyEqual(driverPosition, activeDestination) ? [driverPosition] : [driverPosition, activeDestination]);
@@ -622,29 +625,14 @@ const ParcelTracking = () => {
       return;
     }
 
-    let active = true;
-    const directionsService = new window.google.maps.DirectionsService();
-    directionsService.route({
-      origin: driverPosition,
-      destination: activeDestination,
-      travelMode: window.google.maps.TravelMode.DRIVING,
-      provideRouteAlternatives: false,
-    }, (result, status) => {
-      if (!active) {
-        return;
-      }
-
-      if (status === 'OK' && result?.routes?.[0]?.overview_path?.length) {
-        setRoutePath(result.routes[0].overview_path.map(p => ({ lat: p.lat(), lng: p.lng() })));
-        return;
-      }
-
-      setRoutePath([driverPosition, activeDestination]);
+    followRoute(liveRouteRef, {
+        origin: driverPosition,
+        destination: activeDestination,
+        onPath: (path) => {
+            setRoutePath(path);
+        },
+        onFail: () => setRoutePath([driverPosition, activeDestination]),
     });
-
-    return () => {
-      active = false;
-    };
   }, [isLoaded, driverPosition, activeDestination]);
 
   useEffect(() => {

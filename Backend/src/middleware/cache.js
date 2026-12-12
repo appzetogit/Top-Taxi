@@ -114,9 +114,11 @@ export const invalidateCache = async (pattern) => {
     }
 
     try {
-        const keys = await redis.keys(pattern);
+        // SCAN, not KEYS: KEYS blocks Redis (and every request behind it) while it walks everything.
+        const keys = [];
+        for await (const found of redis.scanIterator({ MATCH: pattern, COUNT: 200 })) keys.push(...[].concat(found));
         if (keys.length > 0) {
-            await redis.del(keys);
+            for (let i = 0; i < keys.length; i += 200) await redis.del(keys.slice(i, i + 200));
             logger.info(`Invalidated ${keys.length} cache keys matching: ${pattern}`);
         }
     } catch (err) {

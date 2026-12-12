@@ -18,7 +18,7 @@ import {
 // platform-wide; and this fork's own rateLimit.js has no sensitive-action limiter,
 // so importing master's avoids adding a third implementation of the same idea.
 import { idempotency } from '../../../../../../middleware/idempotency.js';
-import { sensitiveActionRateLimiter } from '../../../../../../middleware/rateLimit.js';
+import { sensitiveActionRateLimiter, priceCheckRateLimiter } from '../../../../../../middleware/rateLimit.js';
 
 const router = express.Router();
 
@@ -26,7 +26,7 @@ const router = express.Router();
 // coupon code so it is a brute-forceable oracle and gets rate limited, and the two
 // money paths get the ledger. idempotency() is a no-op without an Idempotency-Key
 // header, so existing clients are unaffected.
-router.post('/calculate', sensitiveActionRateLimiter, calculateOrderController);
+router.post('/calculate', priceCheckRateLimiter, calculateOrderController);
 router.post('/', sensitiveActionRateLimiter, idempotency({ implicitWindowMs: 10_000 }), createOrderController);
 router.post('/verify-payment', sensitiveActionRateLimiter, idempotency(), verifyPaymentController);
 router.delete('/:orderId/pending-payment', abandonOnlinePaymentController);
