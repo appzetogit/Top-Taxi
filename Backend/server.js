@@ -292,6 +292,10 @@ const startServer = async () => {
                 .then(({ startLedgerNightly }) => { ledgerNightlyInterval = startLedgerNightly(); })
                 .catch((err) => logger.error(`Ledger nightly failed to start: ${err.message}`));
 
+            import('./src/modules/taxi/services/dispatchService.js')
+                .then(({ restoreScheduledDispatches }) => restoreScheduledDispatches())
+                .catch((err) => logger.error(`Ride dispatch restore failed: ${err.message}`));
+
             // Releases new orders to the restaurant when their cancellation hold ends.
             // Not tied to BACKGROUND_JOBS_ENABLED: a held order must always reach the
             // restaurant, and each release is claimed in the database, so a second
@@ -381,12 +385,10 @@ const startServer = async () => {
         });
 
         // Handle unhandled promise rejections
+        // Log and keep serving: one forgotten catch must not take every user offline. (Closing
+        // the server here also hung for as long as any socket stayed connected.)
         process.on('unhandledRejection', (err) => {
-            logger.error(`Unhandled Rejection: ${err?.message || err}`);
-            if (config.nodeEnv === 'production') {
-                if (server) server.close(() => process.exit(1));
-                else process.exit(1);
-            }
+            logger.error(`Unhandled Rejection: ${err?.stack || err}`);
         });
 
         process.on('uncaughtException', (err) => {

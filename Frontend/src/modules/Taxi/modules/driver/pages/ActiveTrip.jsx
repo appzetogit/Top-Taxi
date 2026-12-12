@@ -26,6 +26,7 @@ import { socketService } from '../../../shared/api/socket';
 import api from '../../../shared/api/axiosInstance';
 import carIcon from '../../../assets/icons/car.png';
 import { getLocalDriverToken } from '../services/registrationService';
+import { followRoute } from '@/utils/liveRoute';
 
 const MAP_CONTAINER_STYLE = {
     width: '100%',
@@ -1973,6 +1974,8 @@ const ActiveTrip = () => {
 
 
 
+    // one route is reused until the driver leaves it (utils/liveRoute.js)
+    const liveRouteRef = React.useRef(null);
     useEffect(() => {
         if (isSimulationEnabled) {
             return;
@@ -1994,40 +1997,18 @@ const ActiveTrip = () => {
             return;
         }
 
-        let active = true;
-        const directionsService = new window.google.maps.DirectionsService();
-
-        directionsService.route(
-            {
-                origin: driverPosition,
-                destination: activeDestination,
-                travelMode: window.google.maps.TravelMode.DRIVING,
-                provideRouteAlternatives: false,
+        followRoute(liveRouteRef, {
+            origin: driverPosition,
+            destination: activeDestination,
+            onPath: (path) => {
+                setRoutePath(path);
+                setRouteError('');
             },
-            (result, status) => {
-                if (!active) {
-                    return;
-                }
-
-                if (status === 'OK' && result?.routes?.[0]?.overview_path?.length) {
-                    setRoutePath(
-                        result.routes[0].overview_path.map((point) => ({
-                            lat: point.lat(),
-                            lng: point.lng(),
-                        })),
-                    );
-                    setRouteError('');
-                    return;
-                }
-
+            onFail: (status) => {
                 setRoutePath(buildFallbackRoute(driverPosition, activeDestination));
                 setRouteError(status || 'Directions unavailable');
             },
-        );
-
-        return () => {
-            active = false;
-        };
+        });
     }, [activeDestination, driverPosition, isLoaded, isSimulationEnabled]);
 
     useEffect(() => {

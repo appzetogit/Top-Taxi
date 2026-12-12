@@ -2,7 +2,6 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { 
   GoogleMap, 
   Marker, 
-  DirectionsService, 
   Polygon,
   Polyline,
   useJsApiLoader,
@@ -11,6 +10,7 @@ import {
 import { useDeliveryStore } from '@/modules/DeliveryV2/store/useDeliveryStore';
 import { zoneAPI } from '@food/api';
 import { env } from "@/config/runtimeEnv";
+import { followRoute } from '@/utils/liveRoute';
 
 const mapContainerStyle = {
   width: '100%',
@@ -52,7 +52,6 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
   const [directions, setDirections] = useState(null);
   const [map, setMapInternal] = useState(null);
   const [zones, setZones] = useState([]);
-  const [lastDirectionsAt, setLastDirectionsAt] = useState(0);
 
   const handleMapLoad = (mapInstance) => {
     mapInstance.setOptions({
@@ -68,9 +67,10 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
     if (onMapLoad) onMapLoad(mapInstance);
   };
 
+  const liveRouteRef = useRef(null);
   useEffect(() => {
     if (!activeOrder || tripStatus === 'COMPLETED' || tripStatus === 'IDLE') {
-      setLastDirectionsAt(0);
+      liveRouteRef.current = null;
       setDirections(null);
     }
   }, [tripStatus, activeOrder?._id, activeOrder]);
@@ -98,23 +98,6 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
 
   useEffect(() => { if (map) map.setZoom(zoom); }, [zoom, map]);
 
-  const shouldUpdateRoute = useMemo(() => {
-    const now = Date.now();
-    if (!directions) return true;
-    let throttleMs = 20000;
-    if (parsedRiderLocation && targetLocation && window.google) {
-      try {
-        const p1 = new window.google.maps.LatLng(parsedRiderLocation.lat, parsedRiderLocation.lng);
-        const p2 = new window.google.maps.LatLng(targetLocation.lat, targetLocation.lng);
-        const dist = window.google.maps.geometry.spherical.computeDistanceBetween(p1, p2);
-        if (dist > 2000) throttleMs = 60000;
-        else if (dist > 500) throttleMs = 20000;
-        else throttleMs = 5000;
-      } catch (e) {}
-    }
-    return (now - lastDirectionsAt) >= throttleMs;
-  }, [lastDirectionsAt, directions, parsedRiderLocation, targetLocation]);
-
   useEffect(() => {
     if (directions && onPathReceived) {
       const path = directions.routes[0]?.overview_path;
@@ -131,7 +114,6 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
   const directionsCallback = useCallback((result, status) => {
     if (status === 'OK' && result) {
       setDirections(result);
-      setLastDirectionsAt(Date.now());
       const encodedPolyline = result.routes[0]?.overview_polyline;
       if (encodedPolyline && onPolylineReceived) onPolylineReceived(encodedPolyline);
     }
@@ -194,14 +176,18 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
     return [{ lat: parsedRiderLocation.lat, lng: parsedRiderLocation.lng }, ...fullPath.slice(closestIndex + 1)];
   }, [directions, parsedRiderLocation]);
 
+  // One route is reused until the rider leaves it (utils/liveRoute.js)
+  useEffect(() => {
+    if (!isLoaded || !parsedRiderLocation || !targetLocation) return;
+    followRoute(liveRouteRef, {
+      origin: parsedRiderLocation,
+      destination: { lat: Number(targetLocation.lat), lng: Number(targetLocation.lng) },
+      onPath: (_path, result) => { if (result) directionsCallback(result, 'OK'); },
+    });
+  }, [isLoaded, parsedRiderLocation, targetLocation, directionsCallback]);
+
   if (loadError) return <div className="absolute inset-0 flex items-center justify-center bg-gray-50 text-red-500 font-bold">Map Load Error</div>;
   if (!isLoaded) return <div className="absolute inset-0 flex items-center justify-center bg-gray-50"><div className="w-10 h-10 border-4 border-green-500 border-t-transparent rounded-full animate-spin" /></div>;
-
-  const directionsServiceOptions = (parsedRiderLocation && targetLocation) ? {
-    origin: parsedRiderLocation,
-    destination: targetLocation,
-    travelMode: 'DRIVING',
-  } : null;
 
   return (
     <div className="absolute inset-0 z-0 text-gray-900 overflow-hidden flex flex-col">
@@ -212,10 +198,6 @@ export const LiveMap = ({ onMapClick, onMapLoad, onPathReceived, onPolylineRecei
         onClick={(e) => onMapClick?.(e.latLng.lat(), e.latLng.lng())}
         options={mapOptions}
       >
-        {directionsServiceOptions && shouldUpdateRoute && (
-          <DirectionsService options={directionsServiceOptions} callback={directionsCallback} />
-        )}
-
         {remainingPath.length > 0 && (
           <Polyline path={remainingPath} options={{ strokeColor: '#22c55e', strokeOpacity: 0.9, strokeWeight: 6, zIndex: 10 }} />
         )}
