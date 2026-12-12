@@ -299,6 +299,7 @@ const SelectLocation = () => {
             fields: ['formatted_address', 'geometry.location', 'name'],
           },
           (place, status) => {
+            resetAutocompleteSessionToken(); // a token is spent by getDetails
             const location = place?.geometry?.location;
 
             if (status === 'OK' && location) {

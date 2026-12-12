@@ -1,5 +1,6 @@
 import { config } from '../../../../config/env.js';
 import { logger } from '../../../../utils/logger.js';
+import { cachedRoute } from '../../../../../../utils/routeCache.js';
 
 /**
  * Fetches driving route metrics from Google Directions API.
@@ -92,7 +93,7 @@ export function buildDetailedPolyline(legs = []) {
   return points.length >= 2 ? encodePolyline(points) : '';
 }
 
-export async function fetchDrivingRoute(origin, destination) {
+async function requestDrivingRoute(origin, destination) {
   const empty = {
     polyline: '',
     distanceMeters: null,
@@ -174,3 +175,6 @@ export async function fetchPolyline(origin, destination) {
   const { polyline } = await fetchDrivingRoute(origin, destination);
   return polyline;
 }
+
+// Google bills each call; cart repricing and route polling repeat the same two points.
+export const fetchDrivingRoute = (origin, destination) => cachedRoute(origin, destination, requestDrivingRoute);

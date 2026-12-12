@@ -88,7 +88,8 @@ app.use(cors({
     },
     credentials: true
 }));
-app.use(morgan('dev'));
+// In production only failures are logged; a line per request costs CPU and disk under load.
+app.use(morgan('dev', { skip: (req, res) => config.nodeEnv === 'production' && res.statusCode < 400 }));
 app.use(express.json({
     limit: config.requestJsonLimit,
     verify: (req, res, buf) => {

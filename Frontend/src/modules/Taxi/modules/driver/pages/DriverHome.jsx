@@ -652,9 +652,10 @@ const DriverHome = () => {
             loadScheduledRides();
         };
         const refreshInterval = window.setInterval(() => {
+            if (document.hidden) return; // the focus handler above catches up
             refreshNotificationCount();
             loadScheduledRides();
-        }, 30000);
+        }, 60000);
 
         window.addEventListener('focus', handleFocus);
 

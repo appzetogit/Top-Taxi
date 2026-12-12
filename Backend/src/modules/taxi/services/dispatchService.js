@@ -1,3 +1,4 @@
+import { createThrottle } from '../../../utils/throttle.js';
 import mongoose from 'mongoose';
 import { ApiError } from '../../../utils/ApiError.js';
 import { Ride } from '../user/models/Ride.js';
@@ -19,6 +20,8 @@ import { resolveTransportDispatchConfig, getTransportRideSettings } from './tran
 import { sendPushNotificationToEntities } from './pushNotificationService.js';
 
 const activeDispatches = new Map();
+// Location pings arrive every few seconds per driver; matching them to open rides need not.
+const allowLateDriverCheck = createThrottle(15_000);
 let ioInstance = null;
 const scheduledDispatchTimers = new Map();
 
@@ -1411,11 +1414,16 @@ export const startDispatchFlow = async (ride) => {
   await dispatchAttempt(ride._id, 0);
 };
 
+// Dispatch state lives in memory, so a restart must pick the open searches up again.
 export const restoreScheduledDispatches = async () => {
   const rides = await Ride.find({
     status: RIDE_STATUS.SEARCHING,
     liveStatus: RIDE_LIVE_STATUS.SEARCHING,
-    scheduledAt: { $ne: null },
+    // Old searches are left alone so a restart never rings drivers for a stale booking.
+    $or: [
+      { scheduledAt: { $gte: new Date(Date.now() - 30 * 60 * 1000) } },
+      { scheduledAt: null, createdAt: { $gte: new Date(Date.now() - 10 * 60 * 1000) } },
+    ],
     // A booking an admin made and the customer has not confirmed is not offered to
     // drivers, and one for a customer with no account has nobody to notify yet.
     'adminBooking.confirmation': { $ne: 'awaiting' },
@@ -1428,7 +1436,7 @@ export const restoreScheduledDispatches = async () => {
 };
 
 export const notifyLateAvailableDriver = async (driverId) => {
-  if (!driverId || activeDispatches.size === 0) {
+  if (!driverId || activeDispatches.size === 0 || !allowLateDriverCheck(String(driverId))) {
     return;
   }
 
@@ -1441,20 +1449,23 @@ export const notifyLateAvailableDriver = async (driverId) => {
 
   const activeRideIds = Array.from(activeDispatches.keys());
 
+  const driverKey = String(driver._id);
+
   for (const rideId of activeRideIds) {
+    const known = getDispatchState(rideId);
+    if (known.notifiedDriverIds.includes(driverKey) || known.rejectedDriverIds.includes(driverKey)) {
+      continue;
+    }
+
     const ride = await Ride.findById(rideId).populate('userId', 'name phone countryCode');
 
     if (!ride || ride.status !== RIDE_STATUS.SEARCHING) {
       continue;
     }
 
+    // Read again: the dispatch may have moved on while the ride was loading.
     const dispatchState = getDispatchState(rideId);
-    const driverKey = String(driver._id);
-
-    if (
-      dispatchState.notifiedDriverIds.includes(driverKey) ||
-      dispatchState.rejectedDriverIds.includes(driverKey)
-    ) {
+    if (dispatchState.notifiedDriverIds.includes(driverKey)) {
       continue;
     }
 

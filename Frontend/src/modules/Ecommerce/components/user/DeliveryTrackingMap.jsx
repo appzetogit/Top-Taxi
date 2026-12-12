@@ -5,7 +5,6 @@ import {
   useJsApiLoader, 
   Marker, 
   OverlayView, 
-  DirectionsService, 
   DirectionsRenderer,
   Polyline
 } from '@react-google-maps/api';
@@ -15,6 +14,7 @@ import bikeLogo from '@ecommerce/assets/bikelogo.png';
 import { subscribeOrderTracking } from '@ecommerce/realtimeTracking';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Navigation, Info, Circle } from 'lucide-react';
+import { followRoute } from '@/utils/liveRoute';
 
 const LIBRARIES = ['geometry', 'places'];
 
@@ -49,7 +49,6 @@ const DeliveryTrackingMap = ({
   const [riderLocation, setRiderLocation] = useState(null);
   const [directions, setDirections] = useState(null);
   const [baselineDirections, setBaselineDirections] = useState(null);
-  const [lastDirectionsAt, setLastDirectionsAt] = useState(0);
   const [currentEta, setCurrentEta] = useState(null);
   const [cloudPolyline, setCloudPolyline] = useState(null);
   const [smoothLocation, setSmoothLocation] = useState(null);
@@ -67,6 +66,11 @@ const DeliveryTrackingMap = ({
       .filter(Boolean);
     return [...new Set(ids)];
   }, [orderId, orderTrackingIds]);
+
+  const trackingKey = trackingIds.join('|');
+  const shownLocationRef = useRef(null);
+  shownLocationRef.current = smoothLocation || riderLocation;
+  const liveRouteRef = useRef(null);
 
   const backendUrl = useMemo(() => {
     return (API_BASE_URL || '').replace(/\/api\/v1\/?$/i, '').replace(/\/api\/?$/i, '');
@@ -135,7 +139,7 @@ const DeliveryTrackingMap = ({
         
         // Trigger Smooth Interpolation
         interpStateRef.current = {
-           lastPos: smoothLocation || riderLocation || nextPos,
+           lastPos: shownLocationRef.current || nextPos,
            nextPos: nextPos,
            startTime: Date.now()
         };
@@ -148,7 +152,7 @@ const DeliveryTrackingMap = ({
       unsubs.forEach(u => u?.());
       socketRef.current?.disconnect();
     };
-  }, [trackingIds, backendUrl, smoothLocation, riderLocation]);
+  }, [trackingKey, backendUrl]);
 
   // 3. Smooth Animation Loop (60 FPS Glide)
   useEffect(() => {
@@ -223,37 +227,41 @@ const DeliveryTrackingMap = ({
   }, [map, riderLocation, sellerCoords, customerCoords, isOrderPickedUp, isLoaded]);
 
   // 3. Directions Management
-  const directionsCallback = useCallback((result, status) => {
-    if (status === 'OK' && result) {
-      setDirections(result);
-      setLastDirectionsAt(Date.now());
-      
-      // Extract ETA from directions
-      const durationText = result?.routes?.[0]?.legs?.[0]?.duration?.text;
-      if (durationText) {
-        setCurrentEta(durationText);
-        if (onEtaUpdate) {
-          onEtaUpdate(durationText);
-        }
-      }
-    }
-  }, [onEtaUpdate]);
-
-  const shouldUpdateRoute = useMemo(() => {
-    if (!directions) return true;
-    return Date.now() - lastDirectionsAt > 15000;
-  }, [directions, lastDirectionsAt]);
-
-  const directionsServiceOptions = useMemo(() => {
-    if (!riderLocation) return null;
+  // One route is reused until the rider leaves it (utils/liveRoute.js)
+  useEffect(() => {
+    if (!isLoaded || !riderLocation || cloudPolyline) return;
     const dest = isOrderPickedUp ? customerCoords : sellerCoords;
-    if (!dest) return null;
-    return {
+    if (!dest) return;
+
+    followRoute(liveRouteRef, {
       origin: riderLocation,
       destination: dest,
-      travelMode: 'DRIVING'
-    };
-  }, [riderLocation?.lat, riderLocation?.lng, isOrderPickedUp, sellerCoords?.lat, sellerCoords?.lng, customerCoords?.lat, customerCoords?.lng]);
+      onPath: (_path, result) => {
+        if (!result) return; // still on the route we already have
+        setDirections(result);
+        const durationText = result?.routes?.[0]?.legs?.[0]?.duration?.text;
+        if (durationText) {
+          setCurrentEta(durationText);
+          if (onEtaUpdate) onEtaUpdate(durationText);
+        }
+      },
+      onFail: (status) => console.error('[DeliveryTrackingMap] Directions query failed:', status),
+    });
+  }, [isLoaded, riderLocation?.lat, riderLocation?.lng, isOrderPickedUp, sellerCoords?.lat, sellerCoords?.lng, customerCoords?.lat, customerCoords?.lng, cloudPolyline, onEtaUpdate]);
+
+  // Seller -> customer line: asked once. The old component re-asked on every render.
+  const baselineAskedRef = useRef(false);
+  useEffect(() => {
+    if (!isLoaded || !sellerCoords || !customerCoords || baselineAskedRef.current) return;
+    baselineAskedRef.current = true;
+    new window.google.maps.DirectionsService().route(
+      { origin: sellerCoords, destination: customerCoords, travelMode: 'DRIVING' },
+      (result, status) => {
+        if (status === 'OK' && result) setBaselineDirections(result);
+        else console.error('[DeliveryTrackingMap] Baseline Directions failed:', status);
+      },
+    );
+  }, [isLoaded, sellerCoords?.lat, sellerCoords?.lng, customerCoords?.lat, customerCoords?.lng]);
 
   const center = useMemo(() => {
     // Highly stable center: use seller or customer as anchor, not the moving rider
@@ -262,15 +270,6 @@ const DeliveryTrackingMap = ({
   }, [isOrderPickedUp, sellerCoords, customerCoords]);
 
   const zoom = useMemo(() => 15, []);
-
-  const baselineDirectionsServiceOptions = useMemo(() => {
-    if (!sellerCoords || !customerCoords) return null;
-    return {
-      origin: sellerCoords,
-      destination: customerCoords,
-      travelMode: 'DRIVING'
-    };
-  }, [sellerCoords?.lat, sellerCoords?.lng, customerCoords?.lat, customerCoords?.lng]);
 
   if (!isLoaded) return <div className="w-full h-full bg-gray-100 animate-pulse" />;
 
@@ -296,24 +295,6 @@ const DeliveryTrackingMap = ({
           ]
         }}
       >
-        {/* 1. PERSISTENT BASELINE (Full journey: Seller -> Customer) */}
-        {!baselineDirections && baselineDirectionsServiceOptions && (
-           <DirectionsService
-             options={baselineDirectionsServiceOptions}
-             callback={(r, s) => { 
-                debugLog('?? Baseline Directions Status:', s);
-
-                if (s === 'OK' && r) {
-                    const points = r.routes[0]?.overview_path?.length || 0;
-                    debugLog(`? Baseline directions SET with ${points} points`);
-                    setBaselineDirections(r); 
-                } else if (s !== 'OK') {
-                  console.error('[DeliveryTrackingMap] DirectionsService failed:', s);
-                }
-             }}
-           />
-        )}
-
         {/* 1. PERSISTENT BASELINE (Full journey: Seller -> Customer) */}
         {baselineDirections && (
           <Polyline
@@ -354,14 +335,6 @@ const DeliveryTrackingMap = ({
               strokeOpacity: 1,
               zIndex: 10
             }}
-          />
-        )}
-
-        {/* 2. LIVE RIDER LEG (Rider -> Target) */}
-        {!cloudPolyline && directionsServiceOptions && (
-          <DirectionsService
-            options={directionsServiceOptions}
-            callback={shouldUpdateRoute ? directionsCallback : undefined}
           />
         )}
 
